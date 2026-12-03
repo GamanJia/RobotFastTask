@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-11-30T07:23:45Z",
+  "source_annotations": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/jev_dataset/jev_annotations.jsonl",
+  "val_dir": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/dev_seen_20",
+  "anti_leakage": {
+    "train_unique_seeds": 600,
+    "val_unique_seeds": 20,
+    "blind_unique_seeds": 16,
+    "train_val_overlap": 0,
+    "train_blind_overlap": 0,
+    "val_blind_overlap": 0,
+    "missing_images": 0
+  },
+  "skipped_dup_verify_neg_entry": 510,
+  "parcel": {
+    "total_keyframes": 2077,
+    "by_split": {
+      "train": 2010,
+      "val": 67
+    },
+    "by_frame_kind_train": {
+      "parcel_entry": 600,
+      "parcel_reveal": 300,
+      "parcel_verify_pos": 600,
+      "parcel_mid_neg": 510
+    },
+    "by_frame_kind_val": {
+      "parcel_entry": 20,
+      "parcel_verify_pos": 20,
+      "parcel_mid_neg": 16,
+      "parcel_reveal": 11
+    },
+    "by_stage1_train": {
+      "OCCLUDED_REVEAL": 300,
+      "ALREADY_UP": 90,
+      "VISIBLE_SIDE_FRONT": 70,
+      "VISIBLE_SIDE_RIGHT": 70,
+      "VISIBLE_SIDE_LEFT": 70
+    },
+    "by_stage2_train": {
+      "HANDOFF_FLIP_FROM_FRONT": 150,
+      "HANDOFF_ALREADY_UP": 88,
+      "HANDOFF_FLIP_FROM_BOTTOM": 62
+    },
+    "by_qr_up_train": {
+      "NO": 1232,
+      "YES": 778
+    },
+    "by_stage1_val": {
+      "ALREADY_UP": 4,
+      "VISIBLE_SIDE_LEFT": 2,
+      "VISIBLE_SIDE_FRONT": 2,
+      "VISIBLE_SIDE_RIGHT": 1,
+      "OCCLUDED_REVEAL": 11
+    },
+    "by_stage2_val": {
+      "HANDOFF_FLIP_FROM_BOTTOM": 3,
+      "HANDOFF_FLIP_FROM_FRONT": 5,
+      "HANDOFF_ALREADY_UP": 3
+    },
+    "by_qr_up_val": {
+      "YES": 27,
+      "NO": 40
+    }
+  },
+  "empty_belt": {
+    "total_keyframes": 80,
+    "by_split": {
+      "train": 64,
+      "val": 16
+    },
+    "by_home_mode_split": {
+      "clothes_home_0p07m:train": 32,
+      "clothes_home_0p07m:val": 8,
+      "parcel_home_0p14m:train": 32,
+      "parcel_home_0p14m:val": 8
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "model_dir": "/data2/llj_imagewam_20261127/checkpoints/Jev-Vision-0.8B",
+  "load_s": 74.0,
+  "vram_load_gib": 1.62,
+  "peak_vram_gib": 1.96,
+  "latency_benchmarks": {
+    "full_640x480": {
+      "pil_size_wh": [
+        640,
+        480
+      ],
+      "total_prompt_tokens": 433,
+      "single_1q_ms": 61.7,
+      "seq_3q_ms": 183.3,
+      "batched_3q_ms": 113.15,
+      "shared_vit_batched_3q_ms": 77.41,
+      "shared_vit_err": null
+    },
+    "jev_roi_448x224": {
+      "pil_size_wh": [
+        448,
+        224
+      ],
+      "total_prompt_tokens": 231,
+      "single_1q_ms": 63.63,
+      "seq_3q_ms": 181.52,
+      "batched_3q_ms": 74.4,
+      "shared_vit_batched_3q_ms": 67.9,
+      "shared_vit_err": null
+    },
+    "jev_roi_336x168": {
+      "pil_size_wh": [
+        336,
+        168
+      ],
+      "total_prompt_tokens": 205,
+      "single_1q_ms": 63.9,
+      "seq_3q_ms": 191.18,
+      "batched_3q_ms": 73.3,
+      "shared_vit_batched_3q_ms": 67.35,
+      "shared_vit_err": null
+    }
+  },
+  "zero_shot_sanity_val30_cloth": {
+    "q1_cloth_route_acc": "28/30",
+    "q3_flat_done_yes_on_flat10": "7/10",
+    "q3_flat_done_no_on_unflat20": "11/20",
+    "sample_preds": [
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "CLOTH_GARMENT",
+            "probs": {
+              "EMPTY_BELT": 0.0086,
+              "CLOTH_GARMENT": 0.9908,
+              "PARCEL_BOX": 0.0002,
+              "ABNORMAL": 0.0005
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "PASS1_FLING_CLOTH",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.8559,
+              "PASS2_FAST_PULL_CLOTH": 0.0084,
+              "PARCEL_FLIP_OR_SHOW": 0.0045,
+              "DONE_PARK": 0.1313
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "NO",
+            "probs": {
+              "YES": 0.0097,
+              "NO": 0.9903
+            }
+          }
+        ]
+      },
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "CLOTH_GARMENT",
+            "probs": {
+              "EMPTY_BELT": 0.023,
+              "CLOTH_GARMENT": 0.9764,
+              "PARCEL_BOX": 0.0003,
+              "ABNORMAL": 0.0004
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "PASS1_FLING_CLOTH",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.4941,
+              "PASS2_FAST_PULL_CLOTH": 0.0062,
+              "PARCEL_FLIP_OR_SHOW": 0.0055,
+              "DONE_PARK": 0.4941
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "YES",
+            "probs": {
+              "YES": 0.9399,
+              "NO": 0.0601
+            }
+          }
+        ]
+      },
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "EMPTY_BELT",
+            "probs": {
+              "EMPTY_BELT": 0.4165,
+              "CLOTH_GARMENT": 0.2862,
+              "PARCEL_BOX": 0.2862,
+              "ABNORMAL": 0.0111
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "DONE_PARK",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.0221,
+              "PASS2_FAST_PULL_CLOTH": 0.0221,
+              "PARCEL_FLIP_OR_SHOW": 0.0172,
+              "DONE_PARK": 0.9387
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "YES",
+            "probs": {
+              "YES": 0.5927,
+              "NO": 0.4073
+            }
+          }
+        ]
+      },
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "CLOTH_GARMENT",
+            "probs": {
+              "EMPTY_BELT": 0.0258,
+              "CLOTH_GARMENT": 0.9697,
+              "PARCEL_BOX": 0.0005,
+              "ABNORMAL": 0.004
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "PASS1_FLING_CLOTH",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.8937,
+              "PASS2_FAST_PULL_CLOTH": 0.0068,
+              "PARCEL_FLIP_OR_SHOW": 0.0053,
+              "DONE_PARK": 0.0942
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "NO",
+            "probs": {
+              "YES": 0.0086,
+              "NO": 0.9914
+            }
+          }
+        ]
+      },
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "CLOTH_GARMENT",
+            "probs": {
+              "EMPTY_BELT": 0.0124,
+              "CLOTH_GARMENT": 0.9867,
+              "PARCEL_BOX": 0.0002,
+              "ABNORMAL": 0.0007
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "PASS1_FLING_CLOTH",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.9257,
+              "PASS2_FAST_PULL_CLOTH": 0.008,
+              "PARCEL_FLIP_OR_SHOW": 0.0071,
+              "DONE_PARK": 0.0592
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "YES",
+            "probs": {
+              "YES": 0.7982,
+              "NO": 0.2018
+            }
+          }
+        ]
+      },
+      {
+        "true_stage": "CRUMPLED",
+        "true_cov": 0.3,
+        "preds": [
+          {
+            "q": "Q1_route",
+            "answer": "CLOTH_GARMENT",
+            "probs": {
+              "EMPTY_BELT": 0.02,
+              "CLOTH_GARMENT": 0.9618,
+              "PARCEL_BOX": 0.0006,
+              "ABNORMAL": 0.0176
+            }
+          },
+          {
+            "q": "Q2_subgoal",
+            "answer": "PASS1_FLING_CLOTH",
+            "probs": {
+              "PASS1_FLING_CLOTH": 0.7885,
+              "PASS2_FAST_PULL_CLOTH": 0.0068,
+              "PARCEL_FLIP_OR_SHOW": 0.0053,
+              "DONE_PARK": 0.1994
+            }
+          },
+          {
+            "q": "Q3_done",
+            "answer": "NO",
+            "probs": {
+              "YES": 0.026,
+              "NO": 0.974
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "zero_shot_parcel_smoke": [
+    {
+      "q": "Q1_route",
+      "answer": "PARCEL_BOX",
+      "probs": {
+        "EMPTY_BELT": 0.0086,
+        "CLOTH_GARMENT": 0.0003,
+        "PARCEL_BOX": 0.9898,
+        "ABNORMAL": 0.0013
+      }
+    },
+    {
+      "q": "Q2_subgoal",
+      "answer": "DONE_PARK",
+      "probs": {
+        "PASS1_FLING_CLOTH": 0.0032,
+        "PASS2_FAST_PULL_CLOTH": 0.0005,
+        "PARCEL_FLIP_OR_SHOW": 0.0028,
+        "DONE_PARK": 0.9936
+      }
+    },
+    {
+      "q": "Q3_done",
+      "answer": "YES",
+      "probs": {
+        "YES": 0.7058,
+        "NO": 0.2942
+      }
+    }
+  ]
+}

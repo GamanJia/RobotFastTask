@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-30T03:35:54Z",
+  "description": "Official 26-scene zero-leakage holdout registry (expert6 + hard8 + strict one-shot blind12).",
+  "excluded_26_official_seeds": [
+    171901385,
+    171902281,
+    171902811,
+    171903567,
+    171904105,
+    171904727,
+    171904897,
+    191800983,
+    191901074,
+    191901413,
+    191903341,
+    191905052,
+    191905271,
+    191906885,
+    2026112801,
+    2026112802,
+    2026112803,
+    2026112804,
+    2026112805,
+    2026112806,
+    2026112807,
+    2026112808,
+    2026112809,
+    2026112810,
+    2026112811,
+    2026112812
+  ],
+  "excluded_extra_typo_guard_seeds": [
+    191901385,
+    191902281
+  ],
+  "excluded_all_seeds": [
+    171901385,
+    171902281,
+    171902811,
+    171903567,
+    171904105,
+    171904727,
+    171904897,
+    191800983,
+    191901074,
+    191901385,
+    191901413,
+    191902281,
+    191903341,
+    191905052,
+    191905271,
+    191906885,
+    2026112801,
+    2026112802,
+    2026112803,
+    2026112804,
+    2026112805,
+    2026112806,
+    2026112807,
+    2026112808,
+    2026112809,
+    2026112810,
+    2026112811,
+    2026112812
+  ],
+  "excluded_26_cloth_position_sha256": {
+    "173b75f1296f860578b5dc96531c384ff4550d1848ba196b14ca1700a6614a85": "blind12:2026112802",
+    "1aa27caffe56158c7fe4e1125604f77a1f2ae441c844984f4ecf5fe5ec624b59": "blind12:2026112809",
+    "240fdbd3e982730756ba0303e8ad8782f1d7326c410d61573cd3ed081c80ee77": "hard8:191903341",
+    "3d7d86ccfe9a3fdb87375a1bb90f85a7dc345efb831d5ababce1fa28a8a0f64a": "hard8:171902281",
+    "4f1512ff8a5d42fd986fc190e82ba76aae429386ffe1e098ddeb9736db0babf4": "hard8:171901385",
+    "4f77880a7fe3ec9986b13004779e4496e442d4e6ea55f461a3b3f697e998fa30": "expert6:171903567",
+    "56b8a730607c77976f684ff546db0e3772008b96af61f261a5e1ab83ce14e901": "blind12:2026112810",
+    "695c82f9c922bf86c57e06d3fb60a37d173c586d5d8582a735f3d76564ba3903": "expert6:171904727",
+    "6ca2655faadc8b208352ce7e01c815c95838a44b8d6320092691a3cdf189c328": "hard8:171902811",
+    "6d548f9777f07c608fcea90cedbdc404b97228f49f8b049f495b2657caa525b1": "blind12:2026112812",
+    "6e15edec757d20f847f6d7974c7a45bfa1dd48770035d5fcd8a897a48b3cc0ee": "blind12:2026112811",
+    "739a3c4d8f3298ec504f995c0cebe0c6a8f91ed3cc8e7918007f6e1da4b7c532": "blind12:2026112803",
+    "8a6128dfbd3ba3b9206be98cdd356ddae196d568ff441607b31ca513bbc21dfe": "hard8:191906885",
+    "902aeccaead5fd3fc359f91c5342e6b695ac766f4e582dc203ad6344477577d9": "expert6:191905271",
+    "9e7f65635a7a4d0432b0b903f8451aef57b0d78a89b714d45080b84fbcd0c6a3": "hard8:191901074",
+    "a6a44c44c2fdc07dfa3b0c422175a6cab02a931d21a976fc28549b75f38c2a70": "blind12:2026112801",
+    "aa5e948fbd9d5801230129085e6a33cf8c06e426e46b430dac8ebfa57054fc75": "expert6:191905052",
+    "ccbf7fd0e16ef64ba4e54427b91aa3793a35f4adb936a1fa979c42e02a2d8ac0": "blind12:2026112804",
+    "d0ecd8bb9c70698ff7daec41b227b2a797009190babcb54ba20b898a7a09b8cb": "blind12:2026112808",
+    "dc66a5360abc34f77b2f370bc5e934cdd34cb27ac5c0c1d3da4a00e09b5d0c3b": "expert6:171904897",
+    "e8321a1d418693bde2d4da7b148ac5a3060861089f0fbd1b7f937eabc0ca875d": "expert6:191800983",
+    "ea2733c89f1579475485ab67f7618a8cf34ad26b3fb7b17f251946f43726e88b": "hard8:171904105",
+    "ea98ef7bb7d1bee5b84287958f7e99aba6972421201bad758baaf58dbd8ffadd": "blind12:2026112805",
+    "f058ca0f18befc47a38a78b6ee4b3efacb997c6c7cde4b3da3d2f0e9e12f1f57": "blind12:2026112807",
+    "fef1440e5e219fa7dda528ce37566ba39c6e863746abadc5e6e447a977085ae1": "blind12:2026112806",
+    "ff33198d1a85d6dd05a7457a949c6c4639ef3c161b5331ee562c4a764dcb3764": "hard8:191901413"
+  },
+  "suites": {
+    "expert6": [
+      {
+        "seed": 171904897,
+        "garment_name": "",
+        "cloth_position_sha256": "dc66a5360abc34f77b2f370bc5e934cdd34cb27ac5c0c1d3da4a00e09b5d0c3b",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/short_171904897.npz"
+      },
+      {
+        "seed": 191800983,
+        "garment_name": "",
+        "cloth_position_sha256": "e8321a1d418693bde2d4da7b148ac5a3060861089f0fbd1b7f937eabc0ca875d",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/long_191800983.npz"
+      },
+      {
+        "seed": 171903567,
+        "garment_name": "",
+        "cloth_position_sha256": "4f77880a7fe3ec9986b13004779e4496e442d4e6ea55f461a3b3f697e998fa30",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/short_171903567.npz"
+      },
+      {
+        "seed": 191905271,
+        "garment_name": "",
+        "cloth_position_sha256": "902aeccaead5fd3fc359f91c5342e6b695ac766f4e582dc203ad6344477577d9",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/long_191905271.npz"
+      },
+      {
+        "seed": 171904727,
+        "garment_name": "",
+        "cloth_position_sha256": "695c82f9c922bf86c57e06d3fb60a37d173c586d5d8582a735f3d76564ba3903",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/short_171904727.npz"
+      },
+      {
+        "seed": 191905052,
+        "garment_name": "",
+        "cloth_position_sha256": "aa5e948fbd9d5801230129085e6a33cf8c06e426e46b430dac8ebfa57054fc75",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_speed_quality_20261124/supplemental_expert_panel/initial_states/long_191905052.npz"
+      }
+    ],
+    "hard8": [
+      {
+        "seed": 171902811,
+        "garment_name": "",
+        "cloth_position_sha256": "6ca2655faadc8b208352ce7e01c815c95838a44b8d6320092691a3cdf189c328",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/short_171902811.npz"
+      },
+      {
+        "seed": 191901074,
+        "garment_name": "",
+        "cloth_position_sha256": "9e7f65635a7a4d0432b0b903f8451aef57b0d78a89b714d45080b84fbcd0c6a3",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/long_191901074.npz"
+      },
+      {
+        "seed": 171902281,
+        "garment_name": "",
+        "cloth_position_sha256": "3d7d86ccfe9a3fdb87375a1bb90f85a7dc345efb831d5ababce1fa28a8a0f64a",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/short_171902281.npz"
+      },
+      {
+        "seed": 191903341,
+        "garment_name": "",
+        "cloth_position_sha256": "240fdbd3e982730756ba0303e8ad8782f1d7326c410d61573cd3ed081c80ee77",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/long_191903341.npz"
+      },
+      {
+        "seed": 171901385,
+        "garment_name": "",
+        "cloth_position_sha256": "4f1512ff8a5d42fd986fc190e82ba76aae429386ffe1e098ddeb9736db0babf4",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/short_171901385.npz"
+      },
+      {
+        "seed": 191906885,
+        "garment_name": "",
+        "cloth_position_sha256": "8a6128dfbd3ba3b9206be98cdd356ddae196d568ff441607b31ca513bbc21dfe",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/long_191906885.npz"
+      },
+      {
+        "seed": 171904105,
+        "garment_name": "",
+        "cloth_position_sha256": "ea2733c89f1579475485ab67f7618a8cf34ad26b3fb7b17f251946f43726e88b",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/short_171904105.npz"
+      },
+      {
+        "seed": 191901413,
+        "garment_name": "",
+        "cloth_position_sha256": "ff33198d1a85d6dd05a7457a949c6c4639ef3c161b5331ee562c4a764dcb3764",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/evaluation/top_mixed_400_paired_20261124/initial_states/long_191901413.npz"
+      }
+    ],
+    "blind12": [
+      {
+        "seed": 2026112801,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "a6a44c44c2fdc07dfa3b0c422175a6cab02a931d21a976fc28549b75f38c2a70",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112801.npz"
+      },
+      {
+        "seed": 2026112802,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "173b75f1296f860578b5dc96531c384ff4550d1848ba196b14ca1700a6614a85",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112802.npz"
+      },
+      {
+        "seed": 2026112803,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "739a3c4d8f3298ec504f995c0cebe0c6a8f91ed3cc8e7918007f6e1da4b7c532",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112803.npz"
+      },
+      {
+        "seed": 2026112804,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "ccbf7fd0e16ef64ba4e54427b91aa3793a35f4adb936a1fa979c42e02a2d8ac0",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112804.npz"
+      },
+      {
+        "seed": 2026112805,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "ea98ef7bb7d1bee5b84287958f7e99aba6972421201bad758baaf58dbd8ffadd",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112805.npz"
+      },
+      {
+        "seed": 2026112806,
+        "garment_name": "top_short_tshirt3",
+        "cloth_position_sha256": "fef1440e5e219fa7dda528ce37566ba39c6e863746abadc5e6e447a977085ae1",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/short_2026112806.npz"
+      },
+      {
+        "seed": 2026112807,
+        "garment_name": "top_long_010",
+        "cloth_position_sha256": "f058ca0f18befc47a38a78b6ee4b3efacb997c6c7cde4b3da3d2f0e9e12f1f57",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112807.npz"
+      },
+      {
+        "seed": 2026112808,
+        "garment_name": "top_long_010",
+        "cloth_position_sha256": "d0ecd8bb9c70698ff7daec41b227b2a797009190babcb54ba20b898a7a09b8cb",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112808.npz"
+      },
+      {
+        "seed": 2026112809,
+        "garment_name": "top_long_010",
+        "cloth_position_sha256": "1aa27caffe56158c7fe4e1125604f77a1f2ae441c844984f4ecf5fe5ec624b59",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112809.npz"
+      },
+      {
+        "seed": 2026112810,
+        "garment_name": "top_long_010",
+        "cloth_position_sha256": "56b8a730607c77976f684ff546db0e3772008b96af61f261a5e1ab83ce14e901",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112810.npz"
+      },
+      {
+        "seed": 2026112811,
+        "garment_name": "long0",
+        "cloth_position_sha256": "6e15edec757d20f847f6d7974c7a45bfa1dd48770035d5fcd8a897a48b3cc0ee",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112811.npz"
+      },
+      {
+        "seed": 2026112812,
+        "garment_name": "long0",
+        "cloth_position_sha256": "6d548f9777f07c608fcea90cedbdc404b97228f49f8b049f495b2657caa525b1",
+        "initial_state": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/experiments/ur3_cov65_20261127/blind_test_12_v1/initial_states/long_2026112812.npz"
+      }
+    ]
+  },
+  "rules": {
+    "dev14_tuning_allowed": [
+      "expert6",
+      "hard8"
+    ],
+    "strict_one_shot_never_tune": [
+      "blind12"
+    ]
+  }
+}

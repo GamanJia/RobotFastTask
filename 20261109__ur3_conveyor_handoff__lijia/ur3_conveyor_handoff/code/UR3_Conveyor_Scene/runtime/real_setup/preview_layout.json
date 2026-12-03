@@ -1,0 +1,34 @@
+{
+  "description": "Reconstruction preview. Measured dimensions come from measured_layout.json; values below are editable assumptions.",
+  "table_width_m": 1.4,
+  "table_depth_m": 1.05,
+  "table_center_y_m": 0.35,
+  "table_thickness_m": 0.035,
+  "base_plate_thickness_m": 0.012,
+  "base_rotation_xyzw": [0, 0, 0, 1],
+  "main_camera_x_m": 0,
+  "main_camera_look_at_table_frame_m": [0, 0.27, 0.025],
+  "main_camera_horizontal_fov_deg": 69,
+  "wrist_camera_horizontal_fov_deg": 87,
+  "camera_resolution": [640, 480],
+  "wrist_camera_position_in_gripper_m": [0, -0.067, 0.035],
+  "wrist_camera_target_in_gripper_m": [0, 0, 0.24],
+  "gripper_mount_offset_in_wrist_m": [0, 0, 0.018],
+  "home_arm_joints_rad": [[0.65, -1.65, 1.25, -1.1707963268, -1.5707963268, -0.9207963268], [1.9, -1.65, 1.25, -1.1707963268, -1.5707963268, 0.3292036732]],
+  "home_gripper_width_m": 0.12,
+  "garment": {
+    "type": "top_long",
+    "label": "Long-sleeve top",
+    "asset": "assets/long_sleeve_6_1.usdc",
+    "source_model": "Top_Long_Seen_0/TCLC_002_obj_exp",
+    "diffuse_color_rgb": [0.25, 0.25, 0.25],
+    "position_in_table_frame_m": [0, 0.39, 0.09]
+  },
+  "notes": [
+    "Table width/depth/thickness and mount plates estimated from the supplied photo.",
+    "Camera fields of view are nominal preview approximations, not calibrated intrinsics.",
+    "Camera aim and wrist extrinsics are unmeasured. D435i is opposite the arms, not directly overhead.",
+    "The AG appearance uses manufacturer CAD; joint model is a reduced driven linkage, not a calibrated adaptive gripper.",
+    "Robot base yaw and initial joint pose are preview choices, not measurements of the photo."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "ur3_saved_evaluation_v1",
+  "role": "future_unused_final_template_not_frozen",
+  "fps": 30,
+  "control_duration_s": 8,
+  "hold_duration_s": 2,
+  "parameter_dtype": "float32",
+  "environment_source_sha256": "FILL_BEFORE_FREEZING",
+  "scene_context_sha256": "FILL_BEFORE_FREEZING",
+  "expected_policy": {
+    "experiment": "FILL_NEW_MODEL",
+    "checkpoint_step": null,
+    "model_kind": "full",
+    "control_hz": 30,
+    "execute_steps_per_query": 5,
+    "executor_version": "gripper_hysteresis_and_clearance_v3",
+    "close_intent_width_m": 0.008,
+    "release_intent_width_m": 0.012,
+    "gripper_width_rate_limit_m_s": 1.05,
+    "predicted_clearance_margin_m": 0.012,
+    "joint_command_step_limit_rad": 0.08
+  },
+  "cases": [],
+  "denominator_rule": "All planned cases remain, including failures and incomplete records",
+  "execute_simulation": false
+}

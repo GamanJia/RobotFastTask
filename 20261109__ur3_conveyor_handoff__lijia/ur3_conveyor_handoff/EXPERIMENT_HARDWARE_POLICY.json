@@ -1,0 +1,29 @@
+{
+  "allowed_physical_gpus": [
+    2,
+    3
+  ],
+  "confirmed_ecc_slot": "P1-DIMMB1",
+  "unrecognized_slot_requiring_inspection": "P1-DIMMF1",
+  "excluded_cpu_sockets": [
+    0
+  ],
+  "excluded_numa_nodes": [
+    0
+  ],
+  "validated_numa_nodes": [
+    1
+  ],
+  "validated_boot_id": "0f26da8f-eb5b-448f-8f5b-679efb7a6aa4",
+  "validation_evidence": "runs/fast_manipulation/pi05_d_clearance52/diagnostics/numa1_isolation_20261112/preflight.json",
+  "cpu_count_limit": 8,
+  "reason": "User requires future experiments to avoid faulty hardware. CPU1 on the motherboard corresponds to Linux Socket0. Conservatively exclude its CPU and NUMA memory domain; no remaining domain is declared healthy without verification.",
+  "limitations": [
+    "CPU affinity alone cannot isolate a defective DIMM.",
+    "Process memory binding is not proof that shared page cache, kernel or DMA allocations avoid faulty hardware.",
+    "Historical physical error addresses must not be reused across changed memory maps.",
+    "No new workload is allowed until platform isolation/repair is documented and the experiment pause is resolved."
+  ],
+  "validation_scope": "Verified process/cgroup allocation constraints only; not a hardware-health certification",
+  "gpu_authorization_update": "User authorizes all four; this bounded evaluation uses only2/3."
+}

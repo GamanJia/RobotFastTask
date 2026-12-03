@@ -1,0 +1,301 @@
+episode	label	seed	pouch_id	split	face	decision	dur_s	ang_deg	def_max_mm	train_frames	reason
+ep_5000_bubble_kraft_m_down	label_not_up	5000	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	178.1	61.26	209	label_angle=178.10deg
+ep_5001_bubble_white_flat_down	clean	5001	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.7	50.23	219	ok
+ep_5002_bubble_sky_flat_down	label_not_up	5002	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.6	38.69	209	label_angle=179.60deg
+ep_5003_bubble_sage_flat_down	off_belt	5003	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	4.84	40.16	209	detail={'x_ok': True, 'y_ok': True, 'z_ok': False, 'z_min_m': 0.9983, 'z_max_m': 1.064, 'rel_vel_m_s': 0.0147, 'stably_riding': True}
+ep_5004_bubble_kraft_m_down	clean	5004	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.62	59.88	209	ok
+ep_5005_bubble_white_flat_down	label_not_up	5005	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	142.86	48.65	219	label_angle=142.86deg
+ep_5006_bubble_sky_flat_down	clean	5006	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.033	0.3	43.04	212	ok
+ep_5007_bubble_sage_flat_down	clean	5007	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.15	44.13	209	ok
+ep_5008_bubble_kraft_m_down	clean	5008	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.8	39.94	209	ok
+ep_5009_bubble_white_flat_down	label_not_visible_main	5009	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.68	48.51	220	fin_proj={'in_bounds': False, 'facing_dot': 0.552, 'proj_area_px': 1972.5, 'bright_label_px': 2833, 'contrast_std': 34.7, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 186, 81, 223], 'corners_uv': [[80.8, 186.27], [10.12, 194.04], [-3.71, 222.77], [72.33, 213.85]]}
+ep_5010_bubble_sky_flat_down	label_not_visible_main	5010	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.5	40.36	209	fin_proj={'in_bounds': True, 'facing_dot': 0.556, 'proj_area_px': 1937.8, 'bright_label_px': 2800, 'contrast_std': 17.1, 'pixel_visible_ok': False, 'bbox_xyxy': [45, 175, 98, 226], 'corners_uv': [[47.44, 185.12], [45.98, 225.65], [97.28, 214.33], [93.82, 175.93]]}
+ep_5011_bubble_sage_flat_down	label_not_up	5011	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.84	50.36	209	label_angle=179.84deg
+ep_5012_bubble_kraft_m_down	clean	5012	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.76	44.48	209	ok
+ep_5013_bubble_white_flat_down	label_not_up	5013	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	134.64	51.4	219	label_angle=134.64deg
+ep_5014_bubble_sky_flat_down	clean	5014	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.53	57.88	209	ok
+ep_5015_bubble_sage_flat_down	clean	5015	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.32	63.95	216	ok
+ep_5016_bubble_kraft_m_down	clean	5016	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	0.93	60.93	220	ok
+ep_5017_bubble_white_flat_down	clean	5017	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.64	48.74	209	ok
+ep_5018_bubble_sky_flat_down	label_not_up	5018	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.033	175.62	45.56	212	label_angle=175.62deg
+ep_5019_bubble_sage_flat_down	clean	5019	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.067	0.17	50.44	213	ok
+ep_5020_bubble_kraft_m_down	clean	5020	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.88	46.81	209	ok
+ep_5021_bubble_white_flat_down	clean	5021	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.85	47.67	209	ok
+ep_5022_bubble_sky_flat_down	label_not_up	5022	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	177.79	51.06	209	label_angle=177.79deg
+ep_5023_bubble_sage_flat_down	label_not_up	5023	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	80.22	70.06	209	label_angle=80.22deg
+ep_5024_bubble_kraft_m_down	label_not_visible_main	5024	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	0.3	63.79	220	fin_proj={'in_bounds': False, 'facing_dot': 0.643, 'proj_area_px': 3813.9, 'bright_label_px': 5210, 'contrast_std': 42.4, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 245, 85, 315], 'corners_uv': [[42.03, 314.95], [84.32, 247.6], [32.82, 245.66], [-17.16, 312.3]]}
+ep_5025_bubble_white_flat_down	label_not_up	5025	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.27	40.77	209	label_angle=179.27deg
+ep_5026_bubble_sky_flat_down	label_not_visible_main	5026	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.067	1.16	43.83	213	fin_proj={'in_bounds': True, 'facing_dot': 0.566, 'proj_area_px': 1893.3, 'bright_label_px': 2588, 'contrast_std': 17.8, 'pixel_visible_ok': False, 'bbox_xyxy': [82, 174, 133, 223], 'corners_uv': [[83.12, 182.25], [82.03, 222.55], [132.29, 212.95], [128.48, 174.54]]}
+ep_5027_bubble_sage_flat_down	clean	5027	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.33	52.22	209	ok
+ep_5028_bubble_kraft_m_down	clean	5028	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.59	63.48	216	ok
+ep_5029_bubble_white_flat_down	clean	5029	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	1.01	41.84	216	ok
+ep_5030_bubble_sky_flat_down	label_not_up	5030	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	179.53	58.77	219	label_angle=179.53deg
+ep_5031_bubble_sage_flat_down	label_not_up	5031	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.033	159.49	66.9	212	label_angle=159.49deg
+ep_5032_bubble_kraft_m_down	clean	5032	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.3	65.58	216	ok
+ep_5033_bubble_white_flat_down	label_not_up	5033	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	179.49	58.8	216	label_angle=179.49deg
+ep_5034_bubble_sky_flat_down	label_not_up	5034	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	148.46	47.14	209	label_angle=148.46deg
+ep_5035_bubble_sage_flat_down	label_not_up	5035	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.57	50.33	209	label_angle=179.57deg
+ep_5036_bubble_kraft_m_down	label_not_up	5036	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	37.03	63.17	212	label_angle=37.03deg
+ep_5037_bubble_white_flat_down	label_not_up	5037	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	172.97	50.26	209	label_angle=172.97deg
+ep_5038_bubble_sky_flat_down	label_not_visible_main	5038	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	2.98	52.79	209	fin_proj={'in_bounds': True, 'facing_dot': 0.537, 'proj_area_px': 1729.6, 'bright_label_px': 2430, 'contrast_std': 17.9, 'pixel_visible_ok': False, 'bbox_xyxy': [86, 171, 137, 217], 'corners_uv': [[136.8, 207.16], [131.44, 171.98], [86.67, 179.57], [87.21, 216.63]]}
+ep_5039_bubble_sage_flat_down	label_not_visible_main	5039	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.39	59.01	216	fin_proj={'in_bounds': False, 'facing_dot': 0.644, 'proj_area_px': 3937.1, 'bright_label_px': 2606, 'contrast_std': 37.3, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 269, 57, 317], 'corners_uv': [[-62.86, 312.84], [28.88, 316.64], [56.82, 272.8], [-27.11, 269.58]]}
+ep_5040_bubble_kraft_m_down	clean	5040	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.34	64.47	209	ok
+ep_5041_bubble_white_flat_down	clean	5041	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.52	50.19	209	ok
+ep_5042_bubble_sky_flat_down	clean	5042	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.3	1.26	56.85	220	ok
+ep_5043_bubble_sage_flat_down	clean	5043	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.16	57.27	209	ok
+ep_5044_bubble_kraft_m_down	clean	5044	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.8	60.23	216	ok
+ep_5045_bubble_white_flat_down	clean	5045	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.78	54.43	219	ok
+ep_5046_bubble_sky_flat_down	label_not_up	5046	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	141.09	51.18	216	label_angle=141.09deg
+ep_5047_bubble_sage_flat_down	clean	5047	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.22	56.36	209	ok
+ep_5048_bubble_kraft_m_down	clean	5048	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.56	61.09	216	ok
+ep_5049_bubble_white_flat_down	clean	5049	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.91	51.62	209	ok
+ep_5050_bubble_sky_flat_down	label_not_up	5050	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	174.04	56.63	209	label_angle=174.04deg
+ep_5051_bubble_sage_flat_down	clean	5051	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.19	54.05	220	ok
+ep_5052_bubble_kraft_m_down	label_not_up	5052	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.72	39.67	209	label_angle=179.72deg
+ep_5053_bubble_white_flat_down	label_not_up	5053	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	8.88	60.68	216	label_angle=8.88deg
+ep_5054_bubble_sky_flat_down	label_not_up	5054	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	106.96	36.62	209	label_angle=106.96deg
+ep_5055_bubble_sage_flat_down	label_not_visible_main	5055	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.49	57.54	219	fin_proj={'in_bounds': False, 'facing_dot': 0.63, 'proj_area_px': 3480.7, 'bright_label_px': 4784, 'contrast_std': 36.1, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 239, 69, 313], 'corners_uv': [[68.8, 279.28], [31.49, 239.38], [-23.35, 266.78], [11.07, 312.15]]}
+ep_5056_bubble_kraft_m_down	clean	5056	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.38	60.15	216	ok
+ep_5057_bubble_white_flat_down	clean	5057	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.75	49.48	209	ok
+ep_5058_bubble_sky_flat_down	label_not_up	5058	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.033	158.4	46.48	212	label_angle=158.40deg
+ep_5059_bubble_sage_flat_down	clean	5059	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.21	55.14	209	ok
+ep_5060_bubble_kraft_m_down	label_not_up	5060	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	179.5	45.44	212	label_angle=179.50deg
+ep_5061_bubble_white_flat_down	clean	5061	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.033	0.72	56.54	212	ok
+ep_5062_bubble_sky_flat_down	clean	5062	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.033	0.56	60.58	212	ok
+ep_5063_bubble_sage_flat_down	label_not_up	5063	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.77	56.44	209	label_angle=179.77deg
+ep_5064_bubble_kraft_m_down	clean	5064	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.88	54.49	216	ok
+ep_5065_bubble_white_flat_down	clean	5065	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.58	49.22	209	ok
+ep_5066_bubble_sky_flat_down	clean	5066	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.69	52.88	209	ok
+ep_5067_bubble_sage_flat_down	clean	5067	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.36	43.68	209	ok
+ep_5068_bubble_kraft_m_down	clean	5068	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.067	0.7	61.45	213	ok
+ep_5069_bubble_white_flat_down	clean	5069	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.84	55.02	209	ok
+ep_5070_bubble_sky_flat_down	off_belt	5070	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	3.09	52.62	209	detail={'x_ok': True, 'y_ok': True, 'z_ok': False, 'z_min_m': 1.0032, 'z_max_m': 1.0598, 'rel_vel_m_s': 0.0162, 'stably_riding': True}
+ep_5071_bubble_sage_flat_down	clean	5071	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.18	42.59	209	ok
+ep_5072_bubble_kraft_m_down	clean	5072	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	0.62	43.47	212	ok
+ep_5073_bubble_white_flat_down	clean	5073	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.65	51.01	216	ok
+ep_5074_bubble_sky_flat_down	clean	5074	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	1.49	64.41	209	ok
+ep_5075_bubble_sage_flat_down	label_not_up	5075	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.65	49.57	209	label_angle=179.65deg
+ep_5076_bubble_kraft_m_down	label_not_up	5076	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.067	179.91	44.88	213	label_angle=179.91deg
+ep_5077_bubble_white_flat_down	clean	5077	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.067	2.01	60.56	213	ok
+ep_5078_bubble_sky_flat_down	clean	5078	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.24	50.88	209	ok
+ep_5079_bubble_sage_flat_down	clean	5079	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.25	62.22	209	ok
+ep_5080_bubble_kraft_m_down	clean	5080	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.65	59.85	216	ok
+ep_5081_bubble_white_flat_down	clean	5081	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	1.03	42.08	216	ok
+ep_5082_bubble_sky_flat_down	label_not_up	5082	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	179.79	42.52	216	label_angle=179.79deg
+ep_5083_bubble_sage_flat_down	clean	5083	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.37	44.4	209	ok
+ep_5084_bubble_kraft_m_down	clean	5084	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.41	60.72	216	ok
+ep_5085_bubble_white_flat_down	label_not_up	5085	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	179.84	47.16	220	label_angle=179.84deg
+ep_5086_bubble_sky_flat_down	label_not_up	5086	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	172.54	43.03	209	label_angle=172.54deg
+ep_5087_bubble_sage_flat_down	clean	5087	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	4.01	72.64	216	ok
+ep_5088_bubble_kraft_m_down	label_not_up	5088	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	133.5	57.57	209	label_angle=133.50deg
+ep_5089_bubble_white_flat_down	clean	5089	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.64	47.61	220	ok
+ep_5090_bubble_sky_flat_down	label_not_up	5090	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	177.31	51.94	209	label_angle=177.31deg
+ep_5091_bubble_sage_flat_down	clean	5091	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.18	61.68	209	ok
+ep_5092_bubble_kraft_m_down	clean	5092	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.73	45.4	216	ok
+ep_5093_bubble_white_flat_down	clean	5093	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.61	48.64	220	ok
+ep_5094_bubble_sky_flat_down	clean	5094	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	0.33	49.86	219	ok
+ep_5095_bubble_sage_flat_down	label_not_up	5095	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.88	42.34	209	label_angle=179.88deg
+ep_5096_bubble_kraft_m_down	clean	5096	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.79	42.75	216	ok
+ep_5097_bubble_white_flat_down	off_belt	5097	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.39	60.15	209	detail={'x_ok': True, 'y_ok': False, 'z_ok': False, 'z_min_m': 0.9192, 'z_max_m': 0.9627, 'rel_vel_m_s': 0.0519, 'stably_riding': True}
+ep_5098_bubble_sky_flat_down	off_belt	5098	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	3.51	47.49	209	detail={'x_ok': True, 'y_ok': True, 'z_ok': False, 'z_min_m': 1.0006, 'z_max_m': 1.0603, 'rel_vel_m_s': 0.0138, 'stably_riding': True}
+ep_5099_bubble_sage_flat_down	clean	5099	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.75	65.19	209	ok
+ep_5100_bubble_kraft_m_down	label_not_up	5100	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	178.63	54.17	220	label_angle=178.63deg
+ep_5101_bubble_white_flat_down	clean	5101	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.91	50.36	220	ok
+ep_5102_bubble_sky_flat_down	clean	5102	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.36	52.45	209	ok
+ep_5103_bubble_sage_flat_down	label_not_up	5103	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	176.42	58.27	209	label_angle=176.42deg
+ep_5104_bubble_kraft_m_down	label_not_up	5104	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	161.21	50.19	209	label_angle=161.21deg
+ep_5105_bubble_white_flat_down	clean	5105	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.62	50.78	216	ok
+ep_5106_bubble_sky_flat_down	label_not_up	5106	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	172.8	54.55	209	label_angle=172.80deg
+ep_5107_bubble_sage_flat_down	clean	5107	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.2	56.12	209	ok
+ep_5108_bubble_kraft_m_down	clean	5108	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.43	62.67	216	ok
+ep_5109_bubble_white_flat_down	clean	5109	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.86	50.83	220	ok
+ep_5110_bubble_sky_flat_down	clean	5110	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.43	52.57	209	ok
+ep_5111_bubble_sage_flat_down	label_not_up	5111	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.45	53.31	209	label_angle=179.45deg
+ep_5112_bubble_kraft_m_down	clean	5112	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.4	56.15	216	ok
+ep_5113_bubble_white_flat_down	clean	5113	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.58	47.24	219	ok
+ep_5114_bubble_sky_flat_down	clean	5114	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.31	51.73	209	ok
+ep_5115_bubble_sage_flat_down	clean	5115	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.55	46.68	209	ok
+ep_5116_bubble_kraft_m_down	clean	5116	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.33	59.07	216	ok
+ep_5117_bubble_white_flat_down	label_not_visible_main	5117	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.75	59.87	219	fin_proj={'in_bounds': False, 'facing_dot': 0.652, 'proj_area_px': 4118.2, 'bright_label_px': 1492, 'contrast_std': 38.8, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 290, 32, 340], 'corners_uv': [[-88.72, 339.18], [6.54, 336.45], [31.83, 290.66], [-54.78, 292.81]]}
+ep_5118_bubble_sky_flat_down	clean	5118	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	0.39	47.41	219	ok
+ep_5119_bubble_sage_flat_down	label_not_up	5119	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.58	45.02	209	label_angle=179.58deg
+ep_5120_bubble_kraft_m_down	clean	5120	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	0.35	54.41	219	ok
+ep_5121_bubble_white_flat_down	clean	5121	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.7	55.86	220	ok
+ep_5122_bubble_sky_flat_down	clean	5122	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.45	51.15	216	ok
+ep_5123_bubble_sage_flat_down	clean	5123	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.42	58.77	220	ok
+ep_5124_bubble_kraft_m_down	clean	5124	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	1.07	44.46	209	ok
+ep_5125_bubble_white_flat_down	label_not_up	5125	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	177.69	40.31	209	label_angle=177.69deg
+ep_5126_bubble_sky_flat_down	clean	5126	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.83	61.53	209	ok
+ep_5127_bubble_sage_flat_down	clean	5127	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.08	60.14	220	ok
+ep_5128_bubble_kraft_m_down	label_not_up	5128	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	158.19	54.47	220	label_angle=158.19deg
+ep_5129_bubble_white_flat_down	clean	5129	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.7	52.99	220	ok
+ep_5130_bubble_sky_flat_down	label_not_up	5130	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	177.69	54.82	209	label_angle=177.69deg
+ep_5131_bubble_sage_flat_down	clean	5131	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.31	60.13	216	ok
+ep_5132_bubble_kraft_m_down	clean	5132	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.45	47.44	209	ok
+ep_5133_bubble_white_flat_down	clean	5133	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	0.9	46.04	220	ok
+ep_5134_bubble_sky_flat_down	label_not_up	5134	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	172.7	57.86	216	label_angle=172.70deg
+ep_5135_bubble_sage_flat_down	clean	5135	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.27	52.4	209	ok
+ep_5136_bubble_kraft_m_down	label_not_up	5136	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.067	86.9	68.34	213	label_angle=86.90deg
+ep_5137_bubble_white_flat_down	label_not_up	5137	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	179.35	57.95	220	label_angle=179.35deg
+ep_5138_bubble_sky_flat_down	label_not_up	5138	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.59	50.09	209	label_angle=179.59deg
+ep_5139_bubble_sage_flat_down	clean	5139	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.27	52.96	216	ok
+ep_5140_bubble_kraft_m_down	label_not_up	5140	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	115.4	55.52	220	label_angle=115.40deg
+ep_5141_bubble_white_flat_down	clean	5141	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.033	0.71	42.33	212	ok
+ep_5142_bubble_sky_flat_down	clean	5142	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.31	50.23	216	ok
+ep_5143_bubble_sage_flat_down	clean	5143	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.17	55.52	209	ok
+ep_5144_bubble_kraft_m_down	label_not_visible_main	5144	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	0.97	64.61	219	fin_proj={'in_bounds': False, 'facing_dot': 0.649, 'proj_area_px': 4067.1, 'bright_label_px': 3242, 'contrast_std': 27.4, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 263, 68, 310], 'corners_uv': [[67.32, 265.48], [-19.8, 263.76], [-53.47, 307.58], [41.71, 309.67]]}
+ep_5145_bubble_white_flat_down	clean	5145	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.033	0.96	52.74	212	ok
+ep_5146_bubble_sky_flat_down	clean	5146	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.39	54.08	209	ok
+ep_5147_bubble_sage_flat_down	label_not_up	5147	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.067	179.64	43.17	213	label_angle=179.64deg
+ep_5148_bubble_kraft_m_down	clean	5148	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.43	56.63	209	ok
+ep_5149_bubble_white_flat_down	label_not_up	5149	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	178.32	54.59	209	label_angle=178.32deg
+ep_5150_bubble_sky_flat_down	label_not_up	5150	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	179.56	63.94	216	label_angle=179.56deg
+ep_5151_bubble_sage_flat_down	clean	5151	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.1	61.82	209	ok
+ep_5152_bubble_kraft_m_down	clean	5152	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.52	59.21	209	ok
+ep_5153_bubble_white_flat_down	label_not_visible_main	5153	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.8	59.22	209	fin_proj={'in_bounds': False, 'facing_dot': 0.664, 'proj_area_px': 3569.4, 'bright_label_px': 5409, 'contrast_std': 39.3, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 254, 80, 328], 'corners_uv': [[-16.91, 284.6], [24.49, 327.56], [79.74, 292.21], [36.83, 254.67]]}
+ep_5154_bubble_sky_flat_down	label_not_visible_main	5154	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.4	49.2	209	fin_proj={'in_bounds': False, 'facing_dot': 0.623, 'proj_area_px': 2873.9, 'bright_label_px': 4531, 'contrast_std': 31.5, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 228, 91, 282], 'corners_uv': [[89.4, 228.01], [6.64, 246.31], [0.67, 281.79], [90.08, 260.51]]}
+ep_5155_bubble_sage_flat_down	clean	5155	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.42	56.99	216	ok
+ep_5156_bubble_kraft_m_down	clean	5156	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.47	60.44	209	ok
+ep_5157_bubble_white_flat_down	label_not_up	5157	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.91	46.56	209	label_angle=179.91deg
+ep_5158_bubble_sky_flat_down	clean	5158	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.39	57.87	216	ok
+ep_5159_bubble_sage_flat_down	clean	5159	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.41	52.11	209	ok
+ep_5160_bubble_kraft_m_down	label_not_up	5160	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	176.05	64.48	219	label_angle=176.05deg
+ep_5161_bubble_white_flat_down	clean	5161	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.57	50.06	216	ok
+ep_5162_bubble_sky_flat_down	clean	5162	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.31	39.81	209	ok
+ep_5163_bubble_sage_flat_down	clean	5163	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.19	46.99	216	ok
+ep_5164_bubble_kraft_m_down	clean	5164	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.4	45.6	209	ok
+ep_5165_bubble_white_flat_down	label_not_up	5165	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.6	44.75	209	label_angle=179.60deg
+ep_5166_bubble_sky_flat_down	off_belt	5166	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	2.25	35.42	209	detail={'x_ok': True, 'y_ok': True, 'z_ok': False, 'z_min_m': 1.0044, 'z_max_m': 1.0601, 'rel_vel_m_s': 0.0149, 'stably_riding': True}
+ep_5167_bubble_sage_flat_down	clean	5167	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.57	60.65	216	ok
+ep_5168_bubble_kraft_m_down	label_not_visible_main	5168	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.99	67.22	209	fin_proj={'in_bounds': False, 'facing_dot': 0.671, 'proj_area_px': 4366.1, 'bright_label_px': 6570, 'contrast_std': 46.3, 'pixel_visible_ok': False, 'bbox_xyxy': [0, 265, 100, 344], 'corners_uv': [[50.24, 343.58], [99.61, 269.52], [47.69, 265.04], [-9.36, 337.32]]}
+ep_5169_bubble_white_flat_down	clean	5169	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.92	44.97	219	ok
+ep_5170_bubble_sky_flat_down	clean	5170	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.46	53.45	216	ok
+ep_5171_bubble_sage_flat_down	clean	5171	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.14	62.4	216	ok
+ep_5172_bubble_kraft_m_down	clean	5172	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.79	55.31	209	ok
+ep_5173_bubble_white_flat_down	clean	5173	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.84	59.58	209	ok
+ep_5174_bubble_sky_flat_down	clean	5174	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.83	54.74	209	ok
+ep_5175_bubble_sage_flat_down	clean	5175	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.2	56.57	220	ok
+ep_5176_bubble_kraft_m_down	clean	5176	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.68	57.58	209	ok
+ep_5177_bubble_white_flat_down	clean	5177	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.87	43.68	216	ok
+ep_5178_bubble_sky_flat_down	label_not_up	5178	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	178.98	43.53	209	label_angle=178.98deg
+ep_5179_bubble_sage_flat_down	clean	5179	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.26	49.49	220	ok
+ep_5180_bubble_kraft_m_down	off_belt	5180	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	3.24	64.05	209	detail={'x_ok': True, 'y_ok': True, 'z_ok': False, 'z_min_m': 1.0043, 'z_max_m': 1.0654, 'rel_vel_m_s': 0.0135, 'stably_riding': True}
+ep_5181_bubble_white_flat_down	label_not_up	5181	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	169.16	40.83	209	label_angle=169.16deg
+ep_5182_bubble_sky_flat_down	label_not_up	5182	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	179.13	61.51	216	label_angle=179.13deg
+ep_5183_bubble_sage_flat_down	clean	5183	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.033	0.34	60.41	212	ok
+ep_5184_bubble_kraft_m_down	clean	5184	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.3	0.81	64.04	220	ok
+ep_5185_bubble_white_flat_down	label_not_up	5185	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	142.32	35.34	209	label_angle=142.32deg
+ep_5186_bubble_sky_flat_down	label_not_up	5186	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.61	63.62	209	label_angle=179.61deg
+ep_5187_bubble_sage_flat_down	clean	5187	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.4	41.91	209	ok
+ep_5188_bubble_kraft_m_down	clean	5188	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	0.38	60.18	212	ok
+ep_5189_bubble_white_flat_down	clean	5189	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	1.05	57.84	220	ok
+ep_5190_bubble_sky_flat_down	clean	5190	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.33	52.66	216	ok
+ep_5191_bubble_sage_flat_down	label_not_up	5191	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.74	40.88	209	label_angle=179.74deg
+ep_5192_bubble_kraft_m_down	label_not_up	5192	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.13	55.91	209	label_angle=179.13deg
+ep_5193_bubble_white_flat_down	clean	5193	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.81	49.26	209	ok
+ep_5194_bubble_sky_flat_down	clean	5194	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.43	43.58	209	ok
+ep_5195_bubble_sage_flat_down	label_not_visible_main	5195	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.2	50.86	219	fin_proj={'in_bounds': True, 'facing_dot': 0.636, 'proj_area_px': 2747.1, 'bright_label_px': 5795, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [71, 210, 165, 270], 'corners_uv': [[164.94, 238.79], [114.31, 210.09], [71.77, 236.49], [122.71, 269.26]]}
+ep_5196_bubble_kraft_m_down	label_not_up	5196	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.067	121.12	44.11	213	label_angle=121.12deg
+ep_5197_bubble_white_flat_down	clean	5197	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.75	55.97	209	ok
+ep_5198_bubble_sky_flat_down	clean	5198	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.19	51.79	209	ok
+ep_5199_bubble_sage_flat_down	label_not_up	5199	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.8	48.42	209	label_angle=179.80deg
+ep_5200_bubble_kraft_m_down	label_not_up	5200	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	156.53	61.38	219	label_angle=156.53deg
+ep_5201_bubble_white_flat_down	label_not_up	5201	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.89	50.46	209	label_angle=179.89deg
+ep_5202_bubble_sky_flat_down	clean	5202	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	0.13	64.07	219	ok
+ep_5203_bubble_sage_flat_down	label_not_up	5203	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	93.48	60.93	209	label_angle=93.48deg
+ep_5204_bubble_kraft_m_down	clean	5204	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.81	41.31	209	ok
+ep_5205_bubble_white_flat_down	label_not_up	5205	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	178.31	56.06	209	label_angle=178.31deg
+ep_5206_bubble_sky_flat_down	label_not_up	5206	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	179.91	44.99	216	label_angle=179.91deg
+ep_5207_bubble_sage_flat_down	label_not_visible_main	5207	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.3	64.62	216	fin_proj={'in_bounds': True, 'facing_dot': 0.654, 'proj_area_px': 2932.6, 'bright_label_px': 3900, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [102, 218, 161, 282], 'corners_uv': [[160.51, 271.63], [160.65, 218.27], [109.64, 226.19], [102.63, 281.75]]}
+ep_5208_bubble_kraft_m_down	label_not_visible_main	5208	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.46	56.05	209	fin_proj={'in_bounds': True, 'facing_dot': 0.57, 'proj_area_px': 2238.5, 'bright_label_px': 4730, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [50, 178, 135, 232], 'corners_uv': [[134.19, 206.76], [93.9, 178.06], [50.47, 198.91], [89.52, 231.13]]}
+ep_5209_bubble_white_flat_down	label_not_up	5209	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	179.71	47.9	220	label_angle=179.71deg
+ep_5210_bubble_sky_flat_down	label_not_up	5210	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	14.24	56.56	209	label_angle=14.24deg
+ep_5211_bubble_sage_flat_down	label_not_up	5211	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.59	57.32	209	label_angle=179.59deg
+ep_5212_bubble_kraft_m_down	label_not_up	5212	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	174.84	57.31	209	label_angle=174.84deg
+ep_5213_bubble_white_flat_down	label_not_visible_main	5213	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.067	0.74	52.1	213	fin_proj={'in_bounds': True, 'facing_dot': 0.592, 'proj_area_px': 2039.1, 'bright_label_px': 3087, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [97, 189, 159, 237], 'corners_uv': [[147.78, 232.68], [158.68, 189.34], [113.64, 192.47], [97.31, 236.52]]}
+ep_5214_bubble_sky_flat_down	label_not_visible_main	5214	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.3	0.8	61.41	220	fin_proj={'in_bounds': True, 'facing_dot': 0.764, 'proj_area_px': 3559.8, 'bright_label_px': 6528, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [223, 256, 324, 319], 'corners_uv': [[323.62, 277.04], [249.03, 256.23], [223.09, 293.64], [302.76, 318.18]]}
+ep_5215_bubble_sage_flat_down	label_not_up	5215	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	179.24	43.7	216	label_angle=179.24deg
+ep_5216_bubble_kraft_m_down	label_not_visible_main	5216	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	0.54	66.78	212	fin_proj={'in_bounds': True, 'facing_dot': 0.687, 'proj_area_px': 4237.0, 'bright_label_px': 6560, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [36, 257, 115, 338], 'corners_uv': [[103.45, 326.89], [114.94, 257.82], [57.27, 266.11], [36.35, 337.88]]}
+ep_5217_bubble_white_flat_down	label_not_up	5217	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	179.9	40.91	216	label_angle=179.90deg
+ep_5218_bubble_sky_flat_down	label_not_visible_main	5218	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.36	35.28	209	fin_proj={'in_bounds': True, 'facing_dot': 0.698, 'proj_area_px': 2827.8, 'bright_label_px': 3690, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [179, 232, 268, 272], 'corners_uv': [[179.22, 268.16], [260.52, 271.59], [267.73, 235.6], [192.68, 232.64]]}
+ep_5219_bubble_sage_flat_down	label_not_visible_main	5219	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.07	50.35	220	fin_proj={'in_bounds': True, 'facing_dot': 0.583, 'proj_area_px': 2152.4, 'bright_label_px': 4590, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [72, 180, 156, 233], 'corners_uv': [[155.47, 208.6], [114.37, 180.85], [72.75, 201.67], [113.02, 232.78]]}
+ep_5220_bubble_kraft_m_down	clean	5220	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.54	41.42	209	ok
+ep_5221_bubble_white_flat_down	clean	5221	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.99	53.59	209	ok
+ep_5222_bubble_sky_flat_down	label_not_up	5222	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.68	45.96	209	label_angle=179.68deg
+ep_5223_bubble_sage_flat_down	dropped_before_handoff	5223	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	179.62	39.68	209	handoff_min_z=1.0924
+ep_5224_bubble_kraft_m_down	clean	5224	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	0.57	61.72	219	ok
+ep_5225_bubble_white_flat_down	label_not_up	5225	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	179.65	40.07	216	label_angle=179.65deg
+ep_5226_bubble_sky_flat_down	clean	5226	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.067	0.48	49.29	213	ok
+ep_5227_bubble_sage_flat_down	clean	5227	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.3	0.14	52.34	220	ok
+ep_5228_bubble_kraft_m_down	clean	5228	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	0.29	59.66	212	ok
+ep_5229_bubble_white_flat_down	clean	5229	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.89	42.89	216	ok
+ep_5230_bubble_sky_flat_down	label_not_up	5230	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	170.55	52.76	209	label_angle=170.55deg
+ep_5231_bubble_sage_flat_down	clean	5231	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.24	55.32	209	ok
+ep_5232_bubble_kraft_m_down	clean	5232	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.59	54.59	209	ok
+ep_5233_bubble_white_flat_down	clean	5233	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.067	1.29	60.17	213	ok
+ep_5234_bubble_sky_flat_down	clean	5234	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.62	66.53	216	ok
+ep_5235_bubble_sage_flat_down	clean	5235	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.033	0.4	58.79	212	ok
+ep_5236_bubble_kraft_m_down	label_not_up	5236	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.56	40.93	209	label_angle=179.56deg
+ep_5237_bubble_white_flat_down	clean	5237	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.62	57.3	219	ok
+ep_5238_bubble_sky_flat_down	label_not_up	5238	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	139.52	47.07	216	label_angle=139.52deg
+ep_5239_bubble_sage_flat_down	clean	5239	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.18	50.4	209	ok
+ep_5240_bubble_kraft_m_down	clean	5240	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.78	40.23	209	ok
+ep_5241_bubble_white_flat_down	clean	5241	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.73	64.68	209	ok
+ep_5242_bubble_sky_flat_down	label_not_visible_main	5242	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.42	57.21	209	fin_proj={'in_bounds': True, 'facing_dot': 0.614, 'proj_area_px': 2524.4, 'bright_label_px': 5760, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [43, 209, 138, 268], 'corners_uv': [[58.71, 267.15], [137.15, 233.18], [118.42, 209.36], [43.38, 239.39]]}
+ep_5243_bubble_sage_flat_down	label_not_visible_main	5243	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.54	56.57	209	fin_proj={'in_bounds': True, 'facing_dot': 0.727, 'proj_area_px': 3279.3, 'bright_label_px': 5454, 'contrast_std': 0.0, 'pixel_visible_ok': False, 'bbox_xyxy': [189, 238, 289, 291], 'corners_uv': [[189.58, 275.5], [272.1, 290.58], [288.05, 251.52], [211.49, 238.74]]}
+ep_5244_bubble_kraft_m_down	label_not_up	5244	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.25	48.98	209	label_angle=179.25deg
+ep_5245_bubble_white_flat_down	clean	5245	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.3	3.19	57.08	220	ok
+ep_5246_bubble_sky_flat_down	clean	5246	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.47	43.13	216	ok
+ep_5247_bubble_sage_flat_down	label_not_up	5247	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	179.62	57.59	216	label_angle=179.62deg
+ep_5248_bubble_kraft_m_down	clean	5248	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.61	42.06	209	ok
+ep_5249_bubble_white_flat_down	label_not_up	5249	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	177.61	51.6	209	label_angle=177.61deg
+ep_5250_bubble_sky_flat_down	clean	5250	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.67	66.12	209	ok
+ep_5251_bubble_sage_flat_down	clean	5251	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.16	60.43	219	ok
+ep_5252_bubble_kraft_m_down	label_not_up	5252	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.45	59.18	209	label_angle=179.45deg
+ep_5253_bubble_white_flat_down	clean	5253	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.97	51.82	209	ok
+ep_5254_bubble_sky_flat_down	label_not_up	5254	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	178.64	49.33	219	label_angle=178.64deg
+ep_5255_bubble_sage_flat_down	clean	5255	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.24	54.85	209	ok
+ep_5256_bubble_kraft_m_down	label_not_up	5256	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	162.46	38.04	209	label_angle=162.46deg
+ep_5257_bubble_white_flat_down	clean	5257	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.57	47.34	209	ok
+ep_5258_bubble_sky_flat_down	label_not_up	5258	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	108.33	43.34	209	label_angle=108.33deg
+ep_5259_bubble_sage_flat_down	clean	5259	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.26	59.2	209	ok
+ep_5260_bubble_kraft_m_down	clean	5260	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	0.77	62.68	209	ok
+ep_5261_bubble_white_flat_down	label_not_up	5261	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	179.37	51.37	216	label_angle=179.37deg
+ep_5262_bubble_sky_flat_down	label_not_visible_main	5262	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	2.86	36.46	209	fin_proj={'in_bounds': True, 'facing_dot': 0.533, 'proj_area_px': 1721.8, 'bright_label_px': 2465, 'contrast_std': 17.9, 'pixel_visible_ok': False, 'bbox_xyxy': [86, 173, 140, 217], 'corners_uv': [[95.55, 178.3], [86.35, 216.44], [135.86, 210.19], [139.83, 173.32]]}
+ep_5263_bubble_sage_flat_down	label_not_up	5263	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	176.45	62.03	209	label_angle=176.45deg
+ep_5264_bubble_kraft_m_down	label_not_up	5264	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	178.22	58.73	219	label_angle=178.22deg
+ep_5265_bubble_white_flat_down	clean	5265	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.76	51.72	216	ok
+ep_5266_bubble_sky_flat_down	label_not_up	5266	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.267	179.56	59.5	219	label_angle=179.56deg
+ep_5267_bubble_sage_flat_down	clean	5267	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.35	60.35	219	ok
+ep_5268_bubble_kraft_m_down	label_not_up	5268	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	169.44	51.19	209	label_angle=169.44deg
+ep_5269_bubble_white_flat_down	clean	5269	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.61	51.48	209	ok
+ep_5270_bubble_sky_flat_down	label_not_up	5270	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.65	41.35	209	label_angle=179.65deg
+ep_5271_bubble_sage_flat_down	clean	5271	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.3	43.96	209	ok
+ep_5272_bubble_kraft_m_down	clean	5272	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.033	0.98	72.47	212	ok
+ep_5273_bubble_white_flat_down	clean	5273	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	0.81	48.17	219	ok
+ep_5274_bubble_sky_flat_down	clean	5274	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.033	0.28	51.31	212	ok
+ep_5275_bubble_sage_flat_down	clean	5275	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.167	0.25	55.54	216	ok
+ep_5276_bubble_kraft_m_down	clean	5276	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	0.56	61.0	219	ok
+ep_5277_bubble_white_flat_down	clean	5277	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	0.61	41.38	216	ok
+ep_5278_bubble_sky_flat_down	label_not_visible_main	5278	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	0.36	50.95	209	fin_proj={'in_bounds': True, 'facing_dot': 0.579, 'proj_area_px': 1990.0, 'bright_label_px': 2792, 'contrast_std': 17.8, 'pixel_visible_ok': False, 'bbox_xyxy': [77, 179, 131, 229], 'corners_uv': [[85.28, 185.61], [77.34, 228.42], [128.18, 220.72], [130.87, 179.44]]}
+ep_5279_bubble_sage_flat_down	clean	5279	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.32	56.53	209	ok
+ep_5280_bubble_kraft_m_down	label_not_up	5280	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.067	175.26	57.51	213	label_angle=175.26deg
+ep_5281_bubble_white_flat_down	label_not_up	5281	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.167	179.41	42.21	216	label_angle=179.41deg
+ep_5282_bubble_sky_flat_down	clean	5282	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.17	46.7	216	ok
+ep_5283_bubble_sage_flat_down	clean	5283	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.27	58.19	219	ok
+ep_5284_bubble_kraft_m_down	clean	5284	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.167	0.39	45.44	216	ok
+ep_5285_bubble_white_flat_down	label_not_up	5285	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.46	36.68	209	label_angle=179.46deg
+ep_5286_bubble_sky_flat_down	clean	5286	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	6.167	0.34	53.93	216	ok
+ep_5287_bubble_sage_flat_down	clean	5287	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.48	42.87	209	ok
+ep_5288_bubble_kraft_m_down	label_not_up	5288	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	109.48	53.86	219	label_angle=109.48deg
+ep_5289_bubble_white_flat_down	label_not_up	5289	bubble_white_flat	seen	down	FACE_DOWN_FLIP	6.267	11.45	62.95	219	label_angle=11.45deg
+ep_5290_bubble_sky_flat_down	label_not_up	5290	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.87	53.28	209	label_angle=179.87deg
+ep_5291_bubble_sage_flat_down	clean	5291	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	5.933	0.13	55.81	209	ok
+ep_5292_bubble_kraft_m_down	label_not_up	5292	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	5.933	179.57	41.06	209	label_angle=179.57deg
+ep_5293_bubble_white_flat_down	clean	5293	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	0.7	52.93	209	ok
+ep_5294_bubble_sky_flat_down	label_not_up	5294	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	179.84	57.6	209	label_angle=179.84deg
+ep_5295_bubble_sage_flat_down	clean	5295	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.31	60.75	219	ok
+ep_5296_bubble_kraft_m_down	label_not_up	5296	bubble_kraft_m	seen	down	FACE_DOWN_FLIP	6.267	172.93	56.71	219	label_angle=172.93deg
+ep_5297_bubble_white_flat_down	label_not_up	5297	bubble_white_flat	seen	down	FACE_DOWN_FLIP	5.933	179.32	54.82	209	label_angle=179.32deg
+ep_5298_bubble_sky_flat_down	label_not_up	5298	bubble_sky_flat	seen	down	FACE_DOWN_FLIP	5.933	124.7	54.56	209	label_angle=124.70deg
+ep_5299_bubble_sage_flat_down	clean	5299	bubble_sage_flat	seen	down	FACE_DOWN_FLIP	6.267	0.98	60.59	219	ok

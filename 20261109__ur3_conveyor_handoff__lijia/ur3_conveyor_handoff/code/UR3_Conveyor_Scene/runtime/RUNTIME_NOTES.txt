@@ -1,0 +1,47 @@
+UR3 conveyor live-runtime export
+
+Target: Linux x86_64, NVIDIA GPU, Isaac Sim 6.1, Python 3.12.
+The simulation software, GPU driver and Python virtual environment are not in
+this archive. Assets, original controller source, required input arrays and the
+matching Isaac Lab source snapshot are included. The bundled framework snapshot
+is used instead of any unrelated Isaac Lab installation on the target computer.
+
+Set ISAAC_PYTHON to the executable or python.sh belonging to your Isaac Sim 6.1
+installation/environment. It may contain spaces; quote the value.
+
+  ISAAC_PYTHON="/path/to/isaac/python.sh" bash runtime/run.sh --check
+  ISAAC_PYTHON="/path/to/isaac/python.sh" bash runtime/run.sh
+  ISAAC_PYTHON="/path/to/isaac/python.sh" bash runtime/run.sh --validate --transport-seconds 20
+
+The first command is a CPU-only preflight: it loads model geometry, validates
+recording/calibration integrity, resolves local dependencies, and reports the
+actual vendored framework module paths. It does not open a GPU simulation.
+The second command opens a local interactive window and repeats the conveyor
+transport/reset cycle. It does not connect to a physical robot or start a
+network streaming server. The third command runs a finite headless trial and
+exits. A 20-second trial is normally long enough for one 20cm/s transport/reset
+cycle. Output goes to ../runs/<local timestamp>; use --output PATH to override.
+The existing Pause/Resume and Reload buttons are available in interactive mode.
+
+The controller deliberately preserves the currently validated source dynamics,
+including gravity/contact settings. This export is a reproduction of the
+current preview; it is not a claim of calibrated real-cloth dynamics.
+The UR3 arms hold their initial pose. No learned policy is loaded for this
+conveyor scene. Small teacher trajectory/calibration arrays remain because the
+original reconstruction code validates the exact starting arm and cloth state.
+No training dataset or policy weights are needed.
+
+requirements-tested.txt records versions present in the working source
+installation. If --check reports a missing package, install that dependency into
+the chosen isolated Isaac Sim environment. Do not replace or uninstall the
+Isaac Sim bundled USD/runtime libraries indiscriminately. The run itself uses
+standard OmniPBR.mdl supplied by Isaac Sim; every scene-specific texture is local.
+
+Framework provenance and source versions: environment_source.json.
+Vendored Isaac Lab BSD license: vendor/IsaacLab/LICENSE.
+This source snapshot is ae37b028ea415c91ea2bc32609efcd759ed2b974.
+It uses current surface-deformable interfaces; Isaac Sim 5.x / older Isaac Lab
+branches are not compatible with the live controller without porting.
+
+The optional real_setup/build_tabletop_conveyor.py generator and the current
+conveyor asset dimensions report are also included for future size changes.

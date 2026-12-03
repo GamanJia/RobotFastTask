@@ -1,0 +1,59 @@
+{
+ "note": "make_jobs.py 用：每行 = <名字> <args>，{DATA} = $T3_DATA，{GARMENT} = {DATA}/<dir>；动作 B = expert_B（11-05 b39 P：最好的快 B），动作 C = expert_B + C_addition（11-07 c03 F，干净示教就是它）。新衣服按 kind 用 expert_by_kind 里那一条（上衣的备用点是两肩，裤子是腰头两点 + q_hw_band=waist）。",
+ "args": "--mode demo --layout {DATA}/e15/e15_layout_camA2.json --home {DATA}/e15/e15_home.json --headless --attach-local 0.03 --air-snap 0.015 --garment-dir {GARMENT} --bend-k 20 --hide-settle --drop-x -0.42 --drop-y 0.37 --speed 0.05 --seconds 30 --seed {SEED} --expert {EXPERT}",
+ "C_addition": ",q_back=1,toss_dy=0.16,toss_h=0.04,t_toss=0.25,toss_v=1.0,toss_dy2=-0.3,toss_tol=0.02",
+ "expert_by_kind": {
+  "top": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=shoulder_l|shoulder_r,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15",
+  "pant": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=waist_l|waist_r,q_hw_band=waist,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+ },
+ "garments": {
+  "al": {
+   "dir": "e15b/long0",
+   "kind": "top",
+   "label": "长袖（LeHome TCLC_002）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=shoulder_l|shoulder_r,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "as": {
+   "dir": "e15b/tshirt231tx",
+   "kind": "top",
+   "label": "短袖 T 恤（LeHome Top231）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=shoulder_l|shoulder_r,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "pl053": {
+   "dir": "e15b/pant_long_053",
+   "kind": "pant",
+   "label": "长裤（LeHome PL_053）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=waist_l|waist_r,q_hw_band=waist,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "pl095": {
+   "dir": "e15b/pant_long_095",
+   "kind": "pant",
+   "label": "长裤（LeHome PL_Pants095）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=waist_l|waist_r,q_hw_band=waist,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "ps050": {
+   "dir": "e15b/pant_short_050",
+   "kind": "pant",
+   "label": "短裤（LeHome PS_050）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=waist_l|waist_r,q_hw_band=waist,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "ps089": {
+   "dir": "e15b/pant_short_089",
+   "kind": "pant",
+   "label": "短裤（LeHome PS_M1_089）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=waist_l|waist_r,q_hw_band=waist,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "tl010": {
+   "dir": "e15b/top_long_010",
+   "kind": "top",
+   "label": "长袖（LeHome TNLC_010）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=shoulder_l|shoulder_r,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  },
+  "ts3": {
+   "dir": "e15b/top_short_tshirt3",
+   "kind": "top",
+   "label": "短袖（LeHome TNSC_Tshirt3）",
+   "expert_B": "strategy=quick,q_first=body_top_l,q_second=body_top_r,q_early=1,q_grab_x=-0.50,t_app=0.7,t_desc=0.25,t_close=0.2,t_settle=0.05,t_lift_hang=0.6,q_t_app_early=0.8,q_t_desc=0.25,q_t_settle=0.15,t_spread=0.5,t_hang=0.05,t_fling=0.25,h_fling=0.12,dy_fling=0.11,q_h_spread=0.22,t_release=0.15,t_up=0.3,t_rise=0.3,park=1,q_x_lift=0.0,q_y_lift=0.34,q_h_lift=0.28,q_y_spread=0.40,y_min_lay=0.21,q_sep_k=1.08,q_track=0,q_align_ok=1.01,q_align_min=0,q_align_w=0,q_slay=0,v_drop=0.6,v_diag=0.5,q_fling_wait=0.3,t_drop_ramp=0.15,q_pred_kx=0.2,q_pred_kz=1.0,q_retrack_t=0.35,q_close_tol=0.015,q_close_wait=0.3,q_body_top_strict=1,q_first_alt=shoulder_l|shoulder_r,q_replan_tilt=1,q_close_track=1,q_tol=0.05,t_release=0.1,t_up=0.15,t_rise=0.15,q_fling_wait=0.15"
+  }
+ }
+}

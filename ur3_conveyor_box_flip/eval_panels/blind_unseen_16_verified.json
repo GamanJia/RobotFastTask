@@ -1,0 +1,884 @@
+{
+  "schema_version": 2,
+  "task": "ur3_conveyor_box_flip",
+  "total_scanned": 16,
+  "label_counts": {
+    "clean": 16
+  },
+  "clean_count": 16,
+  "clean_stage1_counts": {
+    "ALREADY_UP": 4,
+    "VISIBLE_SIDE_LEFT": 1,
+    "VISIBLE_SIDE_FRONT": 2,
+    "VISIBLE_SIDE_RIGHT": 1,
+    "OCCLUDED_REVEAL": 8
+  },
+  "clean_stage2_counts": {
+    "HANDOFF_FLIP_FROM_FRONT": 4,
+    "HANDOFF_ALREADY_UP": 2,
+    "HANDOFF_FLIP_FROM_BOTTOM": 2
+  },
+  "errors": [],
+  "episodes": [
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up",
+      "episode_name": "ep_9500_unseen_terracotta_m_up",
+      "seed": 9500,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "up",
+      "stage1_class": "ALREADY_UP",
+      "stage1_decision": "ALREADY_UP",
+      "stage2_decision": null,
+      "flip_type": "already_up",
+      "handoff_mode": "none",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 3.8222,
+      "flip_duration_s": 3.8,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 115,
+      "training_frames": 115,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/entry_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 1.8222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9500_unseen_terracotta_m_up/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up",
+      "episode_name": "ep_9501_unseen_mint_flat_up",
+      "seed": 9501,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "up",
+      "stage1_class": "ALREADY_UP",
+      "stage1_decision": "ALREADY_UP",
+      "stage2_decision": null,
+      "flip_type": "already_up",
+      "handoff_mode": "none",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 3.8222,
+      "flip_duration_s": 3.8,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 115,
+      "training_frames": 115,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/entry_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 1.8222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9501_unseen_mint_flat_up/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up",
+      "episode_name": "ep_9502_unseen_terracotta_m_up",
+      "seed": 9502,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "up",
+      "stage1_class": "ALREADY_UP",
+      "stage1_decision": "ALREADY_UP",
+      "stage2_decision": null,
+      "flip_type": "already_up",
+      "handoff_mode": "none",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 3.8222,
+      "flip_duration_s": 3.8,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 115,
+      "training_frames": 115,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/entry_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 1.8222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9502_unseen_terracotta_m_up/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up",
+      "episode_name": "ep_9503_unseen_mint_flat_up",
+      "seed": 9503,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "up",
+      "stage1_class": "ALREADY_UP",
+      "stage1_decision": "ALREADY_UP",
+      "stage2_decision": null,
+      "flip_type": "already_up",
+      "handoff_mode": "none",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 3.8222,
+      "flip_duration_s": 3.8,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 115,
+      "training_frames": 115,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/entry_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 1.8222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9503_unseen_mint_flat_up/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my",
+      "episode_name": "ep_9504_unseen_terracotta_m_side_my",
+      "seed": 9504,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "side_my",
+      "stage1_class": "VISIBLE_SIDE",
+      "stage1_decision": "VISIBLE_SIDE_LEFT",
+      "stage2_decision": null,
+      "flip_type": "flip_90",
+      "handoff_mode": "split_y",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 4.1889,
+      "flip_duration_s": 4.867,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 177,
+      "training_frames": 177,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/entry_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 3.3889,
+          "qr_tilt_deg": 25.37,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 4.5222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9504_unseen_terracotta_m_side_my/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py",
+      "episode_name": "ep_9505_unseen_mint_flat_side_py",
+      "seed": 9505,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "side_py",
+      "stage1_class": "VISIBLE_SIDE",
+      "stage1_decision": "VISIBLE_SIDE_FRONT",
+      "stage2_decision": null,
+      "flip_type": "flip_90",
+      "handoff_mode": "split_y",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 4.1889,
+      "flip_duration_s": 4.867,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 177,
+      "training_frames": 177,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/entry_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 3.3889,
+          "qr_tilt_deg": 16.99,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 4.5222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9505_unseen_mint_flat_side_py/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py",
+      "episode_name": "ep_9506_unseen_terracotta_m_side_py",
+      "seed": 9506,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "side_py",
+      "stage1_class": "VISIBLE_SIDE",
+      "stage1_decision": "VISIBLE_SIDE_FRONT",
+      "stage2_decision": null,
+      "flip_type": "flip_90",
+      "handoff_mode": "split_y",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 4.1889,
+      "flip_duration_s": 4.867,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 177,
+      "training_frames": 177,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/entry_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 3.3889,
+          "qr_tilt_deg": 17.89,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 4.5222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9506_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py",
+      "episode_name": "ep_9507_unseen_mint_flat_side_py",
+      "seed": 9507,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "side_py",
+      "stage1_class": "VISIBLE_SIDE",
+      "stage1_decision": "VISIBLE_SIDE_RIGHT",
+      "stage2_decision": null,
+      "flip_type": "flip_90",
+      "handoff_mode": "split_y",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": null,
+      "t_place_done_s": 4.3556,
+      "flip_duration_s": 5.034,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 182,
+      "training_frames": 182,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/entry_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 3.5222,
+          "qr_tilt_deg": 17.22,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 4.6889,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9507_unseen_mint_flat_side_py/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom",
+      "episode_name": "ep_9508_unseen_terracotta_m_bottom",
+      "seed": 9508,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "bottom",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_FRONT",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_front_rx90",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 3.1889,
+      "t_place_done_s": 5.6889,
+      "flip_duration_s": 6.367,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 222,
+      "training_frames": 222,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 179.99,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 3.2222,
+          "qr_tilt_deg": 106.02,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 4.7556,
+          "qr_tilt_deg": 68.53,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 6.0222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9508_unseen_terracotta_m_bottom/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom",
+      "episode_name": "ep_9509_unseen_mint_flat_bottom",
+      "seed": 9509,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "bottom",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_FRONT",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_front_rx90",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 3.5556,
+      "t_place_done_s": 6.0889,
+      "flip_duration_s": 6.767,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 234,
+      "training_frames": 234,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 180.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 3.5889,
+          "qr_tilt_deg": 95.4,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 5.1222,
+          "qr_tilt_deg": 66.65,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 6.4222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9509_unseen_mint_flat_bottom/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom",
+      "episode_name": "ep_9510_unseen_terracotta_m_bottom",
+      "seed": 9510,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "bottom",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_FRONT",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_front_rx90",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 3.6556,
+      "t_place_done_s": 6.1889,
+      "flip_duration_s": 6.867,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 237,
+      "training_frames": 237,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 180.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 3.6889,
+          "qr_tilt_deg": 107.47,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 5.2556,
+          "qr_tilt_deg": 69.52,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 6.5222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9510_unseen_terracotta_m_bottom/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom",
+      "episode_name": "ep_9511_unseen_mint_flat_bottom",
+      "seed": 9511,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "bottom",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_FRONT",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_front_rx90",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 2.4889,
+      "t_place_done_s": 5.0222,
+      "flip_duration_s": 5.7,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 202,
+      "training_frames": 202,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 179.99,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 2.5222,
+          "qr_tilt_deg": 94.28,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 4.0889,
+          "qr_tilt_deg": 61.23,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 5.3222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9511_unseen_mint_flat_bottom/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py",
+      "episode_name": "ep_9512_unseen_terracotta_m_side_py",
+      "seed": 9512,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "side_py",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_ALREADY_UP",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_up_direct",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 3.5889,
+      "t_place_done_s": 5.9222,
+      "flip_duration_s": 6.6,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 229,
+      "training_frames": 229,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 3.6222,
+          "qr_tilt_deg": 12.78,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 5.1889,
+          "qr_tilt_deg": 6.79,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 6.2222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9512_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my",
+      "episode_name": "ep_9513_unseen_mint_flat_side_my",
+      "seed": 9513,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "side_my",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_ALREADY_UP",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_up_direct",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 2.5889,
+      "t_place_done_s": 4.8889,
+      "flip_duration_s": 5.567,
+      "final_qr_up_angle_deg": 0.0,
+      "qr_decoded_final": null,
+      "total_frames": 198,
+      "training_frames": 198,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 2.6222,
+          "qr_tilt_deg": 23.85,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 4.1222,
+          "qr_tilt_deg": 5.59,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 5.2222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9513_unseen_mint_flat_side_my/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py",
+      "episode_name": "ep_9514_unseen_terracotta_m_side_py",
+      "seed": 9514,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_terracotta_m",
+      "asset_split": "unseen",
+      "qr_init_face": "side_py",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_BOTTOM",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_bottom_rx180",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 2.4889,
+      "t_place_done_s": 5.3222,
+      "flip_duration_s": 6.834,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 236,
+      "training_frames": 236,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 2.5222,
+          "qr_tilt_deg": 153.67,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 4.0889,
+          "qr_tilt_deg": 151.62,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 5.6222,
+          "qr_tilt_deg": 0.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9514_unseen_terracotta_m_side_py/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    },
+    {
+      "run": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my",
+      "episode_name": "ep_9515_unseen_mint_flat_side_my",
+      "seed": 9515,
+      "label": "clean",
+      "reason": "ok",
+      "box_id": "unseen_mint_flat",
+      "asset_split": "unseen",
+      "qr_init_face": "side_my",
+      "stage1_class": "OCCLUDED",
+      "stage1_decision": "OCCLUDED_REVEAL",
+      "stage2_decision": "HANDOFF_FLIP_FROM_BOTTOM",
+      "flip_type": "occluded_two_stage",
+      "handoff_mode": "reveal_bottom_rx180",
+      "t_trigger_s": 0.0222,
+      "t_reveal_s": 2.5222,
+      "t_place_done_s": 5.3222,
+      "flip_duration_s": 6.834,
+      "final_qr_up_angle_deg": 0.01,
+      "qr_decoded_final": null,
+      "total_frames": 236,
+      "training_frames": 236,
+      "instruction": "flip the express box on the conveyor belt so the QR code label faces upward",
+      "camera_paths": {
+        "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/main.mp4",
+        "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/wrist_left.mp4",
+        "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/wrist_right.mp4"
+      },
+      "jev_frames": {
+        "entry": {
+          "t_s": 0.0556,
+          "qr_tilt_deg": 90.0,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/entry_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/entry_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/entry_wrist_right.png"
+        },
+        "reveal": {
+          "t_s": 2.5556,
+          "qr_tilt_deg": 153.34,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/reveal_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/reveal_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/reveal_wrist_right.png"
+        },
+        "mid_neg": {
+          "t_s": 4.0889,
+          "qr_tilt_deg": 151.72,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/mid_neg_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/mid_neg_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/mid_neg_wrist_right.png"
+        },
+        "verify_pos": {
+          "t_s": 5.6222,
+          "qr_tilt_deg": 0.01,
+          "main": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/verify_pos_main.png",
+          "wrist_left": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/verify_pos_wrist_left.png",
+          "wrist_right": "/data1/zw/robotics/llj/ur3_conveyor_box_flip/runs/dataset_v2/blind_unseen_16/ep_9515_unseen_mint_flat_side_my/jev_frames/verify_pos_wrist_right.png"
+        }
+      }
+    }
+  ]
+}

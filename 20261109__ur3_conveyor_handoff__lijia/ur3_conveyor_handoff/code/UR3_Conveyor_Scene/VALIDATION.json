@@ -1,0 +1,60 @@
+{
+  "validated_at": "2026-10-27T14:19:27.989757-04:00",
+  "method": "Copied runtime to a different directory whose path contains spaces, then ran a finite headless GPU simulation using bundled framework sources and original computer Python environment.",
+  "independent_computer_tested": false,
+  "static_scene": {
+    "local_texture_files": 6,
+    "mesh_count": 224,
+    "maximum_transform_error": 0.0,
+    "mesh_geometry_and_topology_unchanged": true,
+    "stale_cloth_extent_repaired": true,
+    "remaining_builtin_dependency": "OmniPBR.mdl supplied by Isaac Sim"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "isaacsim": "6.1.0.0",
+    "bundled_framework_imports_verified": true,
+    "physical_duration_s": 20.0,
+    "belt_speed_m_s": 0.2,
+    "completed_reload_events": [
+      {
+        "cycle": 2,
+        "tick": 1386,
+        "maximum_state_error": 0.0,
+        "reason": "landed_on_table",
+        "post_step_verified": true,
+        "first_step_max_displacement_m": 0.021699687466025352,
+        "first_step_vs_original_max_error_m": 0.0051214187406003475,
+        "first_step_center_error_m": 0.005121339578181505,
+        "first_step_center_world_m": [
+          -1.2092238664627075,
+          0.46459004282951355,
+          1.0232590436935425
+        ]
+      }
+    ],
+    "final_status": {
+      "status": "complete",
+      "belt_speed_m_s": 0.2,
+      "tick": 1800,
+      "cycle": 2
+    },
+    "initial_robot_render_pose_verified": true,
+    "robot_and_cloth_layout_transforms_preserved": true
+  },
+  "geometry": {
+    "table_size_xy_m": [
+      4.200000017881393,
+      3.150000013411045
+    ],
+    "main_camera_position_world_m": [
+      0.0,
+      0.6125,
+      1.51
+    ]
+  },
+  "limits": [
+    "Simulator, GPU drivers and Python binary dependencies are not bundled.",
+    "Default GUI arguments were checked; the relocation simulation test ran headlessly."
+  ]
+}

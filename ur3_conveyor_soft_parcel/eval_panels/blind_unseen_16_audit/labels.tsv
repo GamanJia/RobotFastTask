@@ -1,0 +1,17 @@
+episode	label	seed	pouch_id	split	face	decision	dur_s	ang_deg	def_max_mm	train_frames	reason
+ep_9500_unseen_orange_poly_down	label_not_up	9500	unseen_orange_poly	unseen	down	FACE_DOWN_FLIP	6.267	179.5	62.78	219	label_angle=179.50deg
+ep_9501_unseen_lavender_bubble_down	clean	9501	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	5.933	0.76	53.22	209	ok
+ep_9502_unseen_orange_poly_up	clean	9502	unseen_orange_poly	unseen	up	ALREADY_UP	3.8	0.18	2.68	115	ok
+ep_9503_unseen_lavender_bubble_down	clean	9503	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	5.933	0.51	48.59	209	ok
+ep_9504_unseen_orange_poly_up	clean	9504	unseen_orange_poly	unseen	up	ALREADY_UP	3.8	0.22	2.74	115	ok
+ep_9505_unseen_lavender_bubble_down	clean	9505	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	5.933	0.33	49.06	209	ok
+ep_9506_unseen_orange_poly_down	clean	9506	unseen_orange_poly	unseen	down	FACE_DOWN_FLIP	5.933	0.28	63.84	209	ok
+ep_9507_unseen_lavender_bubble_down	clean	9507	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	6.067	0.47	48.91	213	ok
+ep_9508_unseen_orange_poly_up	clean	9508	unseen_orange_poly	unseen	up	ALREADY_UP	3.8	0.22	2.58	115	ok
+ep_9509_unseen_lavender_bubble_down	clean	9509	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	6.167	0.6	48.01	216	ok
+ep_9510_unseen_orange_poly_down	clean	9510	unseen_orange_poly	unseen	down	FACE_DOWN_FLIP	5.933	0.2	39.67	209	ok
+ep_9511_unseen_lavender_bubble_down	clean	9511	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	6.267	0.65	52.14	219	ok
+ep_9512_unseen_orange_poly_down	clean	9512	unseen_orange_poly	unseen	down	FACE_DOWN_FLIP	5.933	0.26	63.66	209	ok
+ep_9513_unseen_lavender_bubble_down	label_not_up	9513	unseen_lavender_bubble	unseen	down	FACE_DOWN_FLIP	6.167	179.88	46.76	216	label_angle=179.88deg
+ep_9514_unseen_orange_poly_down	clean	9514	unseen_orange_poly	unseen	down	FACE_DOWN_FLIP	5.933	0.27	42.95	209	ok
+ep_9515_unseen_lavender_bubble_up	clean	9515	unseen_lavender_bubble	unseen	up	ALREADY_UP	3.8	0.58	2.61	115	ok

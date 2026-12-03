@@ -1,0 +1,45 @@
+# @package _global_
+defaults:
+  - override /data: ur3_conveyor
+  - override /model: imagewam_flux2_klein_4b_base
+  - _self_
+
+batch_size: 4
+num_workers: 4
+prefetch_factor: 2
+persistent_workers: true
+keep_latest_state_only: true
+
+lr_scheduler_type: "cosine"
+learning_rate: 1e-4
+warmup_steps: 150
+num_epochs: 10
+max_steps: 3000
+log_every: 25
+save_every: 500
+eval_every: 250
+eval_num_samples: 8
+eval_num_inference_steps: 10
+gradient_accumulation_steps: 4
+weight_decay: 1e-2
+mixed_precision: "bf16"
+resume: null
+
+model:
+  proprio_dim: 14
+  qwen_context_len: 128
+  load_text_encoder: false
+  mot_checkpoint_mixed_attn: true
+  action_dit_config:
+    action_dim: 14
+  flux2_lora_config:
+    enabled: true
+    rank: 32
+    alpha: 32.0
+    dropout: 0.0
+    save_lora_merged: true
+
+wandb:
+  enabled: false
+  project: imagewam
+  name: ur3_flux2_klein_4b_imagewam

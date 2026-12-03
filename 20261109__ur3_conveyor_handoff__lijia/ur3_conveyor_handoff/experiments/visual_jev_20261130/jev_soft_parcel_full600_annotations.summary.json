@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-30T20:55:16Z",
+  "train_keyframes": 1680,
+  "val_keyframes": 32,
+  "unique_train_seeds": 600,
+  "unique_val_seeds": 12,
+  "blind_seeds_checked": 16,
+  "skipped_dup_verify_neg_entry": 480,
+  "missing_imgs": 0,
+  "train_frame_kinds": {
+    "soft_parcel_entry": 600,
+    "soft_parcel_verify_pos": 600,
+    "soft_parcel_mid_neg": 480
+  },
+  "val_frame_kinds": {
+    "soft_parcel_entry": 12,
+    "soft_parcel_verify_pos": 12,
+    "soft_parcel_mid_neg": 8
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "reference_scene": "/data1/zw/robotics/llj/20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/code/UR3_Conveyor_Scene/runtime/real-setup-long-sleeve-validation/scene.usdc",
+  "restored_prim_paths": [
+    "/World/Cameras/D435i",
+    "/World/CameraStand",
+    "/World/Backdrop",
+    "/World/Robots/Left/AG105145/base/D405",
+    "/World/Robots/Left/AG105145/base/RedWristBracket",
+    "/World/Robots/Left/AG105145/base/D405Bracket",
+    "/World/Robots/Right/AG105145/base/D405",
+    "/World/Robots/Right/AG105145/base/RedWristBracket",
+    "/World/Robots/Right/AG105145/base/D405Bracket",
+    "/World/Table/Rail0",
+    "/World/Table/Rail1",
+    "/World/Table/FrontRail"
+  ],
+  "applied_to": "inspection session layer only; recorded scenes and dynamics unchanged",
+  "added_component_collisions_disabled": true,
+  "existing_robot_table_cloth_transform_max_change": 0.0,
+  "cloth_mesh_points_unchanged": true,
+  "base_positions_world_m": [
+    [
+      -0.36000001430511475,
+      0.019999999552965164,
+      0.9319999814033508
+    ],
+    [
+      0.36000001430511475,
+      0.019999999552965164,
+      0.9319999814033508
+    ]
+  ],
+  "main_camera_position_world_m": [
+    0.0,
+    0.8299999833106995,
+    1.5099999904632568
+  ],
+  "camera_height_above_table_m": 0.5899999904632568,
+  "main_camera_y_from_original_base_line_m": 0.8299999833106995,
+  "main_camera_y_from_shifted_base_line_m": 0.8099999833106994,
+  "camera_aim_and_wrist_mounts": "Original preview assumptions restored, not measured calibration"
+}

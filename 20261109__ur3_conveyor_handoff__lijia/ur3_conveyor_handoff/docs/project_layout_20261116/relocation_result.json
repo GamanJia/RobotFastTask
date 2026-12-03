@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE_VERIFIED",
+  "moves": 17,
+  "obsolete_packaging_files_deleted": 10,
+  "algorithm_changes": false,
+  "experiment_status": "PAUSED",
+  "utc": "2026-11-16T02:30:18.891852+00:00",
+  "verification": "docs/project_layout_20261116/verification.json"
+}

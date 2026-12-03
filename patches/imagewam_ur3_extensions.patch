@@ -1,0 +1,547 @@
+diff --git a/src/imagewam/datasets/lerobot/base_lerobot_dataset.py b/src/imagewam/datasets/lerobot/base_lerobot_dataset.py
+index 467165d..ab53e05 100644
+--- a/src/imagewam/datasets/lerobot/base_lerobot_dataset.py
++++ b/src/imagewam/datasets/lerobot/base_lerobot_dataset.py
+@@ -119,6 +119,7 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
+         lerobot_v3_video_backend: Optional[str] = None,
+         lerobot_tolerance_s: Optional[float] = None,
+         episode_index_filter: Optional[Dict[str, Any]] = None,
++        instruction_column: Optional[str] = None,
+     ):
+         assert len(dataset_dirs) > 0, "At least one dataset directory is required"
+         assert past_action_size == 0
+@@ -156,6 +157,7 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
+         self.profile_getitem = bool(profile_getitem)
+         self.hetero_bridge = hetero_bridge
+         self.episode_index_filter = episode_index_filter
++        self.instruction_column = instruction_column
+         self.lerobot_backend = str(lerobot_backend).strip().lower()
+         if self.lerobot_backend not in {"v2", "v3"}:
+             raise ValueError(f"Unsupported lerobot_backend={lerobot_backend!r}. Expected 'v2' or 'v3'.")
+@@ -281,6 +283,9 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
+             **dataset_kwargs,
+         )
+         _mark("multi_dataset_init", roots=len(self.multi_dataset._datasets))
++        self.truncated_motion_sources = {
++            i for i, meta in enumerate(metas) if meta.info.get("truncated_motion_prefix", False)
++        }
+         
+         if hasattr(self.multi_dataset, "episode_data_index"):
+             self.episode_data_index = self.multi_dataset.episode_data_index
+@@ -443,9 +448,16 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
+                 _PROFILE_CTX.reset(ctx_token)
+ 
+         # Get data from lerobot, organized in nested dict
++        task_val = lerobot_sample["task"]
++        if self.instruction_column is not None and self.instruction_column in lerobot_sample:
++            cand = lerobot_sample[self.instruction_column]
++            if isinstance(cand, (list, tuple)) and len(cand) > 0:
++                cand = cand[0]
++            if isinstance(cand, str) and cand.strip():
++                task_val = cand.strip()
+         sample = {
+             "idx": sample_idx,
+-            "task": lerobot_sample["task"],
++            "task": task_val,
+             "action": {},
+             "state": {},
+             "images": {},
+@@ -484,6 +496,9 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
+             if profile is not None:
+                 sample["_profile"] = profile
+ 
++        if self.truncated_motion_sources:
++            truncated = int(lerobot_sample["dataset_index"]) in self.truncated_motion_sources
++            sample["supervise_video_endpoint"] = not (truncated and bool(sample["image_is_pad"][-1]))
+         return sample
+ 
+     def set_processor(self, processor: BaseProcessor):
+diff --git a/src/imagewam/datasets/lerobot/lerobot/lerobot_dataset.py b/src/imagewam/datasets/lerobot/lerobot/lerobot_dataset.py
+index a93da0d..d1d40ba 100644
+--- a/src/imagewam/datasets/lerobot/lerobot/lerobot_dataset.py
++++ b/src/imagewam/datasets/lerobot/lerobot/lerobot_dataset.py
+@@ -791,6 +791,7 @@ class LeRobotDataset(torch.utils.data.Dataset):
+         self.delta_indices = None
+         self.during_training = True
+         self.nonidle_filter_path = None if nonidle_filter_path is None else Path(nonidle_filter_path).expanduser()
++        self._absolute_time_episode_positions: set[int] = set()
+         self._nonidle_filtered_indices: list[int] | None = None
+         self._nonidle_keep_indices_by_episode_pos: list[list[int]] | None = None
+         self._nonidle_raw_index_to_keep_rank: dict[int, int] | None = None
+@@ -885,6 +886,12 @@ class LeRobotDataset(torch.utils.data.Dataset):
+         payload = json.loads(self.nonidle_filter_path.read_text(encoding="utf-8"))
+         if isinstance(payload, dict) and "episodes" in payload:
+             episode_ranges = payload["episodes"]
++            # These spans select training observations only. Query labels and images
++            # on the original episode clock, including frames outside the spans.
++            anchor_only_ids = {int(i) for i in payload.get("anchor_only_episodes", [])}
++            self._absolute_time_episode_positions = {
++                pos for pos, episode_id in enumerate(self._selected_episode_indices) if episode_id in anchor_only_ids
++            }
+         else:
+             episode_ranges = payload
+         if not isinstance(episode_ranges, dict):
+@@ -1106,7 +1113,7 @@ class LeRobotDataset(torch.utils.data.Dataset):
+             return get_hf_features_from_features(self.features)
+ 
+     def _get_query_indices(self, idx: int, ep_idx: int) -> tuple[dict[str, list[int | bool]]]:
+-        if self._nonidle_filtered_indices is not None:
++        if self._nonidle_filtered_indices is not None and ep_idx not in self._absolute_time_episode_positions:
+             if self._nonidle_keep_indices_by_episode_pos is None or self._nonidle_raw_index_to_keep_rank is None:
+                 raise RuntimeError("Non-idle filter index tables are not initialized.")
+             keep_indices = self._nonidle_keep_indices_by_episode_pos[ep_idx]
+@@ -1652,6 +1659,17 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
+                     if self.hetero_bridge is not None
+                     else delta_timestamps
+                 )
++                if isinstance(nonidle_filter_path, (list, tuple)):
++                    assert len(nonidle_filter_path) == len(ds_roots), (
++                        f"nonidle_filter_path list len ({len(nonidle_filter_path)}) != dataset_dirs len ({len(ds_roots)})"
++                    )
++                    child_nonidle_filter_path = nonidle_filter_path[dataset_idx]
++                elif isinstance(nonidle_filter_path, dict):
++                    child_nonidle_filter_path = nonidle_filter_path.get(
++                        ds_name, nonidle_filter_path.get(str(ds_root), None)
++                    )
++                else:
++                    child_nonidle_filter_path = nonidle_filter_path
+                 _dataset = LeRobotDataset(
+                     ds_name,
+                     root=ds_root,
+@@ -1661,7 +1679,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
+                     tolerance_s=self.tolerances_s[ds_name],
+                     download_videos=download_videos,
+                     video_backend=video_backend,
+-                    nonidle_filter_path=nonidle_filter_path,
++                    nonidle_filter_path=child_nonidle_filter_path,
+                     load_stats_metadata=self.hetero_bridge is None,
+                     cached_metadata=(
+                         lerobot_meta_cache.get(str(ds_root.expanduser().resolve()))
+@@ -1817,7 +1835,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
+                             category=UserWarning,
+                         )
+                         # deal with string in parquet file
+-                        if np_arr.dtype == 'O':                        
++                        if np_arr.dtype.kind in ("O", "U", "S"):
+                             result_dict[col_name] = np_arr
+                         else:
+                             result_dict[col_name] = torch.from_numpy(np_arr)
+diff --git a/src/imagewam/datasets/lerobot/robot_video_dataset.py b/src/imagewam/datasets/lerobot/robot_video_dataset.py
+index 4c404f5..ea1668c 100644
+--- a/src/imagewam/datasets/lerobot/robot_video_dataset.py
++++ b/src/imagewam/datasets/lerobot/robot_video_dataset.py
+@@ -70,8 +70,15 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+         lerobot_tolerance_s: Optional[float] = None,
+         episode_index_filter: Optional[dict] = None,
+         slow_getitem_log_sec: float = 0.0,
++        instruction_column: Optional[str] = None,
++        history_frames: int = 0,
+     ):
+         image_obs_indices = [0, num_frames - 1] if endpoint_frames_only else None
++        self.history_frames = int(history_frames)
++        if self.history_frames:
++            if self.history_frames < 0 or not endpoint_frames_only:
++                raise ValueError("Positive history_frames requires endpoint-frame sampling")
++            image_obs_indices = [-self.history_frames, 0, num_frames - 1]
+         self.slow_getitem_log_sec = float(
+             os.environ.get("IMAGEWAM_SLOW_GETITEM_LOG_SEC", slow_getitem_log_sec)
+         )
+@@ -87,7 +94,7 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+             global_sample_stride=global_sample_stride,
+             sample_index_stride=sample_index_stride,
+             image_obs_indices=image_obs_indices,
+-            nonidle_filter_path=nonidle_filter_path,
++            nonidle_filter_path=OmegaConf.to_container(nonidle_filter_path, resolve=True) if OmegaConf.is_config(nonidle_filter_path) else nonidle_filter_path,
+             profile_getitem=effective_profile_getitem,
+             hetero_bridge=OmegaConf.to_container(hetero_bridge, resolve=True) if isinstance(hetero_bridge, DictConfig) else hetero_bridge,
+             lerobot_meta_cache=lerobot_meta_cache,
+@@ -98,6 +105,7 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+             lerobot_v3_video_backend=lerobot_v3_video_backend,
+             lerobot_tolerance_s=lerobot_tolerance_s,
+             episode_index_filter=OmegaConf.to_container(episode_index_filter, resolve=True) if isinstance(episode_index_filter, DictConfig) else episode_index_filter,
++            instruction_column=instruction_column,
+         )
+     
+         self.num_frames = num_frames
+@@ -170,6 +178,8 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+                     work_dir = misc.get_work_dir()
+                     save_dataset_stats_to_json(dataset_stats, os.path.join(work_dir, "dataset_stats.json"))
+ 
++            if self.history_frames:
++                processor.image_obs_steps = len(image_obs_indices)
+             processor.set_normalizer_from_stats(dataset_stats)
+             self.lerobot_dataset.set_processor(processor)
+ 
+@@ -306,6 +316,13 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+         video = self.crop_transform(video)
+         video = self.normalize_transform(video)  # [T_video, C, H, W]
+         video = video.permute(1, 0, 2, 3) # [C, T_video, H, W], range [-1, 1]
++        previous_image = None
++        if self.history_frames:
++            if video.shape[1] != 3 or len(image_is_pad) != 3:
++                raise ValueError("Expected previous, current and endpoint camera frames")
++            previous_image = video[:, 0]
++            video = video[:, 1:]
++            image_is_pad = image_is_pad[1:]
+         _mark("image_postprocess")
+ 
+         # Proxy (from lerobot): 
+@@ -342,6 +359,10 @@ class RobotVideoDataset(torch.utils.data.Dataset):
+             "action_is_pad": sample["action_is_pad"],
+             "proprio_is_pad": sample["proprio_is_pad"],
+         }
++        if previous_image is not None:
++            data["previous_image"] = previous_image
++        if "supervise_video_endpoint" in sample:
++            data["supervise_video_endpoint"] = sample["supervise_video_endpoint"]
+         if "action_dim_is_pad" in sample:
+             data["action_dim_is_pad"] = sample["action_dim_is_pad"]
+         if "proprio_dim_is_pad" in sample:
+diff --git a/src/imagewam/models/backbones/imagewam.py b/src/imagewam/models/backbones/imagewam.py
+index 49dddd3..3b41c67 100644
+--- a/src/imagewam/models/backbones/imagewam.py
++++ b/src/imagewam/models/backbones/imagewam.py
+@@ -1,3 +1,4 @@
++import json
+ import os
+ import time
+ from typing import Any, Optional, Sequence, Union
+@@ -1696,6 +1697,22 @@ class ImageWAM(torch.nn.Module):
+         )
+         return tokens, ids
+ 
++    def _flux2_reference_with_history(self, reference, ids, previous_image):
++        if previous_image is None:
++            return reference, ids
++        if previous_image.ndim == 3:
++            previous_image = previous_image.unsqueeze(0)
++        if previous_image.ndim != 4 or previous_image.shape[:2] != (reference.shape[0], 3):
++            raise ValueError("Invalid previous camera batch for FLUX.2")
++        height, width = previous_image.shape[-2:]
++        small = (max(16, 16 * (height // 32)), max(16, 16 * (width // 32)))
++        image = torch.nn.functional.interpolate(previous_image.float(), size=small, mode="area")
++        past, locations = self._encode_flux2_image_tokens(image, time_value=5.0)
++        locations = locations.clone()
++        locations[..., 1] = (locations[..., 1] + .5) * (height / small[0]) - .5
++        locations[..., 2] = (locations[..., 2] + .5) * (width / small[1]) - .5
++        return torch.cat((reference, past), dim=1), torch.cat((ids, locations), dim=1)
++
+     @torch.no_grad()
+     def _decode_flux2_image_tokens(self, tokens: torch.Tensor, height: int, width: int) -> torch.Tensor:
+         from .flux2_video_expert import Flux2VideoExpert
+@@ -1878,6 +1895,7 @@ class ImageWAM(torch.nn.Module):
+                 raise ValueError("FLUX.2 stack sample requires `current_frame`, `input_image`, or ref token fields.")
+             ref_tokens, ref_img_ids = self._encode_flux2_image_tokens(current_frame, time_value=10.0)
+ 
++        ref_tokens, ref_img_ids = self._flux2_reference_with_history(ref_tokens, ref_img_ids, sample.get("previous_image"))
+         text_hidden_states, text_attention_mask = self._encode_flux2_text(sample)
+         if self.proprio_encoder is not None:
+             text_hidden_states, text_attention_mask = self._append_proprio_to_context_if_enabled(
+@@ -2150,13 +2168,70 @@ class ImageWAM(torch.nn.Module):
+         action_dim_is_pad: Optional[torch.Tensor] = None,
+     ) -> torch.Tensor:
+         action_loss_dim = F.mse_loss(pred_action.float(), target_action.float(), reduction="none")
+-        if action_dim_is_pad is not None:
++        gripper_w = float(os.environ.get("IMAGEWAM_GRIPPER_DIM_WEIGHT", "1.0") or "1.0")
++        early_steps = int(os.environ.get("IMAGEWAM_EARLY_HORIZON_STEPS", "0") or "0")
++        early_w = float(os.environ.get("IMAGEWAM_EARLY_HORIZON_WEIGHT", "1.0") or "1.0")
++        if (gripper_w != 1.0 or (early_steps > 0 and early_w != 1.0)) and not getattr(self, "_logged_action_prec_weights", False):
++            logger.info(
++                "Action precision weighting active: early_steps=%d early_w=%.2f gripper_dim_w=%.2f",
++                early_steps,
++                early_w,
++                gripper_w,
++            )
++            self._logged_action_prec_weights = True
++
++        profile_path = os.environ.get("IMAGEWAM_ACTION_EXECUTION_WEIGHTS")
++        if profile_path:
++            if early_steps > 0 and early_w != 1.0:
++                raise ValueError("Use one horizon weighting scheme per run")
++            if getattr(self, "_execution_weights_path", None) != profile_path:
++                with open(profile_path, encoding="utf-8") as stream:
++                    profile = torch.tensor(json.load(stream)["weights"], dtype=torch.float32)
++                if profile.ndim != 2 or not profile.isfinite().all() or not (profile > 0).all():
++                    raise ValueError("Execution weights must be a finite positive horizon-by-action matrix")
++                self._execution_weights = profile
++                self._execution_weights_path = profile_path
++                logger.info("Action loss using execution weights from %s", profile_path)
++            weights = self._execution_weights.to(action_loss_dim)
++            if weights.shape != action_loss_dim.shape[1:] or weights.shape[1] != 14:
++                raise ValueError(f"Execution weights {weights.shape} incompatible with {action_loss_dim.shape}")
++            if gripper_w != 1.0:
++                weights = weights.clone()
++                weights[:, [6, 13]] *= gripper_w
++            weights = weights.unsqueeze(0)
++            if action_is_pad is not None:
++                weights = weights * (~action_is_pad).unsqueeze(2)
++            if action_dim_is_pad is not None:
++                weights = weights * (~action_dim_is_pad).unsqueeze(1)
++            return (weights * action_loss_dim).sum(dim=(1, 2)) / weights.sum(dim=(1, 2)).clamp(min=1e-6)
++
++        if gripper_w != 1.0 and action_loss_dim.shape[-1] == 14:
++            dim_w = torch.ones((1, 1, 14), device=action_loss_dim.device, dtype=action_loss_dim.dtype)
++            dim_w[:, :, 6] = gripper_w
++            dim_w[:, :, 13] = gripper_w
++            if action_dim_is_pad is not None:
++                dim_valid = (~action_dim_is_pad).to(device=action_loss_dim.device, dtype=action_loss_dim.dtype).unsqueeze(1)
++                eff_dim_w = dim_w * dim_valid
++            else:
++                eff_dim_w = dim_w
++            action_loss_token = (action_loss_dim * eff_dim_w).sum(dim=2) / eff_dim_w.sum(dim=2).clamp(min=1e-6)
++        elif action_dim_is_pad is not None:
+             dim_valid = (~action_dim_is_pad).to(device=action_loss_dim.device, dtype=action_loss_dim.dtype)
+             dim_valid_sum = dim_valid.sum(dim=1).clamp(min=1.0).unsqueeze(1)
+             action_loss_token = (action_loss_dim * dim_valid.unsqueeze(1)).sum(dim=2) / dim_valid_sum
+         else:
+             action_loss_token = action_loss_dim.mean(dim=2)
+ 
++        if early_steps > 0 and early_w != 1.0:
++            t_len = int(action_loss_token.shape[1])
++            t_w = torch.ones((1, t_len), device=action_loss_token.device, dtype=action_loss_token.dtype)
++            t_w[:, : min(early_steps, t_len)] = early_w
++            if action_is_pad is not None:
++                eff_t_w = t_w * (~action_is_pad).to(device=action_loss_token.device, dtype=action_loss_token.dtype)
++            else:
++                eff_t_w = t_w.expand_as(action_loss_token)
++            return (action_loss_token * eff_t_w).sum(dim=1) / eff_t_w.sum(dim=1).clamp(min=1e-6)
++
+         if action_is_pad is not None:
+             valid = (~action_is_pad).to(device=action_loss_token.device, dtype=action_loss_token.dtype)
+             valid_sum = valid.sum(dim=1).clamp(min=1.0)
+@@ -2462,6 +2537,11 @@ class ImageWAM(torch.nn.Module):
+             video_loss_per_sample.device,
+             dtype=video_loss_per_sample.dtype,
+         )
++        if "supervise_video_endpoint" in sample:
++            valid_endpoint = sample["supervise_video_endpoint"].to(video_weight)
++            if valid_endpoint.shape != video_loss_per_sample.shape:
++                raise ValueError("Expected one video endpoint supervision flag per example")
++            video_weight = video_weight * valid_endpoint
+         loss_video = (video_loss_per_sample * video_weight).mean()
+         action_loss_per_sample = self._compute_action_loss_per_sample(
+             pred_action=pred_action,
+@@ -2473,9 +2553,25 @@ class ImageWAM(torch.nn.Module):
+             action_loss_per_sample.device,
+             dtype=action_loss_per_sample.dtype,
+         )
++        contact_metric = {}
++        geometry = os.environ.get("IMAGEWAM_CLOTH_CONTACT_GEOMETRY")
++        if geometry:
++            if not hasattr(self, "_cloth_contact_loss"):
++                from cloth_contact_loss import ClothContactLoss
++                self._cloth_contact_loss = ClothContactLoss(
++                    geometry, os.environ["IMAGEWAM_CLOTH_CONTACT_STATS"]
++                ).to(action.device)
++            sigma = timestep_action.float().view(-1, 1, 1) / self.train_action_scheduler.num_train_timesteps
++            # For velocity flow matching, x0_hat = x0 + sigma * (v_target - v_pred).
++            estimated = action.float() + sigma * (target_action.float() - pred_action.float())
++            contact = self._cloth_contact_loss(estimated, action, inputs["action_is_pad"], inputs.get("action_dim_is_pad"))
++            contribution = float(os.environ.get("IMAGEWAM_CLOTH_CONTACT_WEIGHT", ".03")) * contact
++            action_loss_per_sample = action_loss_per_sample + contribution
++            contact_metric["loss_contact"] = float((contribution * action_weight).mean().detach())
+         loss_action = (action_loss_per_sample * action_weight).mean()
+         loss_total = self.loss_lambda_video * loss_video + self.loss_lambda_action * loss_action
+         return loss_total, {
++            **contact_metric,
+             "loss_video": self.loss_lambda_video * float(loss_video.detach().item()),
+             "loss_action": self.loss_lambda_action * float(loss_action.detach().item()),
+         }
+@@ -3071,6 +3167,7 @@ class ImageWAM(torch.nn.Module):
+         rand_device: str = "cpu",
+         tiled: bool = False,
+         profile_infer_timing: bool = False,
++        previous_image: Optional[torch.Tensor] = None,
+     ) -> dict[str, Any]:
+         if self.stack == "dim":
+             return self.infer_action_dim(
+@@ -3089,6 +3186,7 @@ class ImageWAM(torch.nn.Module):
+             return self.infer_action_flux2(
+                 prompt=prompt,
+                 input_image=input_image,
++                previous_image=previous_image,
+                 action_horizon=action_horizon,
+                 proprio=proprio,
+                 context=context,
+@@ -3524,6 +3622,7 @@ class ImageWAM(torch.nn.Module):
+         sigma_shift: Optional[float] = None,
+         seed: Optional[int] = None,
+         rand_device: str = "cpu",
++        previous_image: Optional[torch.Tensor] = None,
+     ) -> dict[str, Any]:
+         self.eval()
+         if input_image.ndim == 3:
+@@ -3541,6 +3640,7 @@ class ImageWAM(torch.nn.Module):
+             )
+         input_image = input_image.to(device=self.device, dtype=self.torch_dtype)
+         ref_tokens, ref_img_ids = self._encode_flux2_image_tokens(input_image, time_value=10.0)
++        ref_tokens, ref_img_ids = self._flux2_reference_with_history(ref_tokens, ref_img_ids, previous_image)
+         batch_size = int(ref_tokens.shape[0])
+         empty_target = ref_tokens.new_zeros(batch_size, 0, ref_tokens.shape[-1])
+         empty_target_ids = ref_img_ids.new_zeros(batch_size, 0, ref_img_ids.shape[-1])
+@@ -3701,6 +3801,7 @@ class ImageWAM(torch.nn.Module):
+         sigma_shift: Optional[float] = None,
+         seed: Optional[int] = None,
+         rand_device: str = "cpu",
++        previous_image: Optional[torch.Tensor] = None,
+     ) -> dict[str, Any]:
+         from .flux2_video_expert import Flux2VideoExpert
+ 
+@@ -3723,13 +3824,15 @@ class ImageWAM(torch.nn.Module):
+             )
+         input_image = input_image.to(device=self.device, dtype=self.torch_dtype)
+         ref_tokens, ref_img_ids = self._encode_flux2_image_tokens(input_image, time_value=10.0)
++        target_shape = ref_tokens.shape
++        ref_tokens, ref_img_ids = self._flux2_reference_with_history(ref_tokens, ref_img_ids, previous_image)
+         batch_size = int(ref_tokens.shape[0])
+         latent_h = int(height) // 16
+         latent_w = int(width) // 16
+ 
+         generator = None if seed is None else torch.Generator(device=rand_device).manual_seed(seed)
+         latents_video = torch.randn(
+-            ref_tokens.shape,
++            target_shape,
+             generator=generator,
+             device=rand_device,
+             dtype=torch.float32,
+@@ -4234,6 +4337,7 @@ class ImageWAM(torch.nn.Module):
+         seed: Optional[int] = None,
+         rand_device: str = "cpu",
+         tiled: bool = False,
++        previous_image: Optional[torch.Tensor] = None,
+     ):
+         if self.stack == "ovis_u1":
+             if action_horizon is None:
+@@ -4320,6 +4424,7 @@ class ImageWAM(torch.nn.Module):
+             action_out = self.infer_action_flux2(
+                 prompt=prompt,
+                 input_image=input_image,
++                previous_image=previous_image,
+                 action_horizon=action_horizon,
+                 proprio=proprio,
+                 context=context,
+@@ -4332,6 +4437,7 @@ class ImageWAM(torch.nn.Module):
+             video_out = self.infer_video_flux2(
+                 prompt=prompt,
+                 input_image=input_image,
++                previous_image=previous_image,
+                 proprio=proprio,
+                 context=context,
+                 context_mask=context_mask,
+diff --git a/src/imagewam/models/backbones/lora.py b/src/imagewam/models/backbones/lora.py
+index c97e0b4..0e5067c 100644
+--- a/src/imagewam/models/backbones/lora.py
++++ b/src/imagewam/models/backbones/lora.py
+@@ -32,14 +32,19 @@ class LoRALinear(nn.Module):
+         self.alpha = float(alpha)
+         self.scaling = self.alpha / float(self.rank)
+         self.dropout = nn.Dropout(float(dropout)) if float(dropout) > 0 else nn.Identity()
+-        self.lora_A = nn.Parameter(torch.empty(self.rank, base.in_features))
+-        self.lora_B = nn.Parameter(torch.zeros(base.out_features, self.rank))
++        self.lora_A = nn.Parameter(
++            torch.empty(self.rank, base.in_features, device=base.weight.device, dtype=base.weight.dtype)
++        )
++        self.lora_B = nn.Parameter(
++            torch.zeros(base.out_features, self.rank, device=base.weight.device, dtype=base.weight.dtype)
++        )
+         nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+         self.base.requires_grad_(False)
+ 
+     def forward(self, x: torch.Tensor) -> torch.Tensor:
+         base_out = self.base(x)
+-        lora_out = F.linear(F.linear(self.dropout(x), self.lora_A), self.lora_B) * self.scaling
++        x_lora = self.dropout(x).to(dtype=self.lora_A.dtype)
++        lora_out = F.linear(F.linear(x_lora, self.lora_A), self.lora_B) * self.scaling
+         return base_out + lora_out.to(dtype=base_out.dtype)
+ 
+     def merged_linear(self) -> nn.Linear:
+@@ -113,24 +118,42 @@ def merge_lora_linear_layers(module: nn.Module) -> int:
+ 
+ 
+ def lora_merged_state_dict(module: nn.Module) -> OrderedDict[str, torch.Tensor]:
+-    """Return a state dict where LoRALinear modules appear as plain Linear layers."""
+-    lora_modules = {name: child for name, child in module.named_modules() if isinstance(child, LoRALinear)}
++    """Return a state dict where LoRALinear modules appear as plain Linear layers.
++
++    Deduplicates shared/aliased submodules (e.g. Flux2VideoExpert exposing
++    `double_blocks`/`single_blocks` aliases of `transformer.*`) so merged
++    checkpoints never emit redundant unmerged `.base`/`.lora_A`/`.lora_B` keys.
++    """
++    canonical_lora = {name: child for name, child in module.named_modules() if isinstance(child, LoRALinear)}
++    all_lora_prefixes = {
++        name for name, child in module.named_modules(remove_duplicate=False) if isinstance(child, LoRALinear)
++    }
++    # Collect canonical parameter/buffer object ids to drop aliased duplicate entries
++    seen_ptrs: set[tuple[int, tuple[int, ...], int]] = set()
+     merged = OrderedDict()
+-    for name, child in lora_modules.items():
++    for name, child in canonical_lora.items():
+         linear = child.merged_linear()
+         merged[f"{name}.weight"] = linear.weight.detach().cpu()
++        seen_ptrs.add((child.base.weight.data_ptr(), tuple(child.base.weight.shape), child.base.weight.storage_offset()))
+         if linear.bias is not None:
+             merged[f"{name}.bias"] = linear.bias.detach().cpu()
++            seen_ptrs.add((child.base.bias.data_ptr(), tuple(child.base.bias.shape), child.base.bias.storage_offset()))
+     for key, value in module.state_dict().items():
+-        if any(key == prefix or key.startswith(prefix + ".") for prefix in lora_modules):
++        if any(key == prefix or key.startswith(prefix + ".") for prefix in all_lora_prefixes):
++            continue
++        sig = (value.data_ptr(), tuple(value.shape), value.storage_offset())
++        if sig in seen_ptrs:
+             continue
++        seen_ptrs.add(sig)
+         merged[key] = value.detach().cpu()
+     return merged
+ 
+ 
+ def remap_plain_linear_keys_to_lora_base(module: nn.Module, state_dict: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+     """Map plain Linear checkpoint keys into LoRALinear `.base` keys for resume."""
+-    lora_names = {name for name, child in module.named_modules() if isinstance(child, LoRALinear)}
++    lora_names = {
++        name for name, child in module.named_modules(remove_duplicate=False) if isinstance(child, LoRALinear)
++    }
+     if not lora_names:
+         return state_dict
+     remapped = {}
+diff --git a/src/imagewam/trainer.py b/src/imagewam/trainer.py
+index 30c4797..52d0273 100644
+--- a/src/imagewam/trainer.py
++++ b/src/imagewam/trainer.py
+@@ -595,6 +595,7 @@ class Wan22Trainer:
+                 )
+ 
+         return {
++            **({"previous_image": sample["previous_image"]} if "previous_image" in sample else {}),
+             "video": video,
+             "prompt": prompt,
+             "instruction": prompt,
+@@ -701,6 +702,8 @@ class Wan22Trainer:
+                     "seed": 42,
+                     "tiled": False,
+                 }
++                if is_flux2_stack and "previous_image" in sample:
++                    infer_kwargs["previous_image"] = sample["previous_image"]
+                 if (is_omnigen2_stack or is_flux2_stack) and sample.get("text_hidden_states") is not None:
+                     infer_kwargs["prompt"] = None
+                     infer_kwargs["context"] = sample["text_hidden_states"][0]
+@@ -1212,8 +1215,10 @@ class Wan22Trainer:
+                                 eval_payload["eval/action_l1"] = float(metrics["action_l1"])
+                             self._wandb_log(eval_payload)
+ 
++                    saved_this_step = False
+                     if self.save_every > 0 and self.global_step % self.save_every == 0:
+                         ckpt_info = self.save_checkpoint()
++                        saved_this_step = True
+                         if self.accelerator.is_main_process:
+                             logger.info(
+                                 "[ckpt] step=%d weights=%s state=%s",
+@@ -1223,7 +1228,8 @@ class Wan22Trainer:
+                             )
+ 
+                     if self.global_step >= self.max_steps:
+-                        ckpt_info = self.save_checkpoint()
++                        if not saved_this_step:
++                            ckpt_info = self.save_checkpoint()
+                         if self.accelerator.is_main_process:
+                             logger.info(
+                                 "[done] max_steps reached step=%d weights=%s state=%s",
