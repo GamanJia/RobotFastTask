@@ -2,12 +2,14 @@
 
 > **Unified Hierarchical Vision-Language Brain (`Visual Jev-2B v2.1`) + Task-Routed Video-Action World Model (`MoT-ImageWAM [FLUX.2-klein-base-4B]`) + Physical 3D-FK & Near-Belt Safety Guard**
 
-[![Status](https://img.shields.io/badge/Status-2026--12--05%20Real--Robot%20Delivery%20Ready-brightgreen)](docs/DELIVERY_REPORT_20261205.md)
-[![Tasks](https://img.shields.io/badge/Focus-Soft%20Parcel%20%7C%20Cloth%20Flattening%20(Hard%20Frozen)-blue)](docs/DELIVERY_REPORT_20261205.md)
-[![Safety](https://img.shields.io/badge/Safety-0%20Collisions%20(3D--FK%20%2B%20ZeroBrake125)-success)](docs/DELIVERY_REPORT_20261205.md)
+[![Status](https://img.shields.io/badge/Status-2026--12--06%20Final%20Real--Robot%20Handoff-brightgreen)](docs/DELIVERY_REPORT_20261206.md)
+[![Guide](https://img.shields.io/badge/Operator%20SOP-Real--Robot%20Deployment%20Guide-orange)](docs/REAL_ROBOT_DEPLOYMENT_GUIDE_20261206.md)
+[![Safety](https://img.shields.io/badge/Safety-0%20Collisions%20(3D--FK%20%2B%2090Hz%20Mesh%20Brake)-success)](docs/DELIVERY_REPORT_20261206.md)
 
-**2026-12-05 真机交付首读入口**：👉 **[2026-12-05 真机交付冲刺验收与交接报告（软袋 + 展衣）](docs/DELIVERY_REPORT_20261205.md)**（含最新冠军权重双机路径与 SHA-256 校验、100 集软袋 + 28 集展衣实测消融、Sim-to-Real 上机核查清单与 Track B 复核任务书）。  
-历史完整演进与 10 条工程避坑指南见：[项目进展同步与避坑指南（2026-12-03）](docs/PROJECT_PROGRESS_AND_PLAYBOOK_20261203.md)。
+**2026-12-06 真机交接首读入口**：
+- 👉 **[《真机操作部署手册（2026-12-06 交接版）》](docs/REAL_ROBOT_DEPLOYMENT_GUIDE_20261206.md)**（可直接转发真机实操人员：三任务锁版权重 + SHA-256、UR3/相机/传送带接口规范、启动配置、分级试跑 SOP、Sim-to-Real 微调与故障排查）
+- 👉 **[《2026-12-06 最终交付与闭环验收报告》](docs/DELIVERY_REPORT_20261206.md)**（L40 真实壁钟异步 560 集软袋 + 全量展衣 JSON 复核台账与诚实差距评估）
+- 历史演进与避坑手册：[DELIVERY_REPORT_20261205.md](docs/DELIVERY_REPORT_20261205.md) · [PROJECT_PROGRESS_AND_PLAYBOOK_20261203.md](docs/PROJECT_PROGRESS_AND_PLAYBOOK_20261203.md)
 
 ---
 
@@ -45,17 +47,18 @@ flowchart LR
 
 ---
 
-## 3. Current Verified Scoreboard (`2026-12-05 Delivery`)
+## 3. Current Verified Scoreboard (`2026-12-06 Final Handoff`)
 
-*All metrics verified directly from closed-loop `summary.json` / `panel_summary.json`, `robot_clearance.npz`, and full-frame MP4 decode audits. Blind test panels (`test12` / `blind_unseen_16`) remain strictly locked. Hard Parcel is frozen for real-robot delivery.*
+*All metrics verified directly from closed-loop `panel_summary.json` / `summary.json` / `verified_evidence.json`, `clock_audit`, `robot_clearance.npz`, and full-frame `ffmpeg -xerror` MP4 audits on L40 real wall-clock async (`--measured-request-delay`). Blind test panels (`test12` / `blind_unseen_16`) remain strictly untouched pending sign-off.*
 
-| Task | Champion Model / Configuration | Validation (`dev_seen_20` / `val14`) | Blind Test (`blind_unseen_16` / `test12`) | Safety & Videos |
+| Task | Champion Model / Configuration | Validation (`dev_seen_20` / `val14`, Real-Async) | Blind Test (`blind_unseen_16` / `test12`) | Safety & Latency |
 | :--- | :--- | :--- | :--- | :---: |
-| **Soft Parcel FEM Flip (`P0`, Champion)** | **`Soft_V10_ZeroBrake125`** (`models/soft_parcel_v10_zerobrake125_champ.pt`, `step_002000.pt`) + `Visual Jev-2B v2.1` + `mg=12 mm, e8s3, ODE-3, roll12, supported_release, --soft-full-graph, --measured-request-delay` | **L40 5-Run (`100`-ep) Real-Async Mean: `74 / 100 (74.00%)`** (`17, 15, 17, 14, 11 / 20`; peak **`85.0% × 2`**, **`+19.0 pp`** vs `Soft_V9` `55.0%`; Poly pouches **`67/80 = 83.75%`**, Bubble mailers `7/20 = 35.0%`; `req_med = 115.4 ms`) | Locked pending final sign-off | **`0 / 100`** contacts & `<7.5 mm`<br>(`min = 11.87 mm`, **`200/200`** MP4s) |
-| **Cloth Flattening (`P0`, DualExpert Champion)** | `DualExp(SHORT=models/cloth_short_champ_r39_soup.pt, LONG=models/cloth_long_champ_r38dd_s1500.pt)` + `Visual Jev-2B v2.1` + `FastFK 11.0 mm` (**no `desc12`**) + `d6` | **A40 2-Run (`28`-ep) Mean: `61.33%`** (`61.66%` & `60.99%`; **SHORT 2-run mean `70.32%` [`69.45% / 71.19%`, >70% target!]**, LONG `52.34%`; **`10/28` pass**, `27/28` dual-arm attach) | Locked pending final sign-off | **`0 / 28`** stops<br>(`grip_min = 8.93 / 11.08 mm`, **`28/28`** MP4s) |
-| **Cloth Flattening (Single-Model Champion)** | Local A40: `R38_DD_Gold58_s1500` (`FK10, d6`) / Remote L40 Real-Async: `R38_L40_Gold60_s1500` (`models/cloth_l40_single_champ_r38.pt`, Track B CUDA-Graph `66.9 ms`) | Local A40: **`60.04%`** (`S=58.88%, L=61.21%`, `3/14` pass)<br>Remote L40 Real-Async: **`57.66% / 51.67%`** (`54.67%` 2-run mean; `+10.37 pp` vs old `R29+R30` `47.29%`) | Locked pending final sign-off | **`0 / 42`** stops<br>(`min = 8.62–10.62 mm`) |
-| **Hard Parcel QR Flip (Frozen)** | `models/hard_parcel_champ.pt` + `Visual Jev-2B v2` | **`10 / 20 (50.0%)`** (Dec-2 baseline, frozen) | **`11 / 16 (68.75%)`** | **`0`** (`9.64 mm`) |
-| **3-Task Visual Brain** | `Visual Jev-2B v2.1` (`models/brain_visual_jev_2b_v21_q1route`) | Soft `dev_seen_20`: **`100%`** Q1 + **`100%`** Stage-1; Cloth `val14`: **`14/14` Q2 (100%)** | Soft blind: **`16/16 (100%)`** | — |
+| **Soft Parcel FEM Flip (`P0`, #1 Pure-Native)** | **`Soft_V14_Anchored241CLGold`** (`models/soft_parcel_champ_v14_s1500.pt`) + `Visual Jev-2B v2.1` + `--soft-full-graph, ODE-3, mg=12 mm, IMAGEWAM_FLOW_MODE=zero` (**ZERO roll/supp/retry hacks**) | **L40 3-Run (`60`-ep) Mean: `46 / 60 (76.67%)`** (`17, 17, 12 / 20`; peak **`85.0% × 2`**; **`+21.67 pp`** vs `Soft_V9` `55.0%`; Poly `75.0%` [up to `12/12`], **Bubble `7/12 = 58.3%`**, Face-Up `12/12`) | Locked pending sign-off | **`0 / 60`** contacts/clamps/`<7.5 mm`<br>(`min_art = 11.94 mm`, `53.9 ms` GPU / `94.5 ms` req) |
+| **Soft Parcel (`#2` Zero-Patch / `#3` Low-Var)** | `#2`: `models/soft_parcel_champ_v12_soup.pt` (pure-native default flow, **no code patch**)<br>`#3`: `models/soft_parcel_champ_v11_soup.pt` (`roll8 + supp`) | `#2`: **`46 / 60 (76.67%)`** (`17, 16, 13 / 20`, Poly **`83.3%`**)<br>`#3`: **`46 / 60 (76.67%)`** (**`16, 15, 15 / 20`**, min **`75.0%`**, Bubble `58.3%`) | Locked pending sign-off | **`0 / 120`** violations<br>(`min_art ≥ 11.97 mm`, `50–55 ms` GPU) |
+| **Cloth Flattening (`P0`, #1 Safest Real-Async)** | `DualExp(SHORT=models/cloth_short_trackb_r30_s1500.pt, LONG=models/cloth_long_trackb_r29_3way.pt)` + Gold Timing (`2/5/6 & 5/8/4`) + `gt_trackb` (`FK10+desc12+forecast`) | **L40 Real-Async 2-Run (`28`-ep) Mean: `56.23%`** (`56.32% / 56.14%`, spread `0.18 pp`)<br>Long-Sleeve upgrade (`LONG=models/cloth_long_r39_unified_s1000.pt`): **`56.17%`** (**LONG `58.06%`**, `3/14` pass, `0/14` stops) | Locked pending sign-off | **`0 / 42`** stops<br>(`min_clr = 10.10 / 9.42 mm`, `79–84 ms`) |
+| **Cloth Flattening (`#2` No-`desc12` High-Peak)** | `DualExp(SHORT=models/cloth_short_champ_r39_soup.pt, LONG=models/cloth_long_r39_unified_s1000.pt)` + Gold Timing + `gt_fk11` (`FK11`, no `desc12`) | **L40 Real-Async 2-Run (`28`-ep) Mean: `54.76%`** (peak **`57.26%`, `4/14` pass**; `rep2 = 52.26%`)<br>*(A40 `d6` ref `R39S+R38DD`: **`61.33%`**, SHORT **`70.32%`**)* | Locked pending sign-off | **`0 / 28`** stops<br>(`min_clr = 9.26 mm`, `79.7 ms`) |
+| **Hard Parcel QR Flip (Frozen)** | `models/hard_parcel_champ.pt` + `models/hard_parcel_dataset_stats.json` | **`10 / 20 (50.0%)`** (frozen production baseline) | **`11 / 16 (68.75%)`** | **`0`** (`9.64 mm`) |
+| **3-Task Visual Brain** | `Visual Jev-2B v2.1` (`models/brain_visual_jev_2b_v21_q1route`) | Soft: **`100%`** Q1 + **`100%`** Stage-1; Cloth `val14`: **`14/14` Q2 (100%)** | Soft blind: **`16/16 (100%)`** | `~75 ms/query` |
 
 ---
 
@@ -67,19 +70,23 @@ flowchart LR
 ├── PROJECT_MAP.md                             # Detailed workspace, asset mount & hardware map
 ├── .gitignore                                 # Excludes heavy weights, videos, parquet, venvs & live logs
 ├── docs/
-│   ├── DELIVERY_REPORT_20261205.md            # ★ 2026-12-05 Real-Robot Delivery Report & SHA-256 Manifest
-│   ├── PROJECT_PROGRESS_AND_PLAYBOOK_20261203.md  # Full historical progress sync, 10 pitfalls & roadmap
-│   ├── acceptance_report_20261202.md          # Dec-2 tri-task milestone acceptance report
+│   ├── REAL_ROBOT_DEPLOYMENT_GUIDE_20261206.md  # ★ Standalone Real-Robot Operator Handoff SOP & SHA-256 Manifest
+│   ├── DELIVERY_REPORT_20261206.md              # ★ 2026-12-06 Final Handoff & L40 Real-Async Verification Report
+│   ├── DELIVERY_REPORT_20261205.md              # 2026-12-05 Sprint Delivery Report
+│   ├── PROJECT_PROGRESS_AND_PLAYBOOK_20261203.md  # Full historical progress sync, pitfalls & roadmap
+│   ├── acceptance_report_20261202.md            # Dec-2 tri-task milestone acceptance report
 │   ├── conveyor_jev_imagewam_architecture_and_plan.md
-│   ├── GPT_ASTRA_TASK_SPEC_20261202.md        # Track A / Track B dual-agent collaboration protocol
-│   └── rlt_experiment_archive_summary.md      # Summary of retired early RL/pi0.5 experiments
+│   ├── GPT_ASTRA_TASK_SPEC_20261202.md          # Track A / Track B dual-agent collaboration protocol
+│   └── rlt_experiment_archive_summary.md        # Summary of retired early RL/pi0.5 experiments
 ├── patches/
-│   └── imagewam_ur3_extensions.patch          # Git diff for upstream third_party/ImageWAM (6 files)
+│   ├── imagewam_ur3_extensions.patch            # Git diff for upstream third_party/ImageWAM (6 files)
+│   └── soft_v14_flow_mode.patch                 # Opt-in IMAGEWAM_FLOW_MODE=zero Full-CUDA-Graph patch for Soft_V14
 ├── configs/
-│   └── training_recipes/                      # Reproducible Hydra YAMLs (R29–R41, Soft_V10_ZeroBrake125, Parcel)
+│   └── training_recipes/                        # Reproducible Hydra YAMLs (R29–R41, R39_Unified, Soft_V10–V14, Parcel)
 ├── scripts/
-│   ├── package_github_repo.sh                 # Safe read-only verifier & clean GitHub bundle exporter
-│   └── sprint_20261205/                       # ZeroBrake125 & Dual-Domain Gold RFT collection/pack/train/eval scripts
+│   ├── package_github_repo.sh                   # Safe read-only verifier & clean GitHub bundle exporter
+│   ├── sprint_20261205/                         # ZeroBrake125 & Dual-Domain Gold RFT scripts
+│   └── sprint_20261206/                         # Soft_V14 full-graph & Cloth R39 L40 championship evaluators
 ├── data/
 │   ├── DATASET_INDEX.md                       # Unified tri-task dataset index & anti-leakage policy
 │   └── cloth_unified_v1/splits/               # Canonical val_14.json & test_12.json seed lists
@@ -112,29 +119,22 @@ cp configs/training_recipes/ur3_*_imagewam.yaml \
   20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff/third_party/ImageWAM/configs/task/
 ```
 
-### 5.2 Run Closed-Loop Cloth `val14` Evaluation (`2026-12-05` Champion: `DualExp + FastFK 11.0 mm`, NO `desc12`)
+### 5.2 Real-Robot Deployment & Closed-Loop Verification (`2026-12-06` Locked Stack)
+
+For complete copy-paste startup commands across **Visual Jev-2B v2.1**, **Soft Parcel (`Soft_V14` pure-native / `Soft_V12_Soup` / `Soft_V11_Soup`)**, **Cloth Flattening (`R30+R29` / `R30+R39_Unified` / `R39S+R39_Unified`)**, and **Hard Parcel**, plus UR3/camera/guard calibration SOP and SHA-256 verification, see:
+- 👉 **[docs/REAL_ROBOT_DEPLOYMENT_GUIDE_20261206.md](docs/REAL_ROBOT_DEPLOYMENT_GUIDE_20261206.md)**
+- 👉 **[docs/DELIVERY_REPORT_20261206.md](docs/DELIVERY_REPORT_20261206.md)**
 
 ```bash
-REPO=20261109__ur3_conveyor_handoff__lijia/ur3_conveyor_handoff
-"$REPO/.venvs/isaac61/bin/python" -u scripts/sprint_20261205/eval_jev_adaptive_cloth_g13.py \
-  --run-dir models/imagewam_runs/ur3_iwam_R38_DualDomain_Gold58_SleeveFix_From3way_r64_s1500 \
-  --checkpoint models/cloth_long_champ_r38dd_s1500.pt \
-  --short-checkpoint models/cloth_short_champ_r39_soup.pt \
-  --long-checkpoint models/cloth_long_champ_r38dd_s1500.pt \
-  --garment-prompt-mode \
-  --fast-fk \
-  --fk-guard-mm 11.0 \
-  --delay-ticks 6 \
-  --short-exec 2 --short-seam 5 --short-num-steps 6 \
-  --long-exec 5 --long-seam 8 --long-num-steps 4 \
-  --early-stop-threshold 0.85 --early-stop-min-t 4.5 \
-  --panel val14 \
-  --gpu-id 1 \
-  --out /tmp/cloth_val14_eval \
-  --label "DualExp_R39SHORTSoup_R38DDs1500_FK11_val14"
+# Quick check: verify local SHA-256 checksums for all locked models & dataset_stats.json
+sha256sum -L models/soft_parcel_champ_v14_s1500.pt \
+             models/soft_parcel_champ_v12_soup.pt \
+             models/cloth_short_trackb_r30_s1500.pt \
+             models/cloth_long_trackb_r29_3way.pt \
+             models/cloth_long_r39_unified_s1000.pt \
+             models/hard_parcel_champ.pt \
+             models/*dataset_stats.json
 ```
-
-*For `Soft_V10_ZeroBrake125` real wall-clock async evaluation (`--measured-request-delay`, `--soft-full-graph`, `mg=12 mm`, `roll=12°`, `supported_release`), see exact launch flags and SHA-256 manifest in [docs/DELIVERY_REPORT_20261205.md](docs/DELIVERY_REPORT_20261205.md).*
 
 ### 5.3 Package a Clean GitHub Repository Bundle (Safe While Experiments Run)
 
