@@ -1,9 +1,0 @@
-{
-  "train_600_count": 600,
-  "backup_120_count": 120,
-  "dev_seen_20_count": 20,
-  "blind_unseen_16_count": 16,
-  "zero_seed_overlap": true,
-  "train_seen_only": true,
-  "unseen_isolated_to_blind_eval": true
-}

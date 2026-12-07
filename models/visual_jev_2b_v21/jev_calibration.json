@@ -1,0 +1,194 @@
+{
+  "step": 1000,
+  "base_model": "Qwen/Qwen3.5-2B",
+  "jev_roi_xyxy": [
+    0,
+    112,
+    640,
+    432
+  ],
+  "jev_resize_wh": [
+    448,
+    224
+  ],
+  "question_specs": {
+    "Q1_route": {
+      "question": "What object is currently on the green conveyor belt?",
+      "options": [
+        "EMPTY",
+        "CLOTH",
+        "PARCEL",
+        "SOFT_PARCEL"
+      ]
+    },
+    "Q2_cloth_subgoal": {
+      "question": "For the garment on the conveyor belt, which flattening action should execute next?",
+      "options": [
+        "PASS1_FLING",
+        "PASS2_FAST_PULL",
+        "DONE_PARK"
+      ]
+    },
+    "Q2_cloth_garment": {
+      "question": "What sleeve type is the garment on the conveyor belt?",
+      "options": [
+        "SHORT",
+        "LONG"
+      ]
+    },
+    "Q3_cloth_flat_done": {
+      "question": "Is the garment already laid flat on the conveyor belt (body coverage >= 70%)?",
+      "options": [
+        "YES",
+        "NO"
+      ]
+    },
+    "Q2_parcel_stage1": {
+      "question": "For the parcel entering on the conveyor belt, which Stage-1 action should execute?",
+      "options": [
+        "ALREADY_UP",
+        "VISIBLE_SIDE_FRONT",
+        "VISIBLE_SIDE_LEFT",
+        "VISIBLE_SIDE_RIGHT",
+        "OCCLUDED_REVEAL"
+      ]
+    },
+    "Q2_parcel_stage2": {
+      "question": "With the parcel lifted in the airborne reveal pose, which Stage-2 handoff flip is required?",
+      "options": [
+        "HANDOFF_FLIP_FROM_FRONT",
+        "HANDOFF_ALREADY_UP",
+        "HANDOFF_FLIP_FROM_BOTTOM"
+      ]
+    },
+    "Q3_parcel_qr_up": {
+      "question": "Is the parcel QR shipping label already facing directly upward?",
+      "options": [
+        "YES",
+        "NO"
+      ]
+    },
+    "Q2_soft_parcel_stage1": {
+      "question": "For the 2-sided soft courier pouch entering on the conveyor belt, which Stage-1 action should execute?",
+      "options": [
+        "ALREADY_UP",
+        "FACE_DOWN_FLIP"
+      ]
+    },
+    "Q3_soft_parcel_qr_up": {
+      "question": "Is the soft courier pouch shipping label already facing directly upward?",
+      "options": [
+        "YES",
+        "NO"
+      ]
+    }
+  },
+  "temperatures": {
+    "Q1_route": 0.2,
+    "Q2_cloth_garment": 1.5506,
+    "Q2_cloth_subgoal": 1.3845,
+    "Q2_parcel_stage1": 2.4271,
+    "Q2_parcel_stage2": 0.2,
+    "Q2_soft_parcel_stage1": 0.2,
+    "Q3_cloth_flat_done": 1.3183,
+    "Q3_parcel_qr_up": 0.9465,
+    "Q3_soft_parcel_qr_up": 0.2
+  },
+  "val_metrics": {
+    "macro_acc": 0.9715,
+    "temperatures": {
+      "Q1_route": 0.2,
+      "Q2_cloth_garment": 1.5506,
+      "Q2_cloth_subgoal": 1.3845,
+      "Q2_parcel_stage1": 2.4271,
+      "Q2_parcel_stage2": 0.2,
+      "Q2_soft_parcel_stage1": 0.2,
+      "Q3_cloth_flat_done": 1.3183,
+      "Q3_parcel_qr_up": 0.9465,
+      "Q3_soft_parcel_qr_up": 0.2
+    },
+    "per_question": {
+      "Q1_route": {
+        "n": 582,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0001,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 0.99997
+      },
+      "Q2_cloth_garment": {
+        "n": 467,
+        "acc": 0.985,
+        "nll_cal": 0.0361,
+        "ece_raw": 0.0111,
+        "ece_cal": 0.0083,
+        "temperature": 1.5506,
+        "answer_mass": 0.99991
+      },
+      "Q2_cloth_subgoal": {
+        "n": 467,
+        "acc": 0.9486,
+        "nll_cal": 0.181,
+        "ece_raw": 0.0238,
+        "ece_cal": 0.0094,
+        "temperature": 1.3845,
+        "answer_mass": 0.99957
+      },
+      "Q2_parcel_stage1": {
+        "n": 20,
+        "acc": 0.9,
+        "nll_cal": 0.2593,
+        "ece_raw": 0.0905,
+        "ece_cal": 0.0603,
+        "temperature": 2.4271,
+        "answer_mass": 0.99996
+      },
+      "Q2_parcel_stage2": {
+        "n": 11,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0003,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 0.99996
+      },
+      "Q2_soft_parcel_stage1": {
+        "n": 12,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 0.99998
+      },
+      "Q3_cloth_flat_done": {
+        "n": 467,
+        "acc": 0.9251,
+        "nll_cal": 0.1978,
+        "ece_raw": 0.0438,
+        "ece_cal": 0.024,
+        "temperature": 1.3183,
+        "answer_mass": 0.99978
+      },
+      "Q3_parcel_qr_up": {
+        "n": 67,
+        "acc": 0.9851,
+        "nll_cal": 0.0213,
+        "ece_raw": 0.0136,
+        "ece_cal": 0.0132,
+        "temperature": 0.9465,
+        "answer_mass": 0.99995
+      },
+      "Q3_soft_parcel_qr_up": {
+        "n": 32,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0003,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 0.99998
+      }
+    }
+  }
+}

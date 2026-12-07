@@ -1,5 +1,0 @@
-ur3_conveyor_handoff（给刘丽佳，2026-11-09）：三个包解到同一个目录，先看 README.md
-357938760 ur3_conveyor_handoff_core.tar.gz
-14916587520 ur3_conveyor_handoff_runs_B.tar
-4049182720 ur3_conveyor_handoff_runs_C.tar
-核心包：2119 个文件；C：10883；B：34401
