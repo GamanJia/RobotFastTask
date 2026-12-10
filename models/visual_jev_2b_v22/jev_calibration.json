@@ -1,5 +1,5 @@
 {
-  "step": 1000,
+  "step": 600,
   "base_model": "Qwen/Qwen3.5-2B",
   "jev_roi_xyxy": [
     0,
@@ -68,6 +68,13 @@
         "NO"
       ]
     },
+    "Q2_thin_box_stage1": {
+      "question": "For the two-sided thin cardboard parcel entering on the conveyor, which Stage-1 action should execute?",
+      "options": [
+        "ALREADY_UP",
+        "FACE_DOWN_FLIP"
+      ]
+    },
     "Q2_soft_parcel_stage1": {
       "question": "For the 2-sided soft courier pouch entering on the conveyor belt, which Stage-1 action should execute?",
       "options": [
@@ -85,76 +92,87 @@
   },
   "temperatures": {
     "Q1_route": 0.2,
-    "Q2_cloth_garment": 1.5506,
-    "Q2_cloth_subgoal": 1.3845,
-    "Q2_parcel_stage1": 2.4271,
+    "Q2_cloth_garment": 1.3916,
+    "Q2_cloth_subgoal": 1.719,
+    "Q2_parcel_stage1": 2.0739,
     "Q2_parcel_stage2": 0.2,
     "Q2_soft_parcel_stage1": 0.2,
-    "Q3_cloth_flat_done": 1.3183,
-    "Q3_parcel_qr_up": 0.9465,
+    "Q2_thin_box_stage1": 0.2,
+    "Q3_cloth_flat_done": 1.7661,
+    "Q3_parcel_qr_up": 0.2,
     "Q3_soft_parcel_qr_up": 0.2
   },
   "val_metrics": {
-    "macro_acc": 0.9715,
+    "macro_acc": 0.9767,
     "temperatures": {
       "Q1_route": 0.2,
-      "Q2_cloth_garment": 1.5506,
-      "Q2_cloth_subgoal": 1.3845,
-      "Q2_parcel_stage1": 2.4271,
+      "Q2_cloth_garment": 1.3916,
+      "Q2_cloth_subgoal": 1.719,
+      "Q2_parcel_stage1": 2.0739,
       "Q2_parcel_stage2": 0.2,
       "Q2_soft_parcel_stage1": 0.2,
-      "Q3_cloth_flat_done": 1.3183,
-      "Q3_parcel_qr_up": 0.9465,
+      "Q2_thin_box_stage1": 0.2,
+      "Q3_cloth_flat_done": 1.7661,
+      "Q3_parcel_qr_up": 0.2,
       "Q3_soft_parcel_qr_up": 0.2
     },
     "per_question": {
       "Q1_route": {
-        "n": 582,
+        "n": 694,
         "acc": 1.0,
         "nll_cal": 0.0,
         "ece_raw": 0.0001,
         "ece_cal": 0.0,
         "temperature": 0.2,
-        "answer_mass": 0.99997
+        "answer_mass": 0.99996
       },
       "Q2_cloth_garment": {
         "n": 467,
-        "acc": 0.985,
-        "nll_cal": 0.0361,
-        "ece_raw": 0.0111,
-        "ece_cal": 0.0083,
-        "temperature": 1.5506,
-        "answer_mass": 0.99991
+        "acc": 0.9872,
+        "nll_cal": 0.033,
+        "ece_raw": 0.0089,
+        "ece_cal": 0.0081,
+        "temperature": 1.3916,
+        "answer_mass": 0.99987
       },
       "Q2_cloth_subgoal": {
         "n": 467,
-        "acc": 0.9486,
-        "nll_cal": 0.181,
-        "ece_raw": 0.0238,
-        "ece_cal": 0.0094,
-        "temperature": 1.3845,
-        "answer_mass": 0.99957
+        "acc": 0.9422,
+        "nll_cal": 0.1796,
+        "ece_raw": 0.0478,
+        "ece_cal": 0.0166,
+        "temperature": 1.719,
+        "answer_mass": 0.99953
       },
       "Q2_parcel_stage1": {
         "n": 20,
         "acc": 0.9,
-        "nll_cal": 0.2593,
-        "ece_raw": 0.0905,
-        "ece_cal": 0.0603,
-        "temperature": 2.4271,
-        "answer_mass": 0.99996
+        "nll_cal": 0.196,
+        "ece_raw": 0.0903,
+        "ece_cal": 0.0589,
+        "temperature": 2.0739,
+        "answer_mass": 0.99997
       },
       "Q2_parcel_stage2": {
         "n": 11,
         "acc": 1.0,
         "nll_cal": 0.0,
-        "ece_raw": 0.0003,
+        "ece_raw": 0.0,
         "ece_cal": 0.0,
         "temperature": 0.2,
         "answer_mass": 0.99996
       },
       "Q2_soft_parcel_stage1": {
-        "n": 12,
+        "n": 32,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 0.99998
+      },
+      "Q2_thin_box_stage1": {
+        "n": 20,
         "acc": 1.0,
         "nll_cal": 0.0,
         "ece_raw": 0.0,
@@ -164,31 +182,85 @@
       },
       "Q3_cloth_flat_done": {
         "n": 467,
-        "acc": 0.9251,
-        "nll_cal": 0.1978,
-        "ece_raw": 0.0438,
-        "ece_cal": 0.024,
-        "temperature": 1.3183,
-        "answer_mass": 0.99978
+        "acc": 0.9379,
+        "nll_cal": 0.1663,
+        "ece_raw": 0.0467,
+        "ece_cal": 0.0207,
+        "temperature": 1.7661,
+        "answer_mass": 0.99989
       },
       "Q3_parcel_qr_up": {
-        "n": 67,
-        "acc": 0.9851,
-        "nll_cal": 0.0213,
-        "ece_raw": 0.0136,
-        "ece_cal": 0.0132,
-        "temperature": 0.9465,
-        "answer_mass": 0.99995
-      },
-      "Q3_soft_parcel_qr_up": {
-        "n": 32,
+        "n": 123,
         "acc": 1.0,
         "nll_cal": 0.0,
-        "ece_raw": 0.0003,
+        "ece_raw": 0.0029,
         "ece_cal": 0.0,
         "temperature": 0.2,
-        "answer_mass": 0.99998
+        "answer_mass": 0.99999
+      },
+      "Q3_soft_parcel_qr_up": {
+        "n": 88,
+        "acc": 1.0,
+        "nll_cal": 0.0,
+        "ece_raw": 0.0,
+        "ece_cal": 0.0,
+        "temperature": 0.2,
+        "answer_mass": 1.0
       }
-    }
+    },
+    "strata": {
+      "cloth/Q1_route": {
+        "correct": 467,
+        "n": 467,
+        "acc": 1.0
+      },
+      "cloth/Q2_cloth_garment": {
+        "correct": 461,
+        "n": 467,
+        "acc": 0.987152034261242
+      },
+      "cloth/Q2_cloth_subgoal": {
+        "correct": 440,
+        "n": 467,
+        "acc": 0.9421841541755889
+      },
+      "cloth/Q3_cloth_flat_done": {
+        "correct": 438,
+        "n": 467,
+        "acc": 0.9379014989293362
+      },
+      "hard/Q1_route": {
+        "correct": 56,
+        "n": 56,
+        "acc": 1.0
+      },
+      "hard/Q2_thin_box_stage1": {
+        "correct": 20,
+        "n": 20,
+        "acc": 1.0
+      },
+      "hard/Q3_parcel_qr_up": {
+        "correct": 56,
+        "n": 56,
+        "acc": 1.0
+      },
+      "soft/Q1_route": {
+        "correct": 56,
+        "n": 56,
+        "acc": 1.0
+      },
+      "soft/Q2_soft_parcel_stage1": {
+        "correct": 20,
+        "n": 20,
+        "acc": 1.0
+      },
+      "soft/Q3_soft_parcel_qr_up": {
+        "correct": 56,
+        "n": 56,
+        "acc": 1.0
+      }
+    },
+    "cloth_preserved": true,
+    "thin_face_route_min_acc": 1.0
   }
 }

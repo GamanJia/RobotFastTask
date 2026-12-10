@@ -1,20 +1,20 @@
-output_dir: null
-batch_size: 4
+output_dir: ./models/soft_parcel
+batch_size: 2
 num_workers: 4
 prefetch_factor: 2
 persistent_workers: true
 lr_scheduler_type: cosine
-learning_rate: 5.0e-06
-warmup_steps: 60
-num_epochs: 30
+learning_rate: 4.0e-05
+warmup_steps: 80
+num_epochs: 40
 max_steps: 1500
 log_every: 25
 save_every: 500
 keep_latest_state_only: true
 eval_every: 500
 eval_num_inference_steps: 10
-eval_num_samples: 8
-rank_timer_every: 100
+eval_num_samples: 6
+rank_timer_every: 10
 rank_timer_sync_cuda: true
 qwen_cache_batch_size: 32
 qwen_cache_overwrite: false
@@ -29,12 +29,12 @@ force_rebuild_norm_stats: false
 norm_stats_use_arrow_cache: true
 norm_stats_bulk_read_arrow: true
 norm_stats_cache_enabled: true
-norm_stats_cache_dir: null
+norm_stats_cache_dir: ./cache/norm/soft
 precache_profile: false
 precache_profile_min_sec: 0.0
 gradient_accumulation_steps: 4
 mixed_precision: bf16
-seed: 14200
+seed: 1337
 max_grad_norm: 1.0
 weight_decay: 0.001
 resume: null
@@ -42,13 +42,13 @@ wandb:
   enabled: false
   workspace: arisilin
   project: imagewam
-  name: ur3_soft_v14_anchored241clgold_s1500
+  name: ur3_parcel_v2_flux2_klein_4b_imagewam
   group: null
   mode: online
 data:
   train:
     _target_: imagewam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
-    dataset_dirs:
+    dataset_dirs: []
     instruction_column: subgoal_prompt
     shape_meta:
       images:
@@ -102,19 +102,22 @@ data:
     robotwin_camera_layout: compact_288x256
     video_augmentation:
       _target_: imagewam.datasets.lerobot.transforms.image.VideoAugmentation
-      p: 0.65
+      p: 0.55
       augment_types:
+      - corrupt_only
       - color_only
+      - both
       color_jitter:
-        brightness: 0.22
-        contrast: 0.18
-        saturation: 0.18
+        brightness: 0.2
+        contrast: 0.2
+        saturation: 0.2
         hue: 0.03
       gamma:
         range:
-        - 0.85
-        - 1.15
-      gaussian_noise: null
+        - 0.9
+        - 1.1
+      gaussian_noise:
+        std: 0.01
       random_resized_crop: null
       rotate: null
     require_text_cache: false
@@ -187,9 +190,10 @@ data:
         - 320
     text_embedding_cache_dir: null
     context_len: 128
+    arrow_cache_dir: null
   val:
     _target_: imagewam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
-    dataset_dirs:
+    dataset_dirs: []
     instruction_column: subgoal_prompt
     shape_meta:
       images:
@@ -312,6 +316,7 @@ data:
         - 320
     text_embedding_cache_dir: null
     context_len: 128
+    arrow_cache_dir: null
 model:
   _target_: imagewam.runtime.create_imagewam_flux2_klein
   flux2_src_path: ${oc.env:FLUX2_SRC_PATH,./third_party/flux2}
@@ -330,7 +335,7 @@ model:
   flux2_lora_config:
     enabled: true
     rank: 64
-    alpha: 64.0
+    alpha: 64
     dropout: 0.0
     save_lora_merged: true
     save_trainable_only: false
@@ -362,5 +367,5 @@ model:
     infer_shift: 5.0
     num_train_timesteps: 1000
   loss:
-    lambda_video: 0.45
-    lambda_action: 3.2
+    lambda_video: 0.5
+    lambda_action: 2.5

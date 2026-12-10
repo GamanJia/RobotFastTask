@@ -76,6 +76,10 @@ QUESTION_SPECS = {
         "question": "Is the parcel QR shipping label already facing directly upward?",
         "options": ["YES", "NO"],
     },
+    "Q2_thin_box_stage1": {
+        "question": "For the two-sided thin cardboard parcel entering on the conveyor, which Stage-1 action should execute?",
+        "options": ["ALREADY_UP", "FACE_DOWN_FLIP"],
+    },
     "Q2_soft_parcel_stage1": {
         "question": "For the 2-sided soft courier pouch entering on the conveyor belt, which Stage-1 action should execute?",
         "options": ["ALREADY_UP", "FACE_DOWN_FLIP"],

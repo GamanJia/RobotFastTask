@@ -1,0 +1,16 @@
+[
+  {
+    "task_id": "soft",
+    "run_dir": "./models/soft_parcel",
+    "checkpoint": "./models/soft_parcel/v3_soft_thin_p35k_step3500.pt",
+    "stats_json": "./models/soft_parcel/dataset_stats.json",
+    "default_subgoal_id": "FACE_DOWN_FLIP"
+  },
+  {
+    "task_id": "hard",
+    "run_dir": "./models/hard_parcel",
+    "checkpoint": "./models/hard_parcel/v3_hard_thin_step2000.pt",
+    "stats_json": "./models/hard_parcel/dataset_stats.json",
+    "default_subgoal_id": "FACE_DOWN_FLIP"
+  }
+]
