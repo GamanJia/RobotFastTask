@@ -49,7 +49,7 @@ case "${MODE}" in
     MEDIA="${1:?Usage: ./run_real_demo.sh tabletop-shadow <tabletop_image.jpg|video.mp4> [cloth_long|soft_down|hard_down]}"
     ROUTE="${2:-cloth_long}"
     exec env CUDA_VISIBLE_DEVICES="${RL_GPU}" "${RL_PY}" -u "${KIT_DIR}/static_tabletop_rl.py" \
-      --calib "${CALIB}" --shadow-media "${MEDIA}" --adapt --force-route "${ROUTE}" --one-shot
+      --calib "${CALIB}" --shadow-media "${MEDIA}" --deploy-lcb --force-route "${ROUTE}" --one-shot
     ;;
   tabletop-adapt)
     GARMENT="${1:-long}"

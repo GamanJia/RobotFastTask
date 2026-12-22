@@ -9,7 +9,7 @@ python3 verify_weights_manifest.py
 CUDA_VISIBLE_DEVICES="" python3 verify_real_kit_e2e.py
 ```
 
-确认全部最小权重完整且 `T1` 至 `T12` 全部零报错通过。
+确认全部最小权重完整且 `T1` 至 `T13` 全部零报错通过。
 
 ## 2. 静态桌面 Visual Jev + 衣服与快递双任务在线 RL 一键流程
 

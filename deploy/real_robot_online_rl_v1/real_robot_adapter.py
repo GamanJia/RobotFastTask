@@ -16,6 +16,7 @@ from typing import Callable
 import cv2
 import numpy as np
 
+from gripper_driver import AG105GripperDriver, GRIPPER_DRIVER_IMPLEMENTED, allow_dummy_grippers
 from workstation_config import WorkstationConfig
 
 
@@ -68,8 +69,25 @@ class UR3RealSenseAdapter(RealRobotAdapter):
         self.cfg = cfg
         self.dry_run = cfg.safety.dry_run if dry_run is None else bool(dry_run)
         self._estop = False
-        self._read_grippers = read_grippers_fn or (lambda: (cfg.robot.home_width_cloth_m, cfg.robot.home_width_cloth_m))
-        self._write_grippers = write_grippers_fn or (lambda wl, wr: None)
+        self._gripper_driver: AG105GripperDriver | None = None
+        if read_grippers_fn is None or write_grippers_fn is None:
+            if not self.dry_run and not GRIPPER_DRIVER_IMPLEMENTED and not allow_dummy_grippers():
+                raise RuntimeError(
+                    "AG-105-145 gripper driver is not wired! Implement read_widths_m() / write_widths_m() "
+                    "and set GRIPPER_DRIVER_IMPLEMENTED = True in deploy/real_robot_online_rl_v1/gripper_driver.py "
+                    "before unlocking live UR3 motion (or set ALLOW_DUMMY_GRIPPERS=1 for arms-only testing)."
+                )
+            self._gripper_driver = AG105GripperDriver(left_ip=left_ip, right_ip=right_ip)
+            if not self.dry_run and GRIPPER_DRIVER_IMPLEMENTED:
+                self._gripper_driver.connect()
+        self._read_grippers = read_grippers_fn or (
+            self._gripper_driver.read_widths_m
+            if self._gripper_driver is not None
+            else (lambda: (cfg.robot.home_width_cloth_m, cfg.robot.home_width_cloth_m))
+        )
+        self._write_grippers = write_grippers_fn or (
+            self._gripper_driver.write_widths_m if self._gripper_driver is not None else (lambda wl, wr: None)
+        )
         self._read_belt_speed = read_belt_speed_fn or (lambda: float(cfg.belt.speed_m_s))
         self._last_cmd14 = cfg.home_cmd14("cloth")
         self._next_servo_t: float | None = None
@@ -179,6 +197,11 @@ class UR3RealSenseAdapter(RealRobotAdapter):
             try:
                 self._rtde_l_tx.servoStop()
                 self._rtde_r_tx.servoStop()
+            except Exception:
+                pass
+        if self._gripper_driver is not None:
+            try:
+                self._gripper_driver.close()
             except Exception:
                 pass
         try:

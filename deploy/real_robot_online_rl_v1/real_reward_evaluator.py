@@ -54,7 +54,8 @@ def evaluate_real_cloth_reward(
     right_ok = lo_w <= float(measured_grasp_width_right_m) <= hi_w
     strict_dual_grasp = bool(left_ok and right_ok)
 
-    x_win = (-0.38, 0.58)
+    static_table = abs(float(cfg.belt.speed_m_s)) < 0.015
+    x_win = (-0.45, 0.45) if static_table else (-0.38, 0.58)
     area_m2, n_px, mask = perception.measure_cloth_area_m2(post_rgb, x_window=x_win)
     # Also check un-windowed belt mask so a garment straddling x_win or camera edge is always caught!
     full_mask = perception.segment_foreground(post_rgb, x_window=(-0.80, 0.80), min_pixels=400)
@@ -109,7 +110,8 @@ def evaluate_real_parcel_reward(
     perception: RealBeltPerception,
 ) -> dict[str, Any]:
     """Compute pure-visual + Jev Q3 + proprioception parcel flip scalar reward with border-clip guard."""
-    x_win = (-0.25, 0.65)
+    static_table = abs(float(cfg.belt.speed_m_s)) < 0.015
+    x_win = (-0.42, 0.42) if static_table else (-0.25, 0.65)
     mask = perception.segment_foreground(post_rgb, x_window=x_win, min_pixels=800)
     border_clipped = _check_border_clip(mask, perception, x_win, cfg.safety.border_margin_px)
     det = perception.detect_parcel(post_rgb, kind=kind, x_window=x_win, min_pixels=800)

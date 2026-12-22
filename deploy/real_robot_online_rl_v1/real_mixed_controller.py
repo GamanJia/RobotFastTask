@@ -476,8 +476,16 @@ def main() -> None:
         cfg.safety.dry_run = True
         adapter: RealRobotAdapter = ShadowReplayAdapter.from_video(cfg, Path(args.shadow_video))
     else:
-        cfg.safety.dry_run = False if args.live else bool(cfg.safety.dry_run)
-        adapter = UR3RealSenseAdapter(cfg, left_ip=args.left_ip, right_ip=args.right_ip, dry_run=cfg.safety.dry_run)
+        if args.live and cfg.safety.dry_run:
+            print(
+                "[SAFE DRY-RUN INTERLOCK] workstation_calib.json has safety.dry_run=true -> "
+                "live camera + Visual Jev + RL active, UR3 motors LOCKED! "
+                "Set safety.dry_run=false in workstation_calib.json when ready to energize robots.",
+                flush=True,
+            )
+        effective_dry_run = (not args.live) or bool(cfg.safety.dry_run)
+        cfg.safety.dry_run = effective_dry_run
+        adapter = UR3RealSenseAdapter(cfg, left_ip=args.left_ip, right_ip=args.right_ip, dry_run=effective_dry_run)
 
     router_fn = None
     jev_sock: str | None = args.jev_socket
@@ -506,7 +514,11 @@ def main() -> None:
         f"adapt={cfg.physics.online_adapt_enabled}, demo_route={args.demo_route})",
         flush=True,
     )
-    ctrl.run_loop(max_events=args.max_events)
+    try:
+        ctrl.run_loop(max_events=args.max_events)
+    finally:
+        if hasattr(adapter, "close"):
+            adapter.close()
 
 
 if __name__ == "__main__":

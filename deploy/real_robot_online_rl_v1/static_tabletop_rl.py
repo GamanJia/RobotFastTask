@@ -46,7 +46,7 @@ FORCE_ROUTE_PRESETS: dict[str, dict[str, str]] = {
     "cloth_long": {"Q1_route": "CLOTH", "Q2_cloth_garment": "LONG"},
     "cloth_short": {"Q1_route": "CLOTH", "Q2_cloth_garment": "SHORT"},
     "soft_down": {"Q1_route": "SOFT_PARCEL", "Q2_soft_parcel_stage1": "FACE_DOWN_FLIP", "Q3_soft_parcel_qr_up": "YES"},
-    "hard_down": {"Q1_route": "PARCEL", "Q2_parcel_stage1": "FACE_DOWN_FLIP", "Q3_parcel_qr_up": "YES"},
+    "hard_down": {"Q1_route": "PARCEL", "Q2_thin_box_stage1": "FACE_DOWN_FLIP", "Q3_parcel_qr_up": "YES"},
 }
 
 
@@ -680,10 +680,19 @@ def main() -> None:
         cfg.safety.dry_run = True
         adapter: RealRobotAdapter = ShadowReplayAdapter.from_video(cfg, Path(args.shadow_media))
     else:
-        cfg.safety.dry_run = False if args.live else bool(cfg.safety.dry_run)
+        # Two-key hardware safety interlock: physical motion unlocks ONLY when BOTH --live AND safety.dry_run=false!
+        if args.live and cfg.safety.dry_run:
+            print(
+                "[SAFE DRY-RUN INTERLOCK] workstation_calib.json has safety.dry_run=true -> "
+                "live camera + Visual Jev + RL active, UR3 motors LOCKED! "
+                "Set safety.dry_run=false in workstation_calib.json when ready to energize robots.",
+                flush=True,
+            )
+        effective_dry_run = (not args.live) or bool(cfg.safety.dry_run)
+        cfg.safety.dry_run = effective_dry_run
         adapter = UR3RealSenseAdapter(
             cfg, left_ip=args.left_ip, right_ip=args.right_ip,
-            dry_run=cfg.safety.dry_run, enable_depth=(not args.no_depth),
+            dry_run=effective_dry_run, enable_depth=(not args.no_depth),
         )
 
     rl_svc = None
@@ -702,20 +711,24 @@ def main() -> None:
         cfg, adapter, rl_service=rl_svc, rl_socket=args.rl_socket, jev_socket=args.jev_socket
     )
     is_long = args.garment == "long"
-    if args.one_shot or args.shadow_media:
-        if cfg.physics.online_adapt_enabled:
-            ctrl.prepare_session(start_mode=args.start_mode)
-        rec = ctrl.run_single_trial(
-            is_long=is_long, force_route=args.force_route, check_hands=(not bool(args.shadow_media))
-        )
-        print(rec, flush=True)
-    else:
-        ctrl.interactive_loop(
-            is_long=is_long,
-            force_route=args.force_route,
-            start_mode=args.start_mode,
-            confirm_reward=bool(args.confirm_reward),
-        )
+    try:
+        if args.one_shot or args.shadow_media:
+            if cfg.physics.online_adapt_enabled:
+                ctrl.prepare_session(start_mode=args.start_mode)
+            rec = ctrl.run_single_trial(
+                is_long=is_long, force_route=args.force_route, check_hands=(not bool(args.shadow_media))
+            )
+            print(rec, flush=True)
+        else:
+            ctrl.interactive_loop(
+                is_long=is_long,
+                force_route=args.force_route,
+                start_mode=args.start_mode,
+                confirm_reward=bool(args.confirm_reward),
+            )
+    finally:
+        if hasattr(adapter, "close"):
+            adapter.close()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprehensive 12-Test Isaac-Free Real-Robot Deployment & Online RL Verification Suite (CPU-safe)."""
+"""Comprehensive 13-Test Isaac-Free Real-Robot Deployment & Online RL Verification Suite (CPU-safe)."""
 from __future__ import annotations
 
 import json
@@ -28,8 +28,8 @@ from real_online_rl_server import (
 )
 from real_perception import BeltBackgroundModel, RealBeltPerception, RealParcelDetection
 from real_primitives import RealClothFlingPrimitive, RealParcelFlipPrimitive
-from real_reward_evaluator import evaluate_real_cloth_reward
-from real_robot_adapter import ShadowReplayAdapter
+from real_reward_evaluator import evaluate_real_cloth_reward, evaluate_real_parcel_reward
+from real_robot_adapter import ShadowReplayAdapter, UR3RealSenseAdapter
 from static_tabletop_rl import StaticTabletopClothRL, StaticTabletopMixedRL
 from ur3_pure_kinematics import ConfigurableUR3FKGuard, PureUR3AGKinematics
 from workstation_config import WorkstationConfig
@@ -573,6 +573,125 @@ def test_12_static_tabletop_jev_dual_task_cold_to_converged_rl() -> None:
         )
 
 
+def test_13_audit_regression_guards() -> None:
+    """Lock all 6 field-audit guards: tabletop edge parcel, OpenCV depth, multi-client socket, cold archive, gripper lock."""
+    from multiprocessing.connection import Client, Listener
+    import threading
+
+    # 1) Static-tabletop parcel placed at left edge of taped zone (cx=-0.155m) must NOT be falsely border-clipped!
+    cfg = WorkstationConfig.load()
+    cfg.belt.speed_m_s = 0.0
+    cfg.belt.seg_mode = "hsv_green"
+    perc = RealBeltPerception(cfg)
+    H, W = 480, 640
+    im = np.full((H, W, 3), [35, 130, 45], dtype=np.uint8)
+    m = perc.cam.belt_roi & (np.abs(perc.cam.wx - (-0.155)) <= 0.12) & (np.abs(perc.cam.wy - 0.36) <= 0.09)
+    im[m] = [232, 234, 238]
+    pr = evaluate_real_parcel_reward(im, "soft", True, 1.8, 20.0, cfg, perc)
+    assert pr["valid_for_rl"] and not pr["border_clipped"], f"Left-zone tabletop parcel falsely rejected: {pr}"
+
+    # 2) OpenCV solvePnP convention + nonzero radial distortion + RealSense aligned depth_m height accuracy!
+    cfg_cv = WorkstationConfig.load()
+    cfg_cv.belt.speed_m_s = 0.0
+    cfg_cv.belt.seg_mode = "hsv_green"
+    cfg_cv.camera.fx, cfg_cv.camera.fy = 610.0, 610.0
+    cfg_cv.camera.cx, cfg_cv.camera.cy = 320.0, 240.0
+    cfg_cv.camera.dist_coeffs = [0.06, -0.10, 0.0, 0.0, 0.01]
+    cfg_cv.camera.opencv_convention = True
+    R_w2c = np.array([[-1.0, 0.0, 0.0], [0.0, 0.6770565, -0.735931], [0.0, -0.735931, -0.6770565]], dtype=np.float64)
+    t_c2w = np.array([0.0, 0.80, 1.48], dtype=np.float64)
+    cfg_cv.camera.r_c2w = R_w2c.T.tolist()
+    cfg_cv.camera.t_c2w = t_c2w.tolist()
+    perc_cv = RealBeltPerception(cfg_cv)
+    fg_cv = perc_cv.cam.belt_roi & (np.abs(perc_cv.cam.wx) <= 0.12) & (np.abs(perc_cv.cam.wy - 0.37) <= 0.09)
+    # Synthesize exact OpenCV along-Z depth for a 5.5 cm tall stacked cloth mound
+    us, vs = np.meshgrid(np.arange(W, dtype=np.float64), np.arange(H, dtype=np.float64))
+    und = cv2.undistortPoints(
+        np.stack([us, vs], axis=-1).reshape(-1, 1, 2), perc_cv.cam.K, perc_cv.cam.dist
+    ).reshape(H, W, 2)
+    ray_cam = np.stack([und[..., 0], und[..., 1], np.ones_like(us)], axis=-1)
+    ray_w = ray_cam.reshape(-1, 3) @ perc_cv.cam.R_c2w.T
+    h_true = np.where(fg_cv, 0.055, 0.0).reshape(-1)
+    depth_cv = ((cfg_cv.belt.top_z_m + h_true - t_c2w[2]) / ray_w[:, 2]).reshape(H, W).astype(np.float32)
+    rgb_cv = np.full((H, W, 3), [35, 130, 45], dtype=np.uint8)
+    rgb_cv[fg_cv] = [42, 78, 175]
+    cand_cv = perc_cv.build_cloth_bev_and_candidates(rgb_cv, 0.0, 0.0, True, depth_m=depth_cv)
+    assert cand_cv["valid"] and abs(cand_cv["z_max_m"] - 0.055) < 0.008, f"OpenCV depth mismatch: {cand_cv.get('z_max_m')}"
+
+    # 3) Cold-start history log archiving + concurrent multi-client AF_UNIX server non-blocking rollback!
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        rl_svc = UnifiedRealRLService(device="cpu", save_dir=tdir)
+        phi = np.ones(11, dtype=np.float64) * 0.1
+        phi[0] = 1.0
+        rl_svc.handle_request({"cmd": "record_cloth_outcome", "phi": phi, "q0": 0.5, "reward": 0.75, "sigma_obs": 0.08})
+        assert rl_svc.history_jsonl.is_file()
+        cold_rep = rl_svc.handle_request({"cmd": "init_cold_online"})
+        assert cold_rep["ok"] and cold_rep["archived_log"] is not None and Path(cold_rep["archived_log"]).is_file()
+        assert not rl_svc.history_jsonl.exists()
+
+        # Verify two simultaneous AF_UNIX clients (controller + external rollback) never deadlock!
+        sock_p = tdir / "test_rl.sock"
+        stop_ev = threading.Event()
+        def _srv() -> None:
+            with Listener(str(sock_p), family="AF_UNIX", authkey=b"real-online-rl-v1") as lst:
+                def _handle(c):
+                    try:
+                        while True:
+                            c.send(rl_svc.handle_request(c.recv()))
+                    except EOFError:
+                        pass
+                    finally:
+                        c.close()
+                for _ in range(2):
+                    conn = lst.accept()
+                    threading.Thread(target=_handle, args=(conn,), daemon=True).start()
+                stop_ev.wait(timeout=5.0)
+        th = threading.Thread(target=_srv, daemon=True)
+        th.start()
+        for _ in range(50):
+            if sock_p.exists():
+                break
+            import time as _t; _t.sleep(0.02)
+        c1 = Client(str(sock_p), family="AF_UNIX", authkey=b"real-online-rl-v1")
+        c2 = Client(str(sock_p), family="AF_UNIX", authkey=b"real-online-rl-v1")
+        c1.send({"cmd": "ping"}); r1 = c1.recv()
+        c2.send({"cmd": "get_stats"}); r2 = c2.recv()
+        c1.close(); c2.close(); stop_ev.set(); th.join(timeout=2.0)
+        assert r1["ok"] and r2["ok"]
+
+    # 4) Unwired gripper driver interlock must refuse dry_run=False before moving any UR3 arm!
+    got_lock = False
+    try:
+        UR3RealSenseAdapter(cfg, dry_run=False)
+    except RuntimeError as e:
+        got_lock = "gripper_driver.py" in str(e)
+    assert got_lock, "Expected RuntimeError gripper safety interlock when dry_run=False and gripper unwired!"
+
+    # 5) Flat-cloth (z_surface=0) gripper closure under 14.0mm FK guard & 1.8 rad/s commissioning speed must reach <= 0.005m!
+    cfg_flat = WorkstationConfig.load()
+    cfg_flat.safety.fk_guard_mm = 14.0
+    cfg_flat.safety.max_joint_vel_rad_s = 1.80
+    kin_f = PureUR3AGKinematics()
+    guard_f = ConfigurableUR3FKGuard(cfg_flat)
+    prim_f = RealClothFlingPrimitive(cfg_flat, kin_f, guard_f)
+    plan_f = prim_f.plan_trajectory(
+        np.array([-0.10, 0.35]), np.array([0.08, 0.36]), 0.0, 0.0, belt_speed=0.0,
+        is_long=True, start_state14=cfg_flat.home_cmd14("cloth"), z_surface_L_m=0.0, z_surface_R_m=0.0,
+    )
+    gc = plan_f["traj14"][plan_f["grasp_check_step"]]
+    assert plan_f["ok"] and gc[6] <= 0.005 and gc[13] <= 0.005 and plan_f["min_clearance_mm"] >= 14.0 - 0.1, (
+        f"Flat cloth gripper blocked by FK guard: w=({gc[6]:.4f},{gc[13]:.4f}), clr={plan_f['min_clearance_mm']:.2f}mm"
+    )
+
+    print(
+        f"[PASS T13] Field-Audit Guards: left-zone parcel OK (valid={pr['valid_for_rl']}), "
+        f"OpenCV+dist depth z_max={cand_cv['z_max_m']*100:.2f}cm, cold log archive OK, "
+        f"multi-client AF_UNIX non-blocking OK, unwired-gripper interlock OK, "
+        f"flat-cloth pinch w=({gc[6]*1000:.1f},{gc[13]*1000:.1f})mm @ clr={plan_f['min_clearance_mm']:.2f}mm OK!"
+    )
+
+
 if __name__ == "__main__":
     test_1_zero_isaac_imports()
     test_2_kinematics_and_configurable_fk()
@@ -586,4 +705,5 @@ if __name__ == "__main__":
     test_10_jev_manifest_and_rl_curve_plotter()
     test_11_static_tabletop_rgbd_stacked_cloth_online_rl()
     test_12_static_tabletop_jev_dual_task_cold_to_converged_rl()
-    print("\n=== ALL 12 REAL-ROBOT (TABLETOP JEV DUAL-TASK + CONVEYOR) VERIFICATION TESTS PASSED (0 ERRORS) ===")
+    test_13_audit_regression_guards()
+    print("\n=== ALL 13 REAL-ROBOT (TABLETOP JEV DUAL-TASK + CONVEYOR) VERIFICATION TESTS PASSED (0 ERRORS) ===")

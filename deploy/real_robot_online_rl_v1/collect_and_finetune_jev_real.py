@@ -157,6 +157,7 @@ def main() -> None:
     ap.add_argument("--train", action="store_true", help="Launch 5-minute Visual Jev-2B real-site LoRA fine-tuning")
     ap.add_argument("--out-lora-dir", type=Path, default=KIT_DIR / "real_jev_lora")
     ap.add_argument("--steps", type=int, default=200)
+    ap.add_argument("--batch-size", type=int, default=2, help="Per-step microbatch (2 fits 12 GB GPU; 4 fits 16+ GB)")
     ap.add_argument("--gpu", type=str, default="0")
     args = ap.parse_args()
 
@@ -182,6 +183,7 @@ def main() -> None:
             "--model-dir", str(PROJ_ROOT / "models/pretrained_base/Jev-Vision-2B"),
             "--out-dir", str(args.out_lora_dir),
             "--steps", str(args.steps),
+            "--batch-size", str(args.batch_size),
             "--eval-every", str(max(50, args.steps // 2)),
         ]
         if "cloth" in man:

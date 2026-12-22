@@ -219,6 +219,13 @@ class UnifiedRealRLService:
                 return r
         if cmd == "init_cold_online":
             with self.lock:
+                # Archive previous session's JSONL log so `plot` shows a clean curve for the new cold demo!
+                archived_log = None
+                if self.history_jsonl.is_file() and self.history_jsonl.stat().st_size > 0:
+                    ts_tag = time.strftime("%Y%m%d_%H%M%S")
+                    arch = self.save_dir / f"real_rl_history_{ts_tag}.jsonl"
+                    self.history_jsonl.replace(arch)
+                    archived_log = str(arch)
                 rc = self.cloth_head.init_cold_online(
                     lam_bias=float(req.get("lam_bias", 0.25)),
                     lam_slope=float(req.get("lam_slope", 30.0)),
@@ -226,7 +233,7 @@ class UnifiedRealRLService:
                 rp = self.parcel_head.init_cold_online(lam_prior=float(req.get("lam_prior", 1.0)))
                 self.cloth_head.save_atomic(self.save_dir / "cloth_real_online.pt")
                 self.parcel_head.save_atomic(self.save_dir / "parcel_real_online.pt")
-                return {"ok": True, "cloth": rc, "parcel": rp}
+                return {"ok": True, "cloth": rc, "parcel": rp, "archived_log": archived_log}
         if cmd == "reset_to_sim_prior":
             with self.lock:
                 return {
@@ -240,6 +247,7 @@ class UnifiedRealRLService:
                 mode=req.get("mode"),
                 beta_epi=float(req.get("beta_epi", 0.10)),
                 beta_obs=float(req.get("beta_obs", 0.15)),
+                beta_exp=float(req.get("beta_exp", 0.80)),
             )
         if cmd == "select_parcel_arm":
             return self.select_parcel_arm(
@@ -291,17 +299,20 @@ def main() -> None:
         save_dir=args.save_dir,
     )
     print(f"[REAL_RL_SERVER] Ready on {sock} (device={svc.device})", flush=True)
+    def _serve_client(conn: Any) -> None:
+        try:
+            while True:
+                req = conn.recv()
+                conn.send(svc.handle_request(req))
+        except (EOFError, BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            conn.close()
+
     with Listener(str(sock), family="AF_UNIX", authkey=b"real-online-rl-v1") as listener:
         while True:
             conn = listener.accept()
-            try:
-                while True:
-                    req = conn.recv()
-                    conn.send(svc.handle_request(req))
-            except EOFError:
-                pass
-            finally:
-                conn.close()
+            threading.Thread(target=_serve_client, args=(conn,), daemon=True).start()
 
 
 if __name__ == "__main__":

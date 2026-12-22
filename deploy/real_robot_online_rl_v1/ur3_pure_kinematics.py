@@ -337,6 +337,7 @@ class ConfigurableUR3FKGuard:
         dt_s: float | None = None,
         guard_mm: float | None = None,
         substeps: int = 3,
+        brake_to_stop: bool = False,
     ) -> tuple[np.ndarray, dict[str, Any]]:
         """Enforce gripper bounds, joint velocity/acc limits, and 90 Hz interpolated FK belt clearance."""
         dt = float(dt_s) if dt_s is not None else 1.0 / float(self.cfg.safety.control_hz)
@@ -349,33 +350,56 @@ class ConfigurableUR3FKGuard:
         cmd[6] = float(np.clip(cmd[6], self.cfg.robot.gripper_min_m, self.cfg.robot.gripper_max_m))
         cmd[13] = float(np.clip(cmd[13], self.cfg.robot.gripper_min_m, self.cfg.robot.gripper_max_m))
 
-        # 1) Joint velocity + acceleration clamping on 12 arm joints
+        # 1) Joint velocity + acceleration clamping (optional zero-overshoot braking when stopping at a fixed target)
         arm_idx = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
-        raw_vel = (cmd[arm_idx] - prev[arm_idx]) / max(dt, 1e-4)
-        vel_clipped = np.clip(raw_vel, -max_v, max_v)
+        err = cmd[arm_idx] - prev[arm_idx]
+        raw_vel = err / max(dt, 1e-4)
+        if brake_to_stop:
+            v_cap = np.minimum(max_v, np.sqrt(2.0 * max_a * np.abs(err)))
+            vel_clipped = np.clip(raw_vel, -v_cap, v_cap)
+        else:
+            vel_clipped = np.clip(raw_vel, -max_v, max_v)
         dv = np.clip(vel_clipped - self._prev_vel14[arm_idx], -max_a * dt, max_a * dt)
         safe_vel = np.clip(self._prev_vel14[arm_idx] + dv, -max_v, max_v)
         cmd[arm_idx] = prev[arm_idx] + safe_vel * dt
 
-        # 2) Interpolated 90 Hz FK clearance guard (backtrack along segment if too low)
+        # 2) Per-arm decoupled 90 Hz FK clearance guard (Left arm NEVER freezes Right arm or vice versa!)
         clamped_fk = False
         min_mm = float("inf")
-        for alpha in np.linspace(1.0 / substeps, 1.0, substeps):
-            mid = prev + alpha * (cmd - prev)
-            min_mm = min(min_mm, self.min_clearance_mm(mid))
+        for side, sl in (("Left", slice(0, 7)), ("Right", slice(7, 14))):
+            p_arm = prev[sl]
+            c_arm = cmd[sl]
 
-        if min_mm < floor_mm:
-            clamped_fk = True
-            lo, hi = 0.0, 1.0
-            for _ in range(10):
-                m = 0.5 * (lo + hi)
-                cand = prev + m * (cmd - prev)
-                if self.min_clearance_mm(cand) >= floor_mm:
-                    lo = m
+            def _arm_seg_min_mm(c_end: np.ndarray, _s: str = side, _p: np.ndarray = p_arm) -> float:
+                mm = float("inf")
+                for a in np.linspace(1.0 / substeps, 1.0, substeps):
+                    mid = _p + a * (c_end - _p)
+                    g_gap, l_gap = self.kinematic_gaps(_s, mid[:6], float(mid[6]))
+                    mm = min(mm, min(g_gap, l_gap) * 1000.0)
+                return mm
+
+            arm_mm = _arm_seg_min_mm(c_arm)
+            if arm_mm < floor_mm:
+                clamped_fk = True
+                lo, hi = 0.0, 1.0
+                for _ in range(10):
+                    m = 0.5 * (lo + hi)
+                    cand = p_arm + m * (c_arm - p_arm)
+                    if _arm_seg_min_mm(cand) >= floor_mm:
+                        lo = m
+                    else:
+                        hi = m
+                c_bt = p_arm + lo * (c_arm - p_arm)
+                # Preserve gripper command if safe across all substeps at backtracked arm pose
+                c_try_g = c_bt.copy()
+                c_try_g[6] = c_arm[6]
+                if _arm_seg_min_mm(c_try_g) >= floor_mm:
+                    c_arm = c_try_g
                 else:
-                    hi = m
-            cmd = prev + lo * (cmd - prev)
-            min_mm = self.min_clearance_mm(cmd)
+                    c_arm = c_bt
+                cmd[sl] = c_arm
+                arm_mm = _arm_seg_min_mm(c_arm)
+            min_mm = min(min_mm, arm_mm)
 
         self._prev_vel14[arm_idx] = (cmd[arm_idx] - prev[arm_idx]) / max(dt, 1e-4)
         peak_vel = float(np.max(np.abs(self._prev_vel14[arm_idx])))

@@ -388,7 +388,8 @@ def main() -> None:
     group_weights = [q_weights.get(k[0], 1.0) for k in group_keys]
     print(f"[DATA] Balanced sampling across {len(group_keys)} (qkey, target) groups (q_weights={q_weights}): {[(k, len(groups[k])) for k in group_keys]}", flush=True)
 
-    best_macro = zs_eval["macro_acc"]
+    # Always persist best_lora on first eval even if zero-shot acc was already high
+    best_macro = -1.0
     history = [{"step": 0, **zs_eval}]
     processor.tokenizer.padding_side = "left"
 

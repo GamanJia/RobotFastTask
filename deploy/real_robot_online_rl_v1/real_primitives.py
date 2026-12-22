@@ -40,8 +40,8 @@ def _smoothstep(u: float) -> float:
 # Longer hang_dwell_ticks (~sqrt(2)x gravity fall time) + radial wrist tilt + belt-matched ironing drag.
 REAL_1G_FLING_PRESETS: dict[str, dict[str, float | int]] = {
     "real_1g_long": dict(
-        z_pick=0.024,
-        z_hover=0.095,
+        z_pick=0.038,
+        z_hover=0.110,
         z_apex=0.335,
         y_apex=0.490,
         y_end=0.250,
@@ -50,7 +50,7 @@ REAL_1G_FLING_PRESETS: dict[str, dict[str, float | int]] = {
         tilt_apex=60.0,
         tilt_end=24.0,
         approach_ticks=14,
-        descend_ticks=8,
+        descend_ticks=10,
         lift_ticks=15,
         hang_dwell_ticks=5,   # Real 1g hang stabilization before belt-matched ironing drag
         drag_ticks=23,
@@ -62,8 +62,8 @@ REAL_1G_FLING_PRESETS: dict[str, dict[str, float | int]] = {
         sep_max=0.33,
     ),
     "real_1g_short": dict(
-        z_pick=0.024,
-        z_hover=0.090,
+        z_pick=0.038,
+        z_hover=0.104,
         z_apex=0.295,
         y_apex=0.492,
         y_end=0.262,
@@ -72,7 +72,7 @@ REAL_1G_FLING_PRESETS: dict[str, dict[str, float | int]] = {
         tilt_apex=50.0,
         tilt_end=24.0,
         approach_ticks=13,
-        descend_ticks=8,
+        descend_ticks=10,
         lift_ticks=13,
         hang_dwell_ticks=4,
         drag_ticks=21,
@@ -145,11 +145,14 @@ class RealClothFlingPrimitive:
         pm = REAL_1G_FLING_PRESETS[preset_name]
         dt = 1.0 / float(self.cfg.safety.control_hz)
         close_ticks = max(2, int(round(float(self.cfg.physics.cloth_close_dwell_s) / dt)))
+        vel_scale = max(1.0, 2.30 / max(float(self.cfg.safety.max_joint_vel_rad_s), 0.8))
+        approach_ticks = int(math.ceil(int(pm["approach_ticks"]) * vel_scale))
+        descend_ticks = int(math.ceil(int(pm["descend_ticks"]) * vel_scale))
         belt_z = float(self.cfg.belt.top_z_m)
 
         # Wall-clock feedforward: predict exact garment world-X at grasp closure instant!
         t_to_grasp = max(0.0, float(t_start_s) - float(t_capture_s)) + (
-            int(pm["approach_ticks"]) + int(pm["descend_ticks"])
+            approach_ticks + descend_ticks
         ) * dt
         dx_ff = float(belt_speed) * t_to_grasp
 
@@ -187,36 +190,39 @@ class RealClothFlingPrimitive:
 
         # 1) Smooth approach from start TCP to hover above moving grasp target
         pL_hov = np.array([
-            pL_g[0] - int(pm["descend_ticks"]) * dt * float(belt_speed),
+            pL_g[0] - descend_ticks * dt * float(belt_speed),
             pL_g[1],
             belt_z + max(float(pm["z_hover"]), z_pick_L + 0.075),
         ])
         pR_hov = np.array([
-            pR_g[0] - int(pm["descend_ticks"]) * dt * float(belt_speed),
+            pR_g[0] - descend_ticks * dt * float(belt_speed),
             pR_g[1],
             belt_z + max(float(pm["z_hover"]), z_pick_R + 0.075),
         ])
-        for k in range(int(pm["approach_ticks"])):
-            u = _smoothstep((k + 1) / int(pm["approach_ticks"]))
+        for k in range(approach_ticks):
+            u = _smoothstep((k + 1) / approach_ticks)
             aL = pL_home + u * (pL_hov - pL_home)
             aR = pR_home + u * (pR_hov - pR_home)
             t_cur = 18.0 + u * (tilt_g - 18.0)
             raw_waypoints.append((self._make_pose("Left", aL, t_cur), self._make_pose("Right", aR, t_cur), open_w, open_w, "approach"))
 
         # 2) Descend while tracking belt velocity
-        for k in range(int(pm["descend_ticks"])):
-            u = _smoothstep((k + 1) / int(pm["descend_ticks"]))
-            rem = (int(pm["descend_ticks"]) - 1 - k) * dt * float(belt_speed)
+        for k in range(descend_ticks):
+            u = _smoothstep((k + 1) / descend_ticks)
+            rem = (descend_ticks - 1 - k) * dt * float(belt_speed)
             aL = np.array([pL_g[0] - rem, pL_g[1], pL_hov[2] + u * (pL_g[2] - pL_hov[2])])
             aR = np.array([pR_g[0] - rem, pR_g[1], pR_hov[2] + u * (pR_g[2] - pR_hov[2])])
             raw_waypoints.append((self._make_pose("Left", aL, tilt_g), self._make_pose("Right", aR, tilt_g), open_w, open_w, "descend"))
 
-        # 3) Real gripper close dwell while tracking moving belt!
+        # 3) Real gripper close dwell while tracking moving belt (smooth ramp + 2-tick full pinch dwell)!
+        ramp_ticks = max(1, close_ticks - 2)
         for k in range(close_ticks):
             adv = (k + 1) * dt * float(belt_speed)
             aL = pL_g + np.array([adv, 0.0, 0.0])
             aR = pR_g + np.array([adv, 0.0, 0.0])
-            raw_waypoints.append((self._make_pose("Left", aL, tilt_g), self._make_pose("Right", aR, tilt_g), close_w, close_w, "grasp_close"))
+            u_c = min(1.0, (k + 1) / float(ramp_ticks))
+            w_c = open_w + u_c * (close_w - open_w)
+            raw_waypoints.append((self._make_pose("Left", aL, tilt_g), self._make_pose("Right", aR, tilt_g), w_c, w_c, "grasp_close"))
 
         pL_lift0 = pL_g + np.array([close_ticks * dt * float(belt_speed), 0.0, 0.0])
         pR_lift0 = pR_g + np.array([close_ticks * dt * float(belt_speed), 0.0, 0.0])
@@ -288,9 +294,11 @@ class RealClothFlingPrimitive:
         ik_fails = 0
         min_clr_mm = float("inf")
         peak_vel = 0.0
-        grasp_check_step = int(pm["approach_ticks"]) + int(pm["descend_ticks"]) + close_ticks - 1
+        grasp_check_step = -1
+        arm_idx = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
 
-        for TL, TR, wL, wR, ph in raw_waypoints:
+        static_table = abs(float(belt_speed)) < 0.015
+        for idx_wp, (TL, TR, wL, wR, ph) in enumerate(raw_waypoints):
             qL_sol = self._solve_arm_pose("Left", TL, qL, wL)
             qR_sol = self._solve_arm_pose("Right", TR, qR, wR)
             if qL_sol is None or qR_sol is None:
@@ -298,13 +306,34 @@ class RealClothFlingPrimitive:
                 qL_sol = qL if qL_sol is None else qL_sol
                 qR_sol = qR if qR_sol is None else qR_sol
             cand14 = np.array([*qL_sol, wL, *qR_sol, wR], dtype=np.float64)
-            safe14, info = self.guard.filter_command14(cand14, prev14, dt_s=dt)
+            safe14, info = self.guard.filter_command14(
+                cand14, prev14, dt_s=dt, brake_to_stop=(ph == "descend")
+            )
             traj14.append(safe14)
             phases.append(ph)
             qL, qR = safe14[:6].copy(), safe14[7:13].copy()
             prev14 = safe14
             min_clr_mm = min(min_clr_mm, info["min_clearance_mm"])
             peak_vel = max(peak_vel, info["peak_joint_vel_rad_s"])
+
+            # On static tabletop, wait for velocity/acc-clamped arms to settle at z_pick BEFORE closing grippers!
+            is_end_of_descend = static_table and (ph == "descend") and (
+                idx_wp + 1 < len(raw_waypoints) and raw_waypoints[idx_wp + 1][4] == "grasp_close"
+            )
+            if is_end_of_descend:
+                for _ in range(24):
+                    dq_err = float(np.max(np.abs(cand14[arm_idx] - prev14[arm_idx])))
+                    if dq_err < 0.02 and info["peak_joint_vel_rad_s"] < 0.25:
+                        break
+                    safe14, info = self.guard.filter_command14(cand14, prev14, dt_s=dt, brake_to_stop=True)
+                    traj14.append(safe14)
+                    phases.append("descend_settle")
+                    qL, qR = safe14[:6].copy(), safe14[7:13].copy()
+                    prev14 = safe14
+                    min_clr_mm = min(min_clr_mm, info["min_clearance_mm"])
+                    peak_vel = max(peak_vel, info["peak_joint_vel_rad_s"])
+            if ph == "grasp_close":
+                grasp_check_step = len(traj14) - 1
 
         return {
             "ok": ik_fails == 0,

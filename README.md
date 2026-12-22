@@ -11,7 +11,7 @@
 - **零仿真依赖与低显存运行**：剥离全部 `isaacsim`/`omni`/`pxr` 模块与 40 GB 大模型，导出纯数值 UR3+AG-105-145 运动学与 90 Hz 全身 3D-FK 防撞缓存，单张 8 GB 以上显存显卡即可同时运行视觉路由与双任务在线 RL，全栈运行显存低于 **6 GB**。
 - **不限桌面颜色的 RGB-D 感知**：采用 30 帧空桌面 CIE-Lab 背景建模替代绿带硬编码；静态桌面零带速下接入 RealSense D435i 彩色对齐深度反投影，精准测量堆叠衣物顶部高度并自动抬升夹爪抓高。
 - **双模式真机在线 RL 与安全护栏**：支持 `cold_online` 零先验冷启动演示与 `real_adapt` 先验衰减快速迁移两种无作弊实机模式；单次方差加权更新耗时低于 `0.1 ms`，支持按 `u` 一键无损回滚、人手撤离视觉门控、30 Hz 关节速度/加速度限幅与硬件急停实时轮询。
-- **12 项独立自动回归全通过**：仓库自带完整的 CPU 可运行端到端校验套件 `T1` 至 `T12`，全新克隆后无需接通真机即可一键验真。
+- **13 项独立自动回归全通过**：仓库自带完整的 CPU 可运行端到端校验套件 `T1` 至 `T13`，全新克隆后无需接通真机即可一键验真。
 
 ---
 
@@ -54,7 +54,8 @@ RobotFastTask/
 │   ├── real_perception.py                     # CIE-Lab 背景减除、RGB-D 堆叠高度与运动视差感知
 │   ├── real_primitives.py                     # 真机 1g 衣物甩铺与软/硬快递纯物理翻正原语
 │   ├── real_reward_evaluator.py               # 纯视觉覆盖率、夹爪编码器与边缘截断奖励评估
-│   ├── real_robot_adapter.py                  # UR3 RTDE + D435i + 夹爪 HAL 适配与影子回放
+│   ├── real_robot_adapter.py                  # UR3 RTDE + D435i 硬件适配、双钥匙安全互锁与影子回放
+│   ├── gripper_driver.py                      # 单文件 AG-105-145 夹爪硬件接入模板与未接线安全拦截
 │   ├── ur3_pure_kinematics.py                 # 脱离 OpenUSD 的数值正逆解与 90 Hz 3D-FK 防撞护栏
 │   ├── calibrate_station.py                   # 零位净空自检、带畸变手眼标定、空桌背景与平铺标定
 │   ├── collect_and_finetune_jev_real.py       # 200 帧实景采图与 5 分钟 Visual Jev LoRA 刷新
@@ -62,7 +63,7 @@ RobotFastTask/
 │   ├── launch_real_stack.sh                   # 一键拉起 Visual Jev-2B 与在线 RL 双服务
 │   ├── run_real_demo.sh                       # 真机所有模式统一命令行入口
 │   ├── verify_weights_manifest.py             # 全量权重 SHA-256 完整性校验
-│   ├── verify_real_kit_e2e.py                 # T1-T12 端到端独立回归测试套件
+│   ├── verify_real_kit_e2e.py                 # T1-T13 端到端独立回归测试套件
 │   ├── default_workstation_calib.json         # 标准静态桌面参数模板
 │   └── assets/                                # 纯数值运动学与防撞网格缓存
 ├── src/                                       # 部署包所需的 7 个核心推理与微调模块
@@ -95,23 +96,23 @@ pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 ```
 
-### 第 2 步：下载两份公开基座模型并跑通 12 项自检
+### 第 2 步：下载两份公开基座模型并跑通 13 项自检
 
 ```bash
 # 国内网络建议加 --hf-mirror 走镜像加速；若仅跑衣物模式可加 --cloth-only 仅下载 85 MB
 python3 scripts/download_pretrained_bases.py --hf-mirror
 
-# 开箱校验全部权重 SHA-256 与 12 项脱离仿真端到端测试
+# 开箱校验全部权重 SHA-256 与 13 项脱离仿真端到端测试
 cd deploy/real_robot_online_rl_v1
 python3 verify_weights_manifest.py
 CUDA_VISIBLE_DEVICES="" python3 verify_real_kit_e2e.py
 ```
 
-终端输出 `ALL WEIGHTS & ASSETS VERIFIED` 与 `ALL 12 REAL-ROBOT ... PASSED (0 ERRORS)` 即表明软件栈与模型权重 100% 就绪。
+终端输出 `ALL WEIGHTS & ASSETS VERIFIED` 与 `ALL 13 REAL-ROBOT ... PASSED (0 ERRORS)` 即表明软件栈与模型权重 100% 就绪。
 
-### 第 3 步：完成物理工位标定与 5 分钟现场路由刷新
+### 第 3 步：完成物理工位标定、夹爪接线与 5 分钟现场路由刷新
 
-按 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md) 第三章填写 `workstation_calib.json`、在桌面上贴出 `12 cm × 16 cm` 放物框，运行 `calibrate_station.py` 完成零位净空自检、手眼外参与空桌面背景建模，并建议用现场相机拍约 200 帧实景图运行 `collect_and_finetune_jev_real.py --train` 刷新真实桌面灯光下的 `Visual Jev-2B` LoRA，最后绑定 `real_robot_adapter.py` 的夹爪回调并跑 `tabletop-shadow` 零动作影子核验。
+按 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md) 第三章填写 `workstation_calib.json`、在桌面上贴出 `12 cm × 16 cm` 放物框，运行 `calibrate_station.py` 完成零位净空自检、手眼外参与空桌面背景建模，并建议用现场相机拍约 200 帧实景图运行 `collect_and_finetune_jev_real.py --train` 刷新真实桌面灯光下的 `Visual Jev-2B` LoRA，最后在单文件 `gripper_driver.py` 填入实验室 AG-105-145 夹爪读写接口并跑 `tabletop-shadow` 零动作影子核验。
 
 ### 第 4 步：启动静态桌面 Visual Jev 双任务在线 RL 与演示
 

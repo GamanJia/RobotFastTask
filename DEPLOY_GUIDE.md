@@ -67,7 +67,7 @@ python3 scripts/download_pretrained_bases.py --cloth-only --hf-mirror
 
 如果实验室真机工控机处于完全离线内网，也可先在有网机器执行上述脚本，再将 `models/pretrained_base/` 目录整体通过 U 盘或 `rsync` 拷贝到工控机相同路径下。
 
-### 3. 全量权重清单与 12 项开箱自检
+### 3. 全量权重清单与 13 项开箱自检
 
 | 资产与权重 | 相对路径 | 体积 | 来源 | SHA-256 前 12 位 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -81,7 +81,7 @@ python3 scripts/download_pretrained_bases.py --cloth-only --hf-mirror
 | 冻结外观编码器基座 | `models/pretrained_base/dinov2-small/` | 85 MB | 脚本下载 | `ae1e99fcefd5` |
 | 视觉路由 2B 基座 | `models/pretrained_base/Jev-Vision-2B/` | 4.2 GB | 脚本下载 | 目录完整性校验 |
 
-执行开箱校验，确认零文件缺失且 `T1` 至 `T12` 全部零报错通过：
+执行开箱校验，确认零文件缺失且 `T1` 至 `T13` 全部零报错通过：
 
 ```bash
 cd deploy/real_robot_online_rl_v1
@@ -89,12 +89,13 @@ python3 verify_weights_manifest.py
 CUDA_VISIBLE_DEVICES="" python3 verify_real_kit_e2e.py
 ```
 
-12 项自动测试依次覆盖：
+13 项自动测试依次覆盖：
 - `T1–T2`：零仿真模块导入、脱离 OpenUSD 正逆解与动态桌面抬高净空验真；
 - `T3–T4`：黑桌绿衣 CIE-Lab 背景减除抗阴影、带径向畸变 `solvePnP` 手眼外参标定；
 - `T5–T6`：真机 `1g` 长短袖甩铺与软/硬快递纯物理翻转零逆解失败、单步方差加权更新与原子落盘；
 - `T7–T9`：影子混合流闭环、先验衰减无偏性与一键回滚、边界截断拦截与 30 Hz 防抖触发；
-- `T10–T12`：现场 Visual Jev 4 路训练清单生成、静态桌面 RGB-D 堆叠衣物人手安全门控与抓高计算、静态桌面 `Visual Jev` 双任务 `cold_online` 全链路收敛与双子图绘制。
+- `T10–T12`：现场 Visual Jev 4 路训练清单生成、静态桌面 RGB-D 堆叠衣物人手安全门控与抓高计算、静态桌面 `Visual Jev` 双任务 `cold_online` 全链路收敛与双子图绘制；
+- `T13`：静态桌面最左缘包裹无误裁校验、OpenCV 畸变外参深度高度反投影、多终端并发 AF_UNIX 回滚不阻塞、冷启日志自动归档与未接夹爪安全拦截校验。
 
 ---
 
@@ -117,15 +118,15 @@ cp default_workstation_calib.json workstation_calib.json
 | :--- | :--- |
 | `belt.speed_m_s` | 静态桌面务必保持 **`0.0`** |
 | `belt.top_z_m` | 实测桌面相对世界坐标原点的精确高度，单位米，精度需到毫米级 |
-| `belt.center_y_m` / `half_width_m` | 工作放物区的中心 Y 坐标与半宽，单位米 |
+| `belt.center_y_m` / `belt.width_y_m` | 工作放物区的中心 Y 坐标与 Y 方向总宽度，单位米 |
 | `belt.seg_mode` | 静态桌面务必保持 **`"bg_model"`**，彻底摆脱绿带限制 |
-| `robot.base_left_xyz` / `base_left_yaw_deg` | 左臂 UR3 基座中心在统一世界坐标系下的位置与偏航角 |
-| `robot.base_right_xyz` / `base_right_yaw_deg` | 右臂 UR3 基座中心在统一世界坐标系下的位置与偏航角 |
+| `robot.base_left_xyz` / `robot.base_left_rpy_deg` | 左臂 UR3 基座中心在统一世界坐标系下的位置与 `[roll, pitch, yaw]` 姿态角，单位米与度 |
+| `robot.base_right_xyz` / `robot.base_right_rpy_deg` | 右臂 UR3 基座中心在统一世界坐标系下的位置与 `[roll, pitch, yaw]` 姿态角，单位米与度 |
 | `camera.fx, fy, cx, cy, dist_coeffs` | 通过 `pyrealsense2` 读出的 D435i `640×480` 彩色流真实出厂内参与 5 项畸变系数 |
-| `safety.dry_run` | 标定与影子核验阶段保持 **`true`**，实机通电首跑前再改为 `false` |
+| `safety.dry_run` | **双钥匙硬件互锁开关**：标定与带实景相机空跑期间保持 **`true`**，此时实时相机、Visual Jev 与在线 RL 均可全链路联调但机械臂电机完全锁定；确认无误准备通电动作前再改为 `false` |
 | `safety.max_joint_vel_rad_s` | 首次上实机先设为保守值 **`1.80`**，确认轨迹与防撞无误后再调至 `2.30` |
 | `safety.fk_guard_mm` | 全身连杆与桌面最小净空红线，默认 **`14.0 mm`**，任何规划或下发步越界立刻拦截 |
-| `physics.cloth_grasp_width_min_m` / `max_m` | 真机夹紧单件布料时夹爪编码器读数上下限，默认 `[0.0004, 0.0100] m`，按真实夹爪校准 |
+| `physics.cloth_grasp_min_width_m` / `cloth_grasp_max_width_m` | 真机夹紧单件布料时夹爪编码器读数上下限，默认 `[0.0004, 0.0100] m`，按真实夹爪校准 |
 
 随后运行零位净空自检，确认双臂回零后全身任意点距离真实桌面均大于 `14.0 mm`：
 
@@ -177,19 +178,23 @@ python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --build-manife
 
 > 若现场只演示长袖衣物与软包快递袋，仅采集用到的类别亦可正常运行。微调产物自动保存至 `real_jev_lora/best_lora`，其中已包含新的 `jev_calibration.json`。
 
-### 第 4 步：绑定夹爪硬件回调并跑零动作影子核验
+### 第 4 步：接入单文件夹爪驱动并跑零动作影子核验
 
-1. **接入夹爪驱动回调**：打开 `deploy/real_robot_online_rl_v1/real_robot_adapter.py`，在 `UR3RealSenseAdapter` 初始化时接入实验室实际的 AG-105-145 驱动函数：
-   - `read_grippers_fn() -> tuple[float, float]`：返回当前 `(左爪张开宽度_米, 右爪张开宽度_米)`；
-   - `write_grippers_fn(width_left_m: float, width_right_m: float) -> None`：向左右夹爪下发目标张开宽度，单位米。
-   机械臂本体已内置 `rtde_control.servoJ` 30 Hz 节拍下发与 `isEmergencyStopped()`/`isProtectiveStopped()` 实体急停轮询，无需二次编写。
+1. **接入夹爪驱动**：只需修改唯一的单文件 `deploy/real_robot_online_rl_v1/gripper_driver.py`，在 `AG105GripperDriver` 中填入实验室实际的 AG-105-145 通信代码，并将文件顶部的 `GRIPPER_DRIVER_IMPLEMENTED` 改为 `True`：
+   - `connect()`：建立左右夹爪 Modbus/RS485/URScript/ROS2 连接；
+   - `read_widths_m() -> tuple[float, float]`：返回实时 `(左爪张开宽度_米, 右爪张开宽度_米)`，范围 `[0.0, 0.145] m`；
+   - `write_widths_m(width_left_m: float, width_right_m: float) -> None`：下发左右夹爪目标张开宽度，单位米；
+   - `close()`：程序退出或 `Ctrl+C` 时安全释放串口/句柄。
+   **未接线安全拦截**：只要 `GRIPPER_DRIVER_IMPLEMENTED` 仍为 `False`，将 `safety.dry_run` 改为 `false` 启动时系统会主动报错拒绝机械臂上电动作，彻底杜绝空爪甩臂事故。机械臂本体已内置 `rtde_control.servoJ` 30 Hz 节拍下发、实体急停轮询与退出自动 `servoStop()`。
 
-2. **零通电影子核验**：实机上电前，先用现场顶部相机对桌面堆叠衣物和快递袋各拍一张照片 `site_cloth.jpg` 与 `site_parcel.jpg`，运行零动作推演，打开 `debug_snaps/tabletop_*_pre.jpg` 逐一核对绿框是否对准桌面、左右选点是否在布料主体上、`depth=ON` 抓高是否合理、净空是否达标：
+2. **零通电影子核验与带实景相机空跑**：先用现场顶部相机对桌面堆叠衣物和快递袋各拍一张照片 `site_cloth.jpg` 与 `site_parcel.jpg` 跑影子推演，检查 `debug_snaps/tabletop_*_pre.jpg` 中的绿框、选点、`depth=ON` 抓高与净空：
 
 ```bash
 ./run_real_demo.sh tabletop-shadow site_cloth.jpg cloth_long
 ./run_real_demo.sh tabletop-shadow site_parcel.jpg soft_down
 ```
+
+影子图确认无误后，先保持 `workstation_calib.json` 中 **`safety.dry_run = true`**，启动双服务与 `./run_real_demo.sh tabletop-mixed-adapt cold_online`，即可在不触发任何机械臂运动的前提下，用真实 D435i 实拍桌面衣物与快递袋完整联调 `Visual Jev-2B` 识别、深度抓高与放物区引导，全部通过后再将 `safety.dry_run` 改为 `false` 正式通电。
 
 ---
 
@@ -299,6 +304,6 @@ LEFT_IP=192.168.1.101 RIGHT_IP=192.168.1.102 ./run_real_demo.sh tabletop-mixed-d
 | `Visual Jev` 把快递袋误认成衣物，或二维码正反判别不稳 | 真实桌面颜色、反光或灯光与仿真绿带存在明显域差 | 执行第三章第 3 步，用现场相机拍约 200 帧实景图跑 5 分钟 `collect_and_finetune_jev_real.py --train`，启动时传入 `JEV_LORA_DIR=./real_jev_lora/best_lora` |
 | 终端提示 `Nudge soft/hard parcel ~X cm left/right` | 快递袋摆放中心落在了 `[-0.16, -0.04] m` 放物框外 | 按提示方向轻推快递袋回到美纹纸框内，再按回车 |
 | 终端提示 `motion_detected_hands_not_clear` | 人手刚撤离或物体仍在微动，触发安全门控 | 彻底撤离双手并等待半秒静止后再按回车 |
-| 衣物实际夹住但终端始终判定夹空 `reward=0.10` | 真实布料压缩厚度超出了默认夹爪有效宽度窗 `[0.0004, 0.0100] m` | 手动夹持现场衣物读取编码器真实宽度，更新 `workstation_calib.json` 中 `cloth_grasp_width_min_m` 与 `max_m` |
+| 衣物实际夹住但终端始终判定夹空 `reward=0.10` | 真实布料压缩厚度超出了默认夹爪有效宽度窗 `[0.0004, 0.0100] m` | 手动夹持现场衣物读取编码器真实宽度，更新 `workstation_calib.json` 中 `cloth_grasp_min_width_m` 与 `cloth_grasp_max_width_m` |
 | 堆叠衣物抓点偏低蹭到桌面或偏高抓空 | D435i 未开启彩色对齐深度或桌面高度 `belt.top_z_m` 测偏 | 检查 `debug_snaps/tabletop_*_pre.jpg` 顶部是否显示 `depth=ON`，并重新核实 `top_z_m` 与手眼外参重投影误差 |
 | 某次实机意外怕影响展示曲线 | 异常试次已经写入残差头与历史日志 | 终端直接输入 `u` 回车无损回滚该次更新；若需重头开始向下一批观众演示，输入 `cold` 即可一键重置 |
