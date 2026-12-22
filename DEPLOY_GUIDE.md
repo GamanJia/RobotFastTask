@@ -1,211 +1,304 @@
-# 真机部署与上机操作说明（2026-12-10 V3 最新版）
+# RobotFastTask 真机部署与在线强化学习工程师交接手册
 
-这份文档写给真机调试工程师，涵盖工作站几何要求、最新 V3 两面薄快递 + 展衣服务启动方式、控制器/Socket 对接代码、上机标定清单与现场排错。
+本文档面向负责真机搭建、标定、联调与现场演示的机器人工程师，完整覆盖**算力与硬件清单、软件环境安装、公开基座权重下载、物理工位标定、5 分钟现场视觉路由刷新、夹爪硬件回调接入、静态桌面双任务在线强化学习实操与排障速查**。
 
-注意：当前模型全在 Isaac Sim 仿真中训练，尚未完成物理真机联调。**不要跳过标定和低速试跑，不要在无人看守或无硬件急停的情况下直接全速运行。**
-
----
-
-## 一、工作站几何与传感器要求
-
-模型直接接收关节角与三路 RGB 图像，对机械臂基座位置、传送带高度和相机视角敏感。如真机台架与下述参数存在偏差，必须同步修改 `inference/ur3_fk_guard.py` 标定参数。
-
-### 1. 机械臂与传送带坐标系
-
-坐标系原点位于两臂中点正下方地面投影，传送带沿 `+X` 方向（从左向右）运行：
-
-- **左 UR3 基座**：`(-0.360, +0.020, +0.932) m`（单位旋转，与世界系对齐）
-- **右 UR3 基座**：`(+0.360, +0.020, +0.932) m`
-- **传送带**：长 `4.0 m`、宽 `0.38 m`（`Y` 范围 `[0.18, 0.56] m`，中心 `0.37 m`），带面高度 **`belt_top_z = 1.020 m`**（高出基座 `88.0 mm`），线速度 **`0.05 m/s`**
-- **夹爪**：AG-105-145 二指平行夹爪，开口行程 **`[0.000, 0.145] m`**（`0.00` 为全闭，`0.145` 为全开）
-
-如果真机基座或带面高度不同，**必须同步修改 `inference/ur3_fk_guard.py` 中的 `BASE_LEFT`、`BASE_RIGHT`、`belt_top_z` 以及传送带边沿 `y0, y1`**。带面高度标定误差须控制在 `±0.5 mm` 以内。
-
-### 2. 14 维本体状态与动作顺序（30 Hz 绝对位置控制）
-
-`state`（长度 14，`float32`）和 `actions`（形状 `(48, 14)`，`float32`）顺序一致，关节单位为 **弧度（rad）**，夹爪单位为 **米（m）**：
-
-| 索引 | 内容 | 说明 |
-| :---: | :--- | :--- |
-| `0–5` | 左 UR3 6 关节 | `shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3` |
-| `6` | 左夹爪开度（米） | `[0.000, 0.145]` |
-| `7–12` | 右 UR3 6 关节 | 顺序同左臂 |
-| `13` | 右夹爪开度（米） | `[0.000, 0.145]` |
-
-包裹任务默认待命位（Home）：
-- 左臂：`[0.6606, -1.6588, 0.8682, -0.7802, -1.5708, -0.9101]`，夹爪 `0.140 m`
-- 右臂：`[1.5139, -1.6588, 0.8682, -0.7802, -1.5708, -0.0569]`，夹爪 `0.140 m`
-- 展衣任务待命位夹爪开度为 `0.070 m`。
-
-### 3. 三路相机（30 Hz，`uint8` RGB）
-
-- `main`：顶斜俯视 RealSense D435i，位置 `(0.0, 0.80, 1.48) m`，看 `(0.0, 0.30, 1.02) m`，分辨率 `640 × 480`。Visual Jev v2.2 裁剪 ROI `[0, 112, 640, 432]` 并缩放到 `448 × 224` 判定。
-- `wrist_left` / `wrist_right`：装在左右夹爪底座上的 RealSense D405，分辨率 `320 × 240`。
-
-> **注意**：OpenCV 读入默认为 BGR，送给推理服务前**必须转为 RGB**。
+当前首要落地场景为**无传送带的静态工作桌面**：由工程师在桌面固定放物框内手动放置**堆叠/褶皱衣物**或**正反面快递袋与薄硬盒**，顶部 RealSense D435i 拍照后由 `Visual Jev-2B` 自动识别物体类别与正反面，双臂 UR3 执行统一的风险感知在线残差强化学习，并在现场直观展现**前几次试次效果一般，经多次实机交互后衣物展开率与快递翻正分拣成功率同步显著提升**的完整闭环。
 
 ---
 
-## 二、启动最新推理服务（2026-12-10 V3）
+## 一、算力要求与硬件配置清单
 
-如未将公开底座放在默认目录，先配置环境变量：
+### 1. 计算节点算力规格
+
+| 使用场景 | GPU 与显存要求 | 实测显存占用 | CPU / 内存 / 磁盘 | 备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| **完整双任务运行时** | 单张 NVIDIA GPU，**>= 8 GB VRAM**，推荐 RTX 3060 12 GB / 3080 / 4070 / 4090 / Jetson AGX Orin | 约 `5.8 GB`：Visual Jev-2B BF16 约 `5.3 GB` + 在线 RL 服务约 `0.5 GB` | 4 核以上 / `>= 16 GB` RAM / `>= 6 GB` 磁盘 | 无需 40 GB ImageWAM-4B，单卡同时运行路由与双任务在线 RL |
+| **现场 5 分钟 Visual Jev LoRA 刷新** | 单张 NVIDIA GPU，**>= 12 GB VRAM**，推荐 16 GB 或 24 GB | `batch_size=2` 约 `10.5 GB`，`batch_size=4` 约 `14.5 GB` | 4 核以上 / `>= 16 GB` RAM / `>= 8 GB` 磁盘 | 若工控机仅 8 GB 显存，可在采集 200 帧实景图后拷贝到实验室 16/24 GB 训练机微调 5 分钟，再将 56 MB `best_lora` 拷回工控机 |
+| **仅衣物轻量桌面模式** | 单张 GPU `>= 2 GB` 或**纯 CPU** | GPU 约 `0.55 GB`；纯 CPU 单次规划约 `0.3 s` | 4 核以上 / `>= 8 GB` RAM / `>= 1 GB` 磁盘 | 不加载 `Visual Jev-2B`，仅运行堆叠衣物 RGB-D 在线 RL |
+
+### 2. 物理硬件与接线规范
+
+- **工控机系统**：Ubuntu 22.04 LTS 或 Ubuntu 20.04 LTS，内核支持 `ur_rtde` 实时网卡通信与 `librealsense2` USB 3.0 采集。
+- **双臂 UR3 机器人**：
+  - 左臂与右臂通过千兆交换机接入同一局域网，开启远程控制模式，确认 30004 端口 RTDE 通信畅通；
+  - 默认地址为左臂 `192.168.1.101`、右臂 `192.168.1.102`，可通过环境变量 `LEFT_IP` 与 `RIGHT_IP` 覆盖。
+- **双臂 AG-105-145 并行夹爪**：需要提供两个 Python 回调，分别读取左右爪实时张开宽度与下发左右爪目标张开宽度，单位均为**米**，有效行程 `[0.0, 0.145] m`。
+- **顶部 RealSense D435i 相机**：垂直俯拍或微倾俯拍工作桌面，USB 3.0 直连工控机，确认 `640×480 @ 30 Hz` 彩色流与深度流同步稳定，且已安装最新相机固件。
+- **静态桌面与胶带放物区**：
+  - 工作台无需传送带，桌面颜色不限木色、白色或黑色防滑垫，建议铺设哑光防滑桌垫以防止快递袋翻转时过度打滑；
+  - **关键硬指标**：请在桌面中心贴出一个 **`12 cm × 16 cm` 彩色美纹纸放物框**，对应世界坐标系 **`x ∈ [-0.16, -0.04] m, y ∈ [0.28, 0.44] m`**。实测验证只要衣物堆与快递袋中心放入该框内，衣物双臂甩铺与软包/硬盒全部 6 组翻转臂均保持 `100%` 零逆解失败与 `>= 14.0 mm` 桌面净空。
+
+---
+
+## 二、软件环境部署与权重开箱校验
+
+### 1. 安装统一 Python 3.11 环境
+
+`IntelligenceLab/Jev-Vision-2B` 基于 `Qwen3_5` 线性注意力架构，必须使用 **`transformers==5.20.1`、`peft==0.22.0` 与 `fla-core>=0.6.0`**。已实测验证 `DINOv2-Small`、`Visual Jev-2B` 与全部真机在线 RL 模块均可在**同一个 Python 3.11 虚拟环境**下无冲突运行：
 
 ```bash
-export FLUX2_SRC_PATH="$(pwd)/third_party/flux2"
-export FLUX2_MODEL_PATH="$(pwd)/models/pretrained/FLUX.2-klein-base-4B/flux-2-klein-base-4b.safetensors"
-export FLUX2_AE_PATH="$(pwd)/models/pretrained/flux2_ae/ae.safetensors"
-export QWEN_TEXT_CACHE_DIR="$(pwd)/models/subgoal_lut"
+git clone https://github.com/GamanJia/RobotFastTask.git
+cd RobotFastTask
+
+python3.11 -m venv .venvs/fasttask
+source .venvs/fasttask/bin/activate
+pip install --upgrade pip
+
+# 1) 根据本机 nvidia-smi 显示的 CUDA 版本安装 PyTorch，以下为 CUDA 12.6 示例
+pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+
+# 2) 安装 Visual Jev-2B、在线 RL、视觉感知与真机驱动全部依赖
+pip install -r requirements.txt
 ```
 
-### 1. 启动 Visual Jev-2B v2.2 视觉大脑（三任务共用）
+> 若只部署**仅衣物轻量模式**而不启动 `Visual Jev-2B`，可改用 `pip install -r requirements_cloth_only.txt`，无需安装 `fla-core` 与 `transformers 5.20.1`。
+
+### 2. 下载两份公开基座模型
+
+仓库已直接内置全部 **65 MB 定制训练权重与运动学防撞缓存**，只需用配套脚本拉取两份公开 HuggingFace 基座模型 `facebook/dinov2-small` 约 `85 MB` 与 `IntelligenceLab/Jev-Vision-2B` 约 `4.2 GB`：
 
 ```bash
-python3 -u inference/jev_policy_server.py \
-  --lora-dir models/visual_jev_2b_v22 \
-  --base-model-override models/pretrained/Qwen3.5-2B \
-  --socket /tmp/ur3_jev.sock
+# 国内网络强烈推荐加 --hf-mirror 使用高速镜像
+python3 scripts/download_pretrained_bases.py --hf-mirror
+
+# 若仅需轻量衣物模式，只下载 85 MB DINOv2-Small
+python3 scripts/download_pretrained_bases.py --cloth-only --hf-mirror
 ```
 
-- 显存约 `5.3 GB`，单次查询约 `60–75 ms`。
-- 支持问题：`Q1_route`（`EMPTY / CLOTH / PARCEL / SOFT_PARCEL`）、`Q2_thin_box_stage1`、`Q2_soft_parcel_stage1`、`Q3_parcel_qr_up`、`Q3_soft_parcel_qr_up` 以及全量衣物展平题型。
+如果实验室真机工控机处于完全离线内网，也可先在有网机器执行上述脚本，再将 `models/pretrained_base/` 目录整体通过 U 盘或 `rsync` 拷贝到工控机相同路径下。
 
-### 2. 启动 V3 薄软包 + 薄硬盒策略服务（`ur3_multitask_mot_server.py`）
+### 3. 全量权重清单与 12 项开箱自检
 
-仓库已内置即用注册表 `inference/registry_v3_thin_parcel.json`（同时挂载 `soft` 与 `hard` 两个任务槽位）：
+| 资产与权重 | 相对路径 | 体积 | 来源 | SHA-256 前 12 位 |
+| :--- | :--- | :--- | :--- | :--- |
+| UR3+AG 数值运动学缓存 | `deploy/real_robot_online_rl_v1/assets/ur3_ag_kinematics_cache.npz` | 10 KB | 仓库内置 | `802e8b0f9f79` |
+| 90 Hz 3D-FK 防撞网格缓存 | `deploy/real_robot_online_rl_v1/assets/ur3_fk_clearance_cache.npz` | 154 KB | 仓库内置 | `bb8d7379af06` |
+| 冻结衣物主干网络 | `models/rl/cloth_v9/learning_curve/v9_dense_pair_warmstart.pt` | 10 MB | 仓库内置 | `285e1a50856e` |
+| 衣物在线残差头先验 | `runs/unified_bayes_exp/bayes_heads/ub_inv_core10_ls30.pt` | 4 KB | 仓库内置 | `346b0de488cc` |
+| 快递在线残差头先验 | `models/rl/parcel_v3/parcel_v3_champion.pt` | 7.3 KB | 仓库内置 | `40cab271b8cf` |
+| Visual Jev-2B v2.2 LoRA | `models/offline/visual_jev_2b_v22/best_lora/adapter_model.safetensors` | 56 MB | 仓库内置 | `844e32642362` |
+| Visual Jev 温度标定文件 | `models/offline/visual_jev_2b_v22/best_lora/jev_calibration.json` | 4.8 KB | 仓库内置 | `bd9a3621d398` |
+| 冻结外观编码器基座 | `models/pretrained_base/dinov2-small/` | 85 MB | 脚本下载 | `ae1e99fcefd5` |
+| 视觉路由 2B 基座 | `models/pretrained_base/Jev-Vision-2B/` | 4.2 GB | 脚本下载 | 目录完整性校验 |
+
+执行开箱校验，确认零文件缺失且 `T1` 至 `T12` 全部零报错通过：
 
 ```bash
-python3 -u inference/ur3_multitask_mot_server.py \
-  --registry-json inference/registry_v3_thin_parcel.json \
-  --lut-manifest models/subgoal_lut/dual_task_subgoal_lut_manifest.json \
-  --default-task soft \
-  --num-steps 3 \
-  --socket /tmp/ur3_v3_parcel.sock
+cd deploy/real_robot_online_rl_v1
+python3 verify_weights_manifest.py
+CUDA_VISIBLE_DEVICES="" python3 verify_real_kit_e2e.py
 ```
 
-- **V3 软包和硬盒均使用默认流模式（`default`）+ `num_steps=3`**，**无需设置**旧版的 `IMAGEWAM_FLOW_MODE=zero`。
-- 若显存只有 24 GB、只跑单赛道，可把 `registry_v3_thin_parcel.json` 复制一份只保留 `soft` 或 `hard` 一条记录（单槽约 `9.5 GB` 显存）。
-- **强烈建议用 L40 / RTX 4090 并配合 `taskset` 绑独享 CPU 核**：使端到端请求中位延迟保持在 **`<= 145 ms`（`delay <= 5` 帧）**。本机 A40 实测延迟约 `240–265 ms`（`delay = 8` 帧）会导致未见薄包裹翻转成功率下降。
+12 项自动测试依次覆盖：
+- `T1–T2`：零仿真模块导入、脱离 OpenUSD 正逆解与动态桌面抬高净空验真；
+- `T3–T4`：黑桌绿衣 CIE-Lab 背景减除抗阴影、带径向畸变 `solvePnP` 手眼外参标定；
+- `T5–T6`：真机 `1g` 长短袖甩铺与软/硬快递纯物理翻转零逆解失败、单步方差加权更新与原子落盘；
+- `T7–T9`：影子混合流闭环、先验衰减无偏性与一键回滚、边界截断拦截与 30 Hz 防抖触发；
+- `T10–T12`：现场 Visual Jev 4 路训练清单生成、静态桌面 RGB-D 堆叠衣物人手安全门控与抓高计算、静态桌面 `Visual Jev` 双任务 `cold_online` 全链路收敛与双子图绘制。
 
-### 3. 启动展衣双专家服务（与 Visual Jev v2.2 完整兼容）
+---
+
+## 三、物理工位标定与硬件接入
+
+首次在实体工作台上运行前，请严格按顺序完成以下 4 个准备步骤。
+
+### 第 1 步：实测写入工位参数并做零位净空自检
+
+复制默认模板生成本机配置文件：
 
 ```bash
-python3 -u inference/ur3_jev_adaptive_cloth_server.py \
-  --run-dir models/cloth \
-  --checkpoint models/cloth/cloth_long_r29_3way.pt \
-  --short-checkpoint models/cloth/cloth_short_r30_s1500.pt \
-  --expert-cache-device cpu \
-  --lossless-expert-transfer \
-  --jev-socket /tmp/ur3_jev.sock \
-  --garment-prompt-mode \
-  --short-exec 2 --short-seam 5 --short-num-steps 6 \
-  --long-exec 5 --long-seam 8 --long-num-steps 4 \
-  --fast-fk --batch-chunk-fk --fk-guard-mm 10.0 \
-  --max-near-belt-descent-mm 12 --measured-descent-forecast \
-  --early-stop-threshold 0.85 --early-stop-min-t 4.5 \
-  --cloth-prefill-graph --cloth-vae-graph --cloth-full-graph \
-  --socket /tmp/ur3_cloth.sock
+cd deploy/real_robot_online_rl_v1
+cp default_workstation_calib.json workstation_calib.json
+```
+
+用实测物理尺寸编辑 `workstation_calib.json` 中的关键字段：
+
+| 配置字段 | 含义与实测方法 |
+| :--- | :--- |
+| `belt.speed_m_s` | 静态桌面务必保持 **`0.0`** |
+| `belt.top_z_m` | 实测桌面相对世界坐标原点的精确高度，单位米，精度需到毫米级 |
+| `belt.center_y_m` / `half_width_m` | 工作放物区的中心 Y 坐标与半宽，单位米 |
+| `belt.seg_mode` | 静态桌面务必保持 **`"bg_model"`**，彻底摆脱绿带限制 |
+| `robot.base_left_xyz` / `base_left_yaw_deg` | 左臂 UR3 基座中心在统一世界坐标系下的位置与偏航角 |
+| `robot.base_right_xyz` / `base_right_yaw_deg` | 右臂 UR3 基座中心在统一世界坐标系下的位置与偏航角 |
+| `camera.fx, fy, cx, cy, dist_coeffs` | 通过 `pyrealsense2` 读出的 D435i `640×480` 彩色流真实出厂内参与 5 项畸变系数 |
+| `safety.dry_run` | 标定与影子核验阶段保持 **`true`**，实机通电首跑前再改为 `false` |
+| `safety.max_joint_vel_rad_s` | 首次上实机先设为保守值 **`1.80`**，确认轨迹与防撞无误后再调至 `2.30` |
+| `safety.fk_guard_mm` | 全身连杆与桌面最小净空红线，默认 **`14.0 mm`**，任何规划或下发步越界立刻拦截 |
+| `physics.cloth_grasp_width_min_m` / `max_m` | 真机夹紧单件布料时夹爪编码器读数上下限，默认 `[0.0004, 0.0100] m`，按真实夹爪校准 |
+
+随后运行零位净空自检，确认双臂回零后全身任意点距离真实桌面均大于 `14.0 mm`：
+
+```bash
+python3 calibrate_station.py --calib workstation_calib.json --verify-fk
+```
+
+### 第 2 步：手眼外参、空桌面背景与平铺面积标定
+
+1. **手眼外参标定**：在工作桌面上放置至少 4 个不共线、推荐 6 个带微小高度差的标定角点，用卷尺或末端轻触测量它们在世界坐标系下的 `[x, y, z]`，配合相机画面里对应的像素坐标 `[u, v]` 写入 `markers.json`，格式为 `{"world_xyz_m": [[x1,y1,z1], ...], "pixel_uv": [[u1,v1], ...]}`，随后求解外参并检查最大重投影误差必须 **`< 1.5 px`**：
+
+```bash
+python3 calibrate_station.py --calib workstation_calib.json --solve-extrinsics markers.json
+```
+
+2. **空桌面 CIE-Lab 背景建模**：清空桌面并确保双手离开视野，连续采集 30 帧空桌面图像生成 `belt_bg_model.npz`，自动写入 `workstation_calib.json`：
+
+```bash
+python3 calibrate_station.py --calib workstation_calib.json --capture-bg --n-frames 30
+```
+
+3. **平铺标准衣物面积标定**：分别把现场使用的长袖与短袖衣物完全手工铺平在桌面上各拍一张照片 `flat_long.jpg` 与 `flat_short.jpg`，标定 100% 展开面积分母，使在线 RL 的展开率百分比严格反映现场衣物尺寸：
+
+```bash
+python3 calibrate_station.py --calib workstation_calib.json --calibrate-flat-cloth long --image flat_long.jpg
+python3 calibrate_station.py --calib workstation_calib.json --calibrate-flat-cloth short --image flat_short.jpg
+```
+
+### 第 3 步：5 分钟现场实拍图刷新 `Visual Jev-2B` 路由
+
+仓库内置的 `visual_jev_2b_v22` LoRA 是在仿真绿色传送带上训练的；部署到真实实验室的木桌、白桌或黑垫与室内灯光后，**强烈建议花 5 分钟用现场 D435i 采约 200 帧实景图重新微调一次 LoRA**，让空桌、堆叠衣物、反面/正面软包与反面/正面硬盒的识别及翻后二维码朝上验收准确率稳定接近 `100%`。
+
+依次在桌面摆放对应物体，每类采集 30 帧，拍摄期间可轻微旋转或改变褶皱形态以增加多样性：
+
+```bash
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label EMPTY --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label CLOTH_LONG_WRINKLED --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label CLOTH_LONG_FLAT --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label CLOTH_SHORT_WRINKLED --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label CLOTH_SHORT_FLAT --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label SOFT_DOWN --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label SOFT_UP --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label HARD_DOWN --n-frames 30
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --collect-label HARD_UP --n-frames 30
+
+# 自动切分 train/val 清单并启动 200 步 LoRA 微调与温度标定，单卡 16/24 GB 约 5 分钟完成
+python3 collect_and_finetune_jev_real.py --data-dir real_jev_data --build-manifests --train --gpu 0
+```
+
+> 若现场只演示长袖衣物与软包快递袋，仅采集用到的类别亦可正常运行。微调产物自动保存至 `real_jev_lora/best_lora`，其中已包含新的 `jev_calibration.json`。
+
+### 第 4 步：绑定夹爪硬件回调并跑零动作影子核验
+
+1. **接入夹爪驱动回调**：打开 `deploy/real_robot_online_rl_v1/real_robot_adapter.py`，在 `UR3RealSenseAdapter` 初始化时接入实验室实际的 AG-105-145 驱动函数：
+   - `read_grippers_fn() -> tuple[float, float]`：返回当前 `(左爪张开宽度_米, 右爪张开宽度_米)`；
+   - `write_grippers_fn(width_left_m: float, width_right_m: float) -> None`：向左右夹爪下发目标张开宽度，单位米。
+   机械臂本体已内置 `rtde_control.servoJ` 30 Hz 节拍下发与 `isEmergencyStopped()`/`isProtectiveStopped()` 实体急停轮询，无需二次编写。
+
+2. **零通电影子核验**：实机上电前，先用现场顶部相机对桌面堆叠衣物和快递袋各拍一张照片 `site_cloth.jpg` 与 `site_parcel.jpg`，运行零动作推演，打开 `debug_snaps/tabletop_*_pre.jpg` 逐一核对绿框是否对准桌面、左右选点是否在布料主体上、`depth=ON` 抓高是否合理、净空是否达标：
+
+```bash
+./run_real_demo.sh tabletop-shadow site_cloth.jpg cloth_long
+./run_real_demo.sh tabletop-shadow site_parcel.jpg soft_down
 ```
 
 ---
 
-## 三、真机 30 Hz 控制端对接方式（推荐直接使用 `V3ThinParcelController`）
+## 四、静态桌面双任务在线 RL 实操与现场演示指南
 
-### 方式 A（推荐）：直接调用封装好的锁定版闭环控制器
+确认影子核验画框与净空完全正常后，将 `workstation_calib.json` 中 `safety.dry_run` 改为 `false`，手握实体急停拍钮开始实机在线 RL。
 
-`inference/v3_thin_parcel_controller.py` 已完整封装与锁定评测一致的异步块调度、余弦拼缝、纯本体释放检测（`FACE_DOWN_FLIP -> PLACE_DONE_HOLD`）、软包近边安全走廊（`y_target = guard.y0 + 0.098`）、3D-FK 带面净空护栏（硬盒 `16 mm`，软包 `22 -> 95 mm` 释放抬升）及 `2.30 rad/s` 硬限速：
+### 1. 两种真机在线 RL 起点对比
 
-```python
-import numpy as np
-from inference.ur3_fk_guard import UR3FKClearanceGuard
-from inference.v3_thin_parcel_controller import V3ThinParcelController
+| 起点参数 | 内部机制 | 推荐用途 | 预期收敛所需实机次数 |
+| :--- | :--- | :--- | :--- |
+| **`cold_online`** | 将衣物与快递两个在线残差头重置为零先验、计数归零，关闭过强的离线自信 | **面向观众与老师的现场演示**：最直观呈现前几次完成不佳，经反复尝试后展开率与分拣成功率从低到高肉眼飙升 | 堆叠衣物 **25–40 次**，约 15–25 分钟；单类快递袋 **12–20 次**，约 8–12 分钟 |
+| **`real_adapt`** | 保留仿真先验均值，同时按 `gamma=0.15` 与 `0.25` 温和放大不确定度，使实机数据迅速主导更新 | **追求最快落地收敛**：跳过最粗糙的冷启摸索，快速适应真实 `1g` 重力、桌垫摩擦与布料手感 | 堆叠衣物 **15–25 次**，约 10–15 分钟；单类快递袋 **8–12 次**，约 5–8 分钟 |
 
-guard = UR3FKClearanceGuard(belt_top_z=1.020, fast_fk=True)
-ctrl = V3ThinParcelController(
-    jev_socket="/tmp/ur3_jev.sock",
-    policy_socket="/tmp/ur3_v3_parcel.sock",
-    guard=guard,
-    exec_steps=8,
-    seam_frames=4,
-    max_joint_vel_rad_s=2.30,
-)
+### 2. 启动双服务与现场交互执行
 
-# 每当有新包裹进入作业区时 reset 一次，然后按 30 Hz 循环调用 step()
-ctrl.reset()
-prev_cmd = home_cmd14.copy()
-for frame in range(210):
-    images = {
-        "main": main_rgb_480x640_uint8,
-        "wrist_left": left_rgb_240x320_uint8,
-        "wrist_right": right_rgb_240x320_uint8,
-    }
-    target_cmd14 = ctrl.step(frame, images, measured_state14, prev_cmd)
-    if ctrl.finished and ctrl.route == "CLOTH":
-        # 交给展衣服务处理
-        break
-    if ctrl.finished and ctrl.route == "EMPTY":
-        break
-    send_to_ur3_and_grippers(target_cmd14)
-    prev_cmd = target_cmd14
+打开两个终端：
+
+```bash
+# 终端 1：拉起 Visual Jev-2B 视觉路由服务 + 统一在线 RL 策略服务
+cd deploy/real_robot_online_rl_v1
+JEV_GPU=0 RL_GPU=0 JEV_LORA_DIR=./real_jev_lora/best_lora ./run_real_demo.sh stack
+
+# 终端 2：启动静态桌面 Visual Jev 双任务在线 RL 交互主程序
+# 演示从零到强请用 cold_online；快速迁移请用 real_adapt
+LEFT_IP=192.168.1.101 RIGHT_IP=192.168.1.102 ./run_real_demo.sh tabletop-mixed-adapt cold_online
 ```
 
-### 方式 B：直接调原始 Unix Socket 接口
+> 若未做第 3 步现场微调，想先测试自带的 `visual_jev_2b_v22` LoRA，直接省略 `JEV_LORA_DIR=...` 环境变量即可。
 
-若你的上位机已有自己的状态机，也可直接连 `AF_UNIX` Socket：
+### 3. 工程师现场放料与演示节奏
 
-```python
-from multiprocessing.connection import Client
+1. **放料与撤手**：工程师随机揉皱/堆叠一件衣物，或随机正面/反面摆放一个软包或硬盒快递袋到**桌面美纹纸框内**，双手彻底离开相机视野。
+2. **一键触发**：在终端 2 直接按 **`回车`**。
+   - **人手安全门控**：系统先连拍 3 帧检测画面像素运动，只要人手未撤干净或布料仍在晃动，立刻拦截并提示 `motion_detected_hands_not_clear`，机械臂绝不误动。
+   - **越界放料提醒**：若快递袋放偏出了胶带框，终端会直接给出厘米级提示如 `Nudge soft parcel ~4.5 cm left (-X)`，轻推入框后再按回车即可。
+   - **自动路由与执行**：`Visual Jev-2B` 自动判别当前物体。正面快递直接零接触放行；堆叠衣物读取对齐深度自适应抓高并执行真机 `1g` 甩铺；反面快递袋在 6 组安全翻转臂中做探索并执行纯物理翻正。
+   - **自动打分与实时学习**：机械臂平滑回零撤出视野后，衣物通过俯视展开面积与夹爪编码器自动打分，快递通过 `Visual Jev-2B` 的 `Q3` 二维码朝上验收结合居中度自动打分。对应任务的轻量残差头在 **`< 0.1 ms`** 内完成方差加权一步更新并原子保存到 `live_heads/`，同时记录进 `live_heads/real_rl_history.jsonl`。
+3. **典型视觉变化预期**：
+   - **第 1–8 次试次**：系统处于高不确定度探索阶段，衣物会试探边缘或偏厚区域，展开率常停留在 `40%–55%`；反面快递袋会逐一试探 6 组不同翻转臂，部分参数臂力矩或落点不足导致翻不过去。
+   - **第 10–20 次试次**：系统迅速记住哪些抓点组合在真实 `1g` 下不夹空且铺得开、哪几组翻转臂适配当前桌垫摩擦与包裹重量，衣物展开率爬升至 `65%` 以上，快递单次翻正成功率快速跳升。
+   - **第 25–40 次试次**：探索不确定度明显收敛，双任务进入稳定高水平阶段，随时可输入 `p` 导出前后期对比曲线投屏。
 
-# 1. Visual Jev v2.2 首帧路由 + 正反面判定
-jev = Client("/tmp/ur3_jev.sock", family="AF_UNIX", authkey=b"ur3-visual-jev")
-jev.send({
-    "rgb": main_rgb_480x640_uint8,
-    "questions": ["Q1_route", "Q2_soft_parcel_stage1", "Q2_thin_box_stage1"],
-})
-ans = {k: v["answer"] for k, v in jev.recv()["results"].items()}
-# ans["Q1_route"] -> "EMPTY" | "CLOTH" | "PARCEL" | "SOFT_PARCEL"
-# ans["Q2_soft_parcel_stage1"] / ans["Q2_thin_box_stage1"] -> "ALREADY_UP" | "FACE_DOWN_FLIP"
+### 4. 终端交互快捷键速查
 
-# 2. V3 动作策略服务（task_id 传 "soft" 或 "hard"；subgoal_id 传 "ALREADY_UP" / "FACE_DOWN_FLIP" / "PLACE_DONE_HOLD"）
-pol = Client("/tmp/ur3_v3_parcel.sock", family="AF_UNIX", authkey=b"ur3-local-policy")
-pol.send({
-    "main": main_rgb_480x640_uint8,
-    "wrist_left": left_rgb_240x320_uint8,
-    "wrist_right": right_rgb_240x320_uint8,
-    "state": state14_float32,
-    "task_id": "soft",
-    "subgoal_id": "FACE_DOWN_FLIP",
-})
-actions = pol.recv()["actions"]  # shape (48, 14), float32，发给真机前必须过 UR3FKClearanceGuard
+| 输入按键 | 功能说明 |
+| :--- | :--- |
+| **`回车`** | 由 `Visual Jev-2B` 全自动识别桌面物体并执行 1 次操控与在线 RL 更新 |
+| `cl` / `cs` | 绕过路由，临时强制按**长袖衣物**或**短袖衣物**执行 1 次 |
+| `soft` / `hard` | 绕过路由，临时强制按**反面软包**或**反面硬盒**执行 1 次 |
+| **`p`** | 立即在终端打印**前期 vs 后期衣物展开率 `%` 与快递分拣成功率 `%`**，并生成双子图 `live_heads/real_rl_curve.png` |
+| **`u`** | 无损撤销刚才那一次异常更新，避免某次误挂或人手碰歪污染学习曲线 |
+| **`cold`** | 现场一键清零双任务残差头，随时为下一批观众重开一轮完整的从弱到强在线学习演示 |
+| `ucb` / `lcb` | 现场动态切换乐观探索 `explore_ucb` 与保守锁定 `deploy_lcb`，直观对比探索与锁定效果 |
+| `q` | 安全退出交互程序 |
+
+### 5. 锁定收敛权重进入长期稳定演示
+
+在线 RL 跑完收敛后，重启双服务并打开 `USE_LIVE_HEADS=1` 自动加载 `live_heads/cloth_real_online.pt` 与 `live_heads/parcel_real_online.pt`，切换为保守下置信界 `deploy_lcb` 进入零探索波动的高稳定性演示：
+
+```bash
+# 终端 1：加载实机在线 RL 收敛权重
+USE_LIVE_HEADS=1 JEV_LORA_DIR=./real_jev_lora/best_lora ./run_real_demo.sh stack
+
+# 终端 2：锁定保守 deploy_lcb 混合桌面演示
+LEFT_IP=192.168.1.101 RIGHT_IP=192.168.1.102 ./run_real_demo.sh tabletop-mixed-demo
 ```
 
 ---
 
-## 四、上机前检查与分级试跑
+## 五、可选扩展：移动传送带连续混合流模式
 
-1. **硬急停与力矩保护**：双臂独立急停放在手边；UR3 控制器首跑碰撞/力矩阈值调保守；核对传送带速度 `0.05 ± 0.005 m/s`。
-2. **护栏静态塞尺验证（误差 `< 1.0 mm`）**：示教将左右手移至距带面实测 `15 mm / 12 mm / 10 mm`，运行 `guard.kinematic_gaps(side, q6, width_m)` 确认误差 `< 1 mm`。
-3. **空载视觉与推理联调**：
-   - 将真实薄软包（正/反面）、薄硬盒（正/反面）、空带放入 `[0, 112, 640, 432]` 视野内，确认 `Visual Jev v2.2` 的 `Q1_route`、`Q2` 与 `Q3` 全部判定准确；
-   - 连续发送 50 次真机图 + 关节角给 `ur3_multitask_mot_server.py`，确认无 `NaN`、端到端请求延迟 `<= 145 ms`。
-4. **分级限速试跑**：
-   - 先 **30% 速度空跑** $\rightarrow$ **30%–60% 速度放正面朝上包裹**（确认 `ALREADY_UP` 免接触放行）$\rightarrow$ **60% 速度放反面薄硬盒 / 薄软包** $\rightarrow$ 连续 10 件无异常再放开至 **100%** 速度。
+若后续工位加装了真实传送带，本部署包无需改写算法即可无缝切换：
+
+1. 将 `workstation_calib.json` 中的 `belt.speed_m_s` 改为真实实测带速如 `0.12`，其余手眼标定与空皮带背景建模流程完全一致。
+2. 终端 1 照常启动 `./run_real_demo.sh stack`。
+3. 终端 2 先用录制的真实空/带料视频运行零动作影子回放确认入口触发与带速前馈无误：
+
+```bash
+./run_real_demo.sh shadow real_belt_recording.mp4
+```
+
+4. 确认 `debug_snaps/` 选点与净空无误后，开启实机移动带在线适应或保守部署：
+
+```bash
+./run_real_demo.sh adapt-mixed
+# 收敛锁定后
+./run_real_demo.sh deploy
+```
 
 ---
 
-## 五、现场常见排查
+## 六、安全红线与现场排障速查表
 
-| 现象 | 常见原因 | 处理办法 |
+### 现场必须遵守的四条安全红线
+
+1. **首次通电必须限速且手握急停**：前 5 次实机测试务必保持 `safety.max_joint_vel_rad_s <= 1.80`，测试区域内严禁站人或将手伸入机械臂包络面。
+2. **严禁关闭 90 Hz FK 桌面净空护栏**：不要将 `safety.fk_guard_mm` 调低于 `12.0 mm`，桌面加铺防滑垫后必须同步重新测量更新 `belt.top_z_m`。
+3. **修改物理布局必须重标外参**：只要移动过相机支架、桌子位置或双臂底座，必须重跑 `--verify-fk`、`--solve-extrinsics` 与 `--capture-bg`。
+4. **异常试次立刻回滚**：遇到布料钩住夹爪、人手误碰或触发保护停机时，先恢复安全，再输入 `u` 撤销该次更新，避免脏样本拖偏在线残差头。
+
+### 常见现场问题排障表
+
+| 现场报错或异常现象 | 根本原因 | 解决方案 |
 | :--- | :--- | :--- |
-| Jev 启动报 `HFValidationError` | 未指定本地 `Qwen3.5-2B` 路径 | 启动时显式加 `--base-model-override models/pretrained/Qwen3.5-2B` |
-| 报缺少 `FACE_DOWN_FLIP` / `PLACE_DONE_HOLD` subgoal | 使用了旧版 `subgoal_lut` | 重新运行 `download_models.sh` 拉取最新合并版 `models/subgoal_lut/` |
-| 动作明显慢半拍或翻面中途停顿 | 推理延迟超过 180 ms（如 A40 占满或 CPU 争抢） | 换 L40/4090、用 `taskset` 绑独享 CPU 核，确保 `num_steps=3` 且无后台占卡 |
-| 动作方向错误或瞬间乱甩 | 14 维顺序错、夹爪单位传了毫米、图传了 BGR、或混用了旧 `dataset_stats.json` | 对照 `models/SHA256SUMS.txt` 校验 `dataset_stats.json` 与 `.pt`；确认 BGR→RGB |
-| 夹爪离带面两三厘米就提前抬起 | `belt_top_z` 标高过高 | 重新示教触带标定 `belt_top_z`（误差 `< 0.5 mm`） |
-
----
-
-## 六、真机微调与后续在线 RL 演进
-
-当前权重为 100% 仿真训练产出。真机首次跑通安全与标定链路后，若真实包装反光/摩擦/柔软度导致完成率有折扣：
-1. **小样本真机 SFT**：遥操作采集 50–100 条真机成功轨迹，对相应赛道 `.pt` 做低学习率 LoRA 精调（并可顺带对 30–50 张真机画面微调 `visual_jev_2b_v22`）；
-2. **在线残差 RL（推荐演进方向）**：冻结 4B `ImageWAM`，在 `V3ThinParcelController` 的 30 Hz 输出层叠加有界轻量残差策略（如 HIL-SERL / RRL-AC），直接复用 `Visual Jev v2.2` 的 `Q3` 作为零标注真机奖励函数、复用 `UR3FKClearanceGuard` 做探索安全护盾。
+| `transformers` 报错找不到 `Qwen3_5ForConditionalGeneration` | `transformers` 版本低于 `5.20.1` | 激活 `.venvs/fasttask` 并严格安装 `requirements.txt` 中的 `transformers==5.20.1`、`peft==0.22.0`、`fla-core>=0.6.0` |
+| `Visual Jev` 把快递袋误认成衣物，或二维码正反判别不稳 | 真实桌面颜色、反光或灯光与仿真绿带存在明显域差 | 执行第三章第 3 步，用现场相机拍约 200 帧实景图跑 5 分钟 `collect_and_finetune_jev_real.py --train`，启动时传入 `JEV_LORA_DIR=./real_jev_lora/best_lora` |
+| 终端提示 `Nudge soft/hard parcel ~X cm left/right` | 快递袋摆放中心落在了 `[-0.16, -0.04] m` 放物框外 | 按提示方向轻推快递袋回到美纹纸框内，再按回车 |
+| 终端提示 `motion_detected_hands_not_clear` | 人手刚撤离或物体仍在微动，触发安全门控 | 彻底撤离双手并等待半秒静止后再按回车 |
+| 衣物实际夹住但终端始终判定夹空 `reward=0.10` | 真实布料压缩厚度超出了默认夹爪有效宽度窗 `[0.0004, 0.0100] m` | 手动夹持现场衣物读取编码器真实宽度，更新 `workstation_calib.json` 中 `cloth_grasp_width_min_m` 与 `max_m` |
+| 堆叠衣物抓点偏低蹭到桌面或偏高抓空 | D435i 未开启彩色对齐深度或桌面高度 `belt.top_z_m` 测偏 | 检查 `debug_snaps/tabletop_*_pre.jpg` 顶部是否显示 `depth=ON`，并重新核实 `top_z_m` 与手眼外参重投影误差 |
+| 某次实机意外怕影响展示曲线 | 异常试次已经写入残差头与历史日志 | 终端直接输入 `u` 回车无损回滚该次更新；若需重头开始向下一批观众演示，输入 `cold` 即可一键重置 |

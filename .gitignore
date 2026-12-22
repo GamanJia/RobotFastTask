@@ -1,13 +1,30 @@
+# Python & virtual environments
 __pycache__/
 *.py[cod]
-*.sock
-*.log
-.DS_Store
+*$py.class
+.venv/
+.venvs/
+venv/
+runtime/
+*.egg-info/
+.pytest_cache/
 
-# Downloaded large weights & caches (fetch via inference/download_models.sh)
-models/soft_parcel/*.pt
-models/cloth/*.pt
-models/hard_parcel/*.pt
-models/subgoal_lut/
-models/pretrained/
-third_party/
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large public HuggingFace base models (downloaded via scripts/download_pretrained_bases.py)
+models/pretrained_base/*
+!models/pretrained_base/.gitkeep
+
+# Local real-robot site calibration, collected data, LoRA refresh & live RL artifacts
+deploy/real_robot_online_rl_v1/workstation_calib.json
+deploy/real_robot_online_rl_v1/belt_bg_model.npz
+deploy/real_robot_online_rl_v1/live_heads/
+deploy/real_robot_online_rl_v1/debug_snaps/
+deploy/real_robot_online_rl_v1/real_jev_data/
+deploy/real_robot_online_rl_v1/real_jev_lora/
+*.log
+*.sock

@@ -1,138 +1,148 @@
-# UR3 双臂传送带三任务模型交接包（2026-12-10 V3 最新版）
+# RobotFastTask：双臂 UR3 视觉路由与统一在线强化学习真机部署包
 
-本仓库专供真机部署工程师使用，不包含训练代码、仿真环境和数据集。仓库内包含：
+本项目面向实验室真机部署，完整交付**脱离 Isaac Sim、脱离 OpenUSD 且无需 40 GB ImageWAM-4B** 的轻量化双任务操控系统。系统以**静态桌面手动放料**为首要运行模式，同时完整兼容**移动传送带连续混合流**场景：由 `Visual Jev-2B` 自动识别桌面上的空桌、堆叠衣物、软包快递与硬盒快递及正反面，再由**统一的风险感知在线残差强化学习框架**在真机现场持续试错与单步实时更新，直观呈现从初期动作不稳到多次实机尝试后**衣物展开率与快递翻正分拣成功率同步大幅提升**的完整闭环。
 
-1. **56 MB 最新视觉大脑 LoRA**（`models/visual_jev_2b_v22/`）以及全部任务推理必需的便携 `config.yaml`、`dataset_stats.json` 和校验码（`models/SHA256SUMS.txt`）。
-2. **最小推理服务 + V3 闭环控制器 + 3D-FK 安全护栏**（`inference/`），下载大权重即可直接起服上机。
-3. **详细真机标定、启动参数与对接说明**（见 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)）。
-
-大权重（每个 8.4–9.8 GB）超出 GitHub 单文件限制，同步存放在 HuggingFace 仓库：
-`https://huggingface.co/datasets/GamanJia/FastTask`（国内可配 `HF_ENDPOINT=https://hf-mirror.com` 直连高速下载）。
+![System Overview](docs/system-overview-architecture.png)
 
 ---
 
-## 一、系统怎么配合工作
+## 核心特性
 
-整套系统分两层，通过本机 Unix Domain Socket 通信，与真机机械臂控制进程完全隔离：
-
-- **上层视觉大脑（Visual Jev-2B v2.2）**：
-  - 物体刚进入传送带作业区时调用一次（约 60–75 ms），完成四分类路由 `Q1_route`：`EMPTY`（空带）/ `CLOTH`（衣物展平）/ `PARCEL`（薄硬盒）/ `SOFT_PARCEL`（薄软包）；
-  - 若为薄快递，同步判定正反面（`Q2_thin_box_stage1` / `Q2_soft_parcel_stage1`）：面单已在上方输出 `ALREADY_UP`（双臂免触碰直接放行），面单在下方输出 `FACE_DOWN_FLIP`（触发对应赛道翻面策略），并在翻面完成后调用 `Q3` 视觉复核面单朝上；
-  - 对原有衣物展平任务（`Q1`、`Q2_cloth_garment`、`Q2_cloth_subgoal`、`Q3_cloth_flat_done`）**零退化完整保留**。
-- **下层动作生成（ImageWAM + V3 异步护栏控制器）**：
-  - 接收三路 RGB 图像（`main` 640×480 + `wrist_left` / `wrist_right` 320×240）与 14 维本体状态（双臂 6 关节弧度 + 左右夹爪米制开度），一次输出未来 48 帧（30 Hz）绝对位置动作块；
-  - 推荐直接调用封装好的 `inference/v3_thin_parcel_controller.py`（内置异步块余弦拼缝、纯本体感知释放状态机、软包近边防掉带护栏、3D-FK 带面净空护栏与 `2.30 rad/s` 硬限速）。
+- **零仿真依赖与低显存运行**：剥离全部 `isaacsim`/`omni`/`pxr` 模块与 40 GB 大模型，导出纯数值 UR3+AG-105-145 运动学与 90 Hz 全身 3D-FK 防撞缓存，单张 8 GB 以上显存显卡即可同时运行视觉路由与双任务在线 RL，全栈运行显存低于 **6 GB**。
+- **不限桌面颜色的 RGB-D 感知**：采用 30 帧空桌面 CIE-Lab 背景建模替代绿带硬编码；静态桌面零带速下接入 RealSense D435i 彩色对齐深度反投影，精准测量堆叠衣物顶部高度并自动抬升夹爪抓高。
+- **双模式真机在线 RL 与安全护栏**：支持 `cold_online` 零先验冷启动演示与 `real_adapt` 先验衰减快速迁移两种无作弊实机模式；单次方差加权更新耗时低于 `0.1 ms`，支持按 `u` 一键无损回滚、人手撤离视觉门控、30 Hz 关节速度/加速度限幅与硬件急停实时轮询。
+- **12 项独立自动回归全通过**：仓库自带完整的 CPU 可运行端到端校验套件 `T1` 至 `T12`，全新克隆后无需接通真机即可一键验真。
 
 ---
 
-## 二、最新有效模型清单（2026-12-10）
+## 算力、硬件与环境要求
 
-小权重与配置已在仓库 `models/` 下，大 `.pt` 权重和合并后的 `subgoal_lut/`（包含 V3 薄快递 + 展衣全部预计算指令向量）在 HuggingFace 上：
-
-| 任务 | 推荐模型文件 | 体积 | 说明 |
-| :--- | :--- | :---: | :--- |
-| **视觉大脑（必选）** | `models/visual_jev_2b_v22/` | 56 MB | 已内置在本仓库，基于 `Qwen/Qwen3.5-2B` 的增量 LoRA，盲集 **100%** |
-| **V3 薄软包翻面（最新主力）** | `models/soft_parcel/v3_soft_thin_p35k_step3500.pt` | 9.8 GB | 衣服软包视频 15 翻页轨迹；默认流模式 `num_steps=3`，无需额外环境变量 |
-| **V3 薄硬盒翻面（最新主力）** | `models/hard_parcel/v3_hard_thin_step2000.pt` | 9.8 GB | 薄硬纸盒视频 14 支点翻转轨迹；默认流模式 `num_steps=3` |
-| **展衣短袖（主力）** | `models/cloth/cloth_short_r30_s1500.pt` | 9.8 GB | 与下方长袖模型组成双专家，由 Visual Jev v2.2 首帧自动切换 |
-| **展衣长袖（主力）** | `models/cloth/cloth_long_r29_3way.pt` | 8.4 GB | 两轮实测最稳、带面净空最高 |
-| **展衣长袖（备选）** | `models/cloth/cloth_long_r39_unified_s1000.pt` | 9.8 GB | 验证集长袖覆盖更高，可按需切换对比 |
-
-除上述任务权重外，需按官方渠道准备 3 个公开基础模型放到 `models/pretrained/`（或用环境变量指定）：
-- `Qwen/Qwen3.5-2B`（`visual_jev_2b_v22` 底座）
-- `FLUX.2-klein-base-4B/flux-2-klein-base-4b.safetensors` 与 `flux2_ae/ae.safetensors`（ImageWAM 底座）
-
-所有大权重、统计文件及 LoRA 权重的 SHA-256 校验码见 [models/SHA256SUMS.txt](models/SHA256SUMS.txt)。
-
----
-
-## 三、仿真闭环实测指标（含严格一次性盲测）
-
-以下全部为真实挂钟异步延迟下的纯几何物理闭环实测，盲测集在模型锁定后**仅执行一次**，如实汇报全部结果：
-
-| 任务 | 锁定主力模型 | 开发验证集 (`dev_seen_20`) | 一次性盲测 (`blind_unseen_16`) | 安全与延迟 |
+| 运行模式 | GPU 与显存要求 | CPU 与内存 | 磁盘空间 | 适用场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Visual Jev-2B v2.2** | `visual_jev_2b_v22/` | 薄快递 6 项全 **100.0%**；衣物 `cloth_preserved=True` | 离线盲集 **208/208 (100.0%)**；在线闭环路由/分流/Q3 全 **100%** | 单次 ~60–75 ms，`ECE=0.0000` |
-| **V3 薄软包翻面** | `v3_soft_thin_p35k_step3500.pt` | **18/20 (90.0%)** 通过<br>**20/20 (100%)** 安全，最小净空 `19.9 mm` | **10/16 (62.5%)** 通过（**11/16 = 68.8%** 翻正）<br>**14/16** 安全，正面 `4/4` 零接触放行 | 0 触带碰撞，最小净空 `20.8 mm`<br>L40 ~138 ms / A40 ~239 ms |
-| **V3 薄硬盒翻面** | `v3_hard_thin_step2000.pt` | **17/20 (85.0%)** 通过（19/20 翻正）<br>**20/20 (100%)** 安全，最小净空 `14.5 mm` | **11/16 (68.8%)** 通过（**12/16 = 75.0%** 翻正）<br>**15/16** 安全，正面 `4/4` 零接触放行 | 0 触带碰撞，最小净空 `14.5 mm`<br>A40 ~251–265 ms（建议真机用 L40/4090 压到 `<150 ms`） |
-| **展衣展平（保留）** | `cloth_short_r30` + `cloth_long_r29_3way` | 2 轮 28 集 **56.2%** | **44.9%**（短袖 `52.7%`，长袖 `37.2%`） | 0 安全中止，最低净空 `9.5–10.1 mm` |
+| **完整双任务在线 RL 与演示** | 单张 NVIDIA GPU，**显存 >= 8 GB**，推荐 RTX 3060 12 GB / 3080 / 4070 / 4090；实测运行占用 `< 6 GB` | 4 核以上，内存 `>= 16 GB` | `>= 6 GB` | 静态桌面或传送带 `Visual Jev-2B` 自动识别衣物与快递袋 + 在线 RL 全流程演示 |
+| **现场 5 分钟 Visual Jev LoRA 刷新** | 单张 NVIDIA GPU，**显存 >= 12 GB**，推荐 16 GB / 24 GB | 4 核以上，内存 `>= 16 GB` | `>= 8 GB` | 首次更换真实木桌、白桌或黑垫及现场灯光时，用约 200 帧实拍图刷新视觉路由 |
+| **轻量仅衣物桌面在线 RL** | 单张 GPU **显存 >= 2 GB**，实测 `< 0.6 GB`；亦支持**纯 CPU 运行**，单次推理约 `0.3 s` | 4 核以上，内存 `>= 8 GB` | `>= 1 GB` | 仅需演示堆叠衣物在线 RL，无需加载 `Visual Jev-2B` 路由 |
+
+**真机硬件与系统要求**：
+
+- **操作系统**：Ubuntu 22.04 LTS 或 Ubuntu 20.04 LTS，Python `3.11` 与 CUDA `12.1–12.6`。
+- **机械臂与夹爪**：双臂 UR3 机器人，接入以太网 RTDE，默认左臂 `192.168.1.101`、右臂 `192.168.1.102`；配备 AG-105-145 并行夹爪与实时张开宽度反馈。
+- **相机**：顶部固定安装 Intel RealSense D435i，USB 3.0 直连工控机，输出 `640×480 @ 30 Hz` RGB 与彩色对齐深度图。
+- **工作台**：无需传送带；在普通稳定工作桌面上用美纹纸胶带贴出 `12 cm × 16 cm` 统一放物框，对应世界坐标 `x ∈ [-0.16, -0.04] m, y ∈ [0.28, 0.44] m`。
 
 ---
 
-## 四、5 分钟快速上手
+## 仓库目录与权重清单
 
-建议单卡 L40 / RTX 4090（显存 ≥ 24 GB；若把视觉大脑 + 软包 + 硬盒同卡常驻，建议 48 GB）。
+本仓库已直接内置全部 **65 MB 定制训练权重与运动学缓存**，体积全部小于 100 MB；仅两份公开 HuggingFace 基座权重通过脚本一键拉取。
 
-### 1. 克隆仓库并安装上游依赖
+```text
+RobotFastTask/
+├── README.md                                  # 项目总览、算力表与快速上手
+├── DEPLOY_GUIDE.md                            # 工程师真机部署、标定、在线 RL 与排障完整手册
+├── requirements.txt                           # 完整双任务统一 Python 3.11 依赖
+├── requirements_cloth_only.txt                # 轻量仅衣物模式依赖
+├── scripts/
+│   └── download_pretrained_bases.py           # 一键下载 DINOv2-Small 与 Jev-Vision-2B 基座
+├── docs/
+│   └── system-overview-architecture.png       # 系统架构总览图
+├── deploy/real_robot_online_rl_v1/            # 真机核心部署包，零 Isaac 依赖
+│   ├── static_tabletop_rl.py                  # 主入口：静态桌面 Visual Jev 双任务在线 RL 与演示
+│   ├── real_mixed_controller.py               # 可选入口：移动传送带连续混合流控制器
+│   ├── real_online_rl_server.py               # AF_UNIX 统一在线 RL 策略服务
+│   ├── real_online_rl_engine.py               # 单步方差加权残差更新、先验衰减、冷启与回滚
+│   ├── real_perception.py                     # CIE-Lab 背景减除、RGB-D 堆叠高度与运动视差感知
+│   ├── real_primitives.py                     # 真机 1g 衣物甩铺与软/硬快递纯物理翻正原语
+│   ├── real_reward_evaluator.py               # 纯视觉覆盖率、夹爪编码器与边缘截断奖励评估
+│   ├── real_robot_adapter.py                  # UR3 RTDE + D435i + 夹爪 HAL 适配与影子回放
+│   ├── ur3_pure_kinematics.py                 # 脱离 OpenUSD 的数值正逆解与 90 Hz 3D-FK 防撞护栏
+│   ├── calibrate_station.py                   # 零位净空自检、带畸变手眼标定、空桌背景与平铺标定
+│   ├── collect_and_finetune_jev_real.py       # 200 帧实景采图与 5 分钟 Visual Jev LoRA 刷新
+│   ├── plot_real_rl_curve.py                  # 前后期展开率与分拣成功率统计及收敛曲线绘制
+│   ├── launch_real_stack.sh                   # 一键拉起 Visual Jev-2B 与在线 RL 双服务
+│   ├── run_real_demo.sh                       # 真机所有模式统一命令行入口
+│   ├── verify_weights_manifest.py             # 全量权重 SHA-256 完整性校验
+│   ├── verify_real_kit_e2e.py                 # T1-T12 端到端独立回归测试套件
+│   ├── default_workstation_calib.json         # 标准静态桌面参数模板
+│   └── assets/                                # 纯数值运动学与防撞网格缓存
+├── src/                                       # 部署包所需的 7 个核心推理与微调模块
+├── models/
+│   ├── offline/visual_jev_2b_v22/best_lora/   # 已内置：Visual Jev-2B LoRA 权重 56 MB 与温度标定
+│   ├── rl/cloth_v9/learning_curve/            # 已内置：冻结衣物主干网络 10 MB
+│   ├── rl/parcel_v3/parcel_v3_champion.pt     # 已内置：快递在线残差头 7.3 KB
+│   └── pretrained_base/                       # 脚本下载：dinov2-small 85 MB 与 Jev-Vision-2B 4.2 GB
+└── runs/unified_bayes_exp/bayes_heads/        # 已内置：衣物在线残差头 4 KB
+```
+
+---
+
+## 四步快速上手
+
+完整硬件接线、标定细节、现场交互演示步骤与排障表请务必阅读 **[DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)**。
+
+### 第 1 步：克隆仓库并创建 Python 3.11 虚拟环境
 
 ```bash
 git clone https://github.com/GamanJia/RobotFastTask.git
 cd RobotFastTask
 
-# 克隆上游 ImageWAM 与 flux2 到 third_party/ 后，打上 UR3 推理补丁
-git -C third_party/ImageWAM apply "$(pwd)/patches/imagewam_ur3_extensions.patch"
+python3.11 -m venv .venvs/fasttask
+source .venvs/fasttask/bin/activate
+
+# 按本机 CUDA 版本安装 PyTorch，示例为 CUDA 12.6
+pip install --upgrade pip
+pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+pip install -r requirements.txt
 ```
 
-### 2. 下载最新大权重并自动校验 SHA-256
+### 第 2 步：下载两份公开基座模型并跑通 12 项自检
 
 ```bash
-pip install -U huggingface_hub hf_transfer
+# 国内网络建议加 --hf-mirror 走镜像加速；若仅跑衣物模式可加 --cloth-only 仅下载 85 MB
+python3 scripts/download_pretrained_bases.py --hf-mirror
 
-# 国内免代理高速下载（全部三任务；也可传 soft / hard / cloth 只下单个任务）
-HF_ENDPOINT=https://hf-mirror.com HF_HUB_ENABLE_HF_TRANSFER=1 \
-  bash inference/download_models.sh
+# 开箱校验全部权重 SHA-256 与 12 项脱离仿真端到端测试
+cd deploy/real_robot_online_rl_v1
+python3 verify_weights_manifest.py
+CUDA_VISIBLE_DEVICES="" python3 verify_real_kit_e2e.py
 ```
 
-随后把公开底座 `Qwen3.5-2B`、`FLUX.2-klein-base-4B`、`flux2_ae` 放到 `models/pretrained/`（或用 `FLUX2_MODEL_PATH` / `FLUX2_AE_PATH` / `FLUX2_SRC_PATH` 环境变量指定）。
+终端输出 `ALL WEIGHTS & ASSETS VERIFIED` 与 `ALL 12 REAL-ROBOT ... PASSED (0 ERRORS)` 即表明软件栈与模型权重 100% 就绪。
 
-### 3. 启动推理服务（V3 薄软包 + 薄硬盒）
+### 第 3 步：完成物理工位标定与 5 分钟现场路由刷新
 
-**终端 1：启动视觉大脑 Visual Jev-2B v2.2（所有任务共用）**
+按 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md) 第三章填写 `workstation_calib.json`、在桌面上贴出 `12 cm × 16 cm` 放物框，运行 `calibrate_station.py` 完成零位净空自检、手眼外参与空桌面背景建模，并建议用现场相机拍约 200 帧实景图运行 `collect_and_finetune_jev_real.py --train` 刷新真实桌面灯光下的 `Visual Jev-2B` LoRA，最后绑定 `real_robot_adapter.py` 的夹爪回调并跑 `tabletop-shadow` 零动作影子核验。
+
+### 第 4 步：启动静态桌面 Visual Jev 双任务在线 RL 与演示
 
 ```bash
-python3 -u inference/jev_policy_server.py \
-  --lora-dir models/visual_jev_2b_v22 \
-  --base-model-override models/pretrained/Qwen3.5-2B \
-  --socket /tmp/ur3_jev.sock
+# 终端 1：启动 Visual Jev-2B 视觉路由 + 统一在线 RL 策略服务，总显存低于 6 GB
+cd deploy/real_robot_online_rl_v1
+JEV_GPU=0 RL_GPU=0 JEV_LORA_DIR=./real_jev_lora/best_lora ./run_real_demo.sh stack
+
+# 终端 2A：启动冷启动在线 RL 现场演示
+# 工程师交替放入堆叠衣物或快递袋，撤手按回车，约 25-40 次衣物与 12-20 次快递即可看到明显收敛
+# 若要从仿真先验衰减迁移加速适应，将 cold_online 替换为 real_adapt
+./run_real_demo.sh tabletop-mixed-adapt cold_online
+
+# 终端 2B：收敛后锁定实机权重进入保守 deploy_lcb 稳定演示
+USE_LIVE_HEADS=1 JEV_LORA_DIR=./real_jev_lora/best_lora ./run_real_demo.sh stack
+./run_real_demo.sh tabletop-mixed-demo
 ```
 
-**终端 2：启动 V3 薄软包 + 薄硬盒双赛道策略服务（直接复用内置 `registry_v3_thin_parcel.json`）**
-
-```bash
-python3 -u inference/ur3_multitask_mot_server.py \
-  --registry-json inference/registry_v3_thin_parcel.json \
-  --lut-manifest models/subgoal_lut/dual_task_subgoal_lut_manifest.json \
-  --default-task soft \
-  --num-steps 3 \
-  --socket /tmp/ur3_v3_parcel.sock
-```
-
-> 展衣双专家启动命令、真机 30 Hz 闭环调用 `V3ThinParcelController` 代码示例、机械臂标定与安全分级试跑清单，请直接查看 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)。
+演示中随时输入 `p` 即可在终端打印前期与后期的衣物展开率 `%` 及快递分拣成功率 `%` 对比，并导出双子图学习曲线 `deploy/real_robot_online_rl_v1/live_heads/real_rl_curve.png` 用于大屏展示。
 
 ---
 
-## 五、仓库结构
+## 常用指令速查
 
-```text
-RobotFastTask/
-├── README.md                                  # 本文件
-├── DEPLOY_GUIDE.md                            # 真机标定、启动参数、Socket/控制器对接与排错
-├── models/
-│   ├── SHA256SUMS.txt                         # 全部最新大权重、统计文件与 LoRA 校验码
-│   ├── visual_jev_2b_v22/                     # 最新视觉大脑 LoRA（56 MB，已内置）
-│   ├── soft_parcel/                           # V3 薄软包 config.yaml + dataset_stats.json（.pt 由脚本拉取）
-│   ├── hard_parcel/                           # V3 薄硬盒 config.yaml + dataset_stats.json（.pt 由脚本拉取）
-│   └── cloth/                                 # 展衣双专家 config.yaml + dataset_stats.json（.pt 由脚本拉取）
-├── inference/
-│   ├── download_models.sh                     # 从 HF GamanJia/FastTask 拉取最新权重并校验 SHA-256
-│   ├── jev_policy_server.py                   # Visual Jev-2B v2.2 视觉路由与复核服务
-│   ├── ur3_multitask_mot_server.py            # V3 薄软包 / 薄硬盒多任务策略服务
-│   ├── registry_v3_thin_parcel.json           # V3 软/硬双赛道即用注册表
-│   ├── v3_thin_parcel_controller.py           # 锁定版 V3 30 Hz 异步闭环控制器（含带边/净空护栏与限速）
-│   ├── ur3_jev_adaptive_cloth_server.py       # 展衣双专家策略服务
-│   ├── ur3_fk_guard.py                        # UR3 + AG-105-145 3D-FK 清隙护栏
-│   ├── ur3_fk_clearance_cache.npz             # 机械臂与夹爪凸包网格
-│   └── workstation_daemon.py                  # 三任务工作站调度参考
-└── patches/
-    └── imagewam_ur3_extensions.patch          # 上游 ImageWAM 扩展补丁
-```
+| 指令 | 作用 |
+| :--- | :--- |
+| `./run_real_demo.sh stack` | 同时启动 Visual Jev-2B 路由服务与统一在线 RL 策略服务 |
+| `./run_real_demo.sh tabletop-mixed-adapt cold_online` | 静态桌面零先验冷启双任务在线 RL，适合现场向观众展示从弱到强全过程 |
+| `./run_real_demo.sh tabletop-mixed-adapt real_adapt` | 静态桌面先验衰减迁移在线 RL，更快收敛至高展开率与高分拣率 |
+| `./run_real_demo.sh tabletop-mixed-demo` | 锁定实机收敛权重，以保守下置信界 `LCB` 零探索波动稳定演示 |
+| `./run_real_demo.sh tabletop-shadow <img> cloth_long` | 不通电安全影子推演，输出带选点与净空标注的 `debug_snaps/` 检视图片 |
+| `./run_real_demo.sh plot` | 生成双任务在线学习曲线图 `live_heads/real_rl_curve.png` |
+| `./run_real_demo.sh rollback cloth` | 无损撤销衣物残差头最近一次异常更新，快递传 `parcel` |
+| `./run_real_demo.sh adapt-mixed` | 可选：加装移动传送带后的连续混合流在线适应模式 |

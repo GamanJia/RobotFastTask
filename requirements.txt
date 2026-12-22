@@ -1,0 +1,26 @@
+# Unified Real-Robot Full Stack (Visual Jev-2B Router + Unified Online RL + Hardware Drivers)
+# Recommended: Python 3.11 + CUDA 12.6 on Ubuntu 22.04 LTS (Single GPU >= 8 GB VRAM; >= 12 GB for 5-min LoRA fine-tuning)
+# Install PyTorch first for your CUDA driver, e.g.:
+#   pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+
+# Core vision-language router (IntelligenceLab/Jev-Vision-2B = Qwen3_5 linear-attention architecture)
+transformers==5.20.1
+peft==0.22.0
+accelerate>=1.12.0
+fla-core>=0.6.0
+flash-linear-attention>=0.6.0
+triton>=3.3.1
+safetensors>=0.4.5
+huggingface_hub>=0.36.0
+einops>=0.8.0
+
+# Online RL perception, kinematics & curve plotting (Zero Isaac Sim / OpenUSD!)
+numpy>=1.24,<2.0
+scipy>=1.11
+opencv-python>=4.8
+pillow>=10.0
+matplotlib>=3.8
+
+# Real hardware drivers (install on physical UR3 + RealSense D435i workstation)
+ur-rtde>=1.5.7
+pyrealsense2>=2.54

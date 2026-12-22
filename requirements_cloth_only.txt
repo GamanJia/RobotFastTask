@@ -1,0 +1,15 @@
+# Lightweight Cloth-Only Tabletop Mode (No Visual Jev-2B; < 0.6 GB VRAM or CPU-only!)
+# Recommended: Python 3.10 or 3.11
+torch>=2.2
+transformers>=4.46
+safetensors>=0.4.5
+huggingface_hub>=0.25.0
+numpy>=1.24,<2.0
+scipy>=1.11
+opencv-python>=4.8
+pillow>=10.0
+matplotlib>=3.8
+
+# Real hardware drivers (install on physical UR3 + RealSense D435i workstation)
+ur-rtde>=1.5.7
+pyrealsense2>=2.54

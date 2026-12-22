@@ -1,0 +1,140 @@
+{
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fx": 465.6028747558594,
+    "fy": 465.6028747558594,
+    "cx": 320.0,
+    "cy": 240.0,
+    "dist_coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "opencv_convention": false,
+    "r_c2w": [
+      [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.6770565,
+        0.735931
+      ],
+      [
+        0.0,
+        0.735931,
+        0.6770565
+      ]
+    ],
+    "t_c2w": [
+      0.0,
+      0.8,
+      1.48
+    ],
+    "jev_roi_xyxy": [
+      0,
+      112,
+      640,
+      432
+    ]
+  },
+  "belt": {
+    "top_z_m": 1.02,
+    "center_y_m": 0.37,
+    "width_y_m": 0.38,
+    "length_x_m": 4.0,
+    "center_x_m": 0.0,
+    "speed_m_s": 0.12,
+    "trigger_x_m": -0.405,
+    "entry_x_min_m": -0.33,
+    "entry_x_max_m": -0.22,
+    "trigger_cooldown_s": 2.0,
+    "min_parallax_frames": 4,
+    "seg_mode": "bg_model",
+    "bg_model_path": "belt_bg_model.npz",
+    "bg_lab_thresh": 18.0,
+    "bg_chroma_thresh": 12.0
+  },
+  "robot": {
+    "base_left_xyz": [
+      -0.36,
+      0.02,
+      0.932
+    ],
+    "base_right_xyz": [
+      0.36,
+      0.02,
+      0.932
+    ],
+    "base_left_rpy_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_right_rpy_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gripper_min_m": 0.0,
+    "gripper_max_m": 0.145,
+    "home_q_left": [
+      0.6606,
+      -1.6588,
+      0.8682,
+      -0.7802,
+      -1.5708,
+      -0.9101
+    ],
+    "home_q_right": [
+      1.5139,
+      -1.6588,
+      0.8682,
+      -0.7802,
+      -1.5708,
+      -0.0569
+    ],
+    "home_width_cloth_m": 0.07,
+    "home_width_parcel_m": 0.14
+  },
+  "safety": {
+    "control_hz": 30.0,
+    "fk_guard_mm": 14.0,
+    "safety_stop_mm": 9.0,
+    "max_joint_vel_rad_s": 1.8,
+    "max_joint_acc_rad_s2": 8.0,
+    "max_near_belt_descent_mm": 10.0,
+    "dry_run": true,
+    "border_margin_px": 12,
+    "save_debug_snaps": true,
+    "debug_snap_dir": "debug_snaps"
+  },
+  "physics": {
+    "cloth_fling_preset_long": "real_1g_long",
+    "cloth_fling_preset_short": "real_1g_short",
+    "cloth_close_dwell_s": 0.12,
+    "cloth_grasp_min_width_m": 0.0004,
+    "cloth_grasp_max_width_m": 0.01,
+    "cloth_flat_area_long_m2": 0.088,
+    "cloth_flat_area_short_m2": 0.056,
+    "parcel_soft_bite_offset_m": 0.0,
+    "parcel_soft_z_offset_m": 0.002,
+    "parcel_soft_close_width_m": 0.008,
+    "parcel_hard_bite_offset_m": 0.0,
+    "parcel_hard_z_offset_m": 0.002,
+    "parcel_hard_close_width_m": 0.016,
+    "parcel_cadence_scale": 1.05,
+    "online_adapt_enabled": false,
+    "online_mode": "deploy_lcb",
+    "cloth_lcb_beta_epi": 0.1,
+    "cloth_lcb_beta_obs": 0.15,
+    "parcel_lcb_beta_epi": 0.8,
+    "real_prior_discount_cloth": 0.15,
+    "real_prior_discount_parcel": 0.25
+  }
+}
